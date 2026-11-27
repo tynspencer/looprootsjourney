@@ -1,0 +1,2496 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowLeftRight,
+  ArrowRight,
+  ArrowUpDown,
+  BarChart3,
+  Bus,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  Clock,
+  CloudOff,
+  Command,
+  CornerDownLeft,
+  CornerUpLeft,
+  FileText,
+  GraduationCap,
+  HeartHandshake,
+  Home,
+  Inbox,
+  LayoutGrid,
+  Lock,
+  MessageSquare,
+  MoreHorizontal,
+  Palette,
+  Image as ImageIcon,
+  PhoneCall,
+  RefreshCw,
+  Scale,
+  Search,
+  Send,
+  Settings,
+  ShieldAlert,
+  ShieldCheck,
+  ShoppingBasket,
+  SlidersHorizontal,
+  UserPlus,
+  Users,
+  WifiOff,
+  X,
+  Zap,
+} from "lucide-react";
+
+/* ------------------------------------------------------------------ */
+/*  Brand tokens (LoopRoots Rebrand Guide v.01)                        */
+/*  Pine #003E07 · Slate #343434 · Ivory #FFF8E3 · Marigold #ECB748      */
+/* ------------------------------------------------------------------ */
+
+/* Compiled rules for every custom-value Tailwind class in this file (brand colors, exact sizes).
+   Shipped inline so the brand renders even where Tailwind can't generate arbitrary values,
+   such as previews that load a fixed Tailwind stylesheet. Regenerate if classes change. */
+const BRAND_UTILITIES = String.raw`.left-\[15px\]{left:15px}.z-\[60\]{z-index:60}.ml-\[38px\]{margin-left:38px}.h-\[calc\(100\%-24px\)\]{height:calc(100% - 24px)}.max-h-\[52vh\]{max-height:52vh}.w-\[3px\]{width:3px}.w-\[232px\]{width:232px}.w-\[360px\]{width:360px}.max-w-\[360px\]{max-width:360px}.max-w-\[460px\]{max-width:460px}.max-w-\[1080px\]{max-width:1080px}.min-w-\[72px\]{min-width:72px}.translate-x-\[22px\]{--tw-translate-x:22px;translate:var(--tw-translate-x,0) var(--tw-translate-y,0)}.grid-cols-\[56px_minmax\(0\,1fr\)_280px\]{grid-template-columns:56px minmax(0,1fr) 280px}.grid-cols-\[120px_repeat\(4\,minmax\(0\,1fr\)\)\]{grid-template-columns:120px repeat(4,minmax(0,1fr))}.grid-cols-\[180px_1fr_32px\]{grid-template-columns:180px 1fr 32px}:where(.divide-\[rgba\(52\,52\,52\,0\.08\)\]>:not(:last-child)){border-color:#34343414}.border-\[1\.5px\]{border-style:var(--tw-border-style,solid);border-width:1.5px}.border-\[\#003E07\]{border-color:#003e07}.border-\[\#003E07\]\/20{border-color:oklab(31.5905% -.0826538 .0597585/.2)}.border-\[\#003E07\]\/30{border-color:oklab(31.5905% -.0826538 .0597585/.3)}.border-\[\#343434\]{border-color:#343434}.border-\[\#343434\]\/15{border-color:oklab(32.5037% -7.45058e-8 2.98023e-8/.15)}.border-\[\#CFC8B6\]{border-color:#cfc8b6}.border-\[\#F3D88E\]{border-color:#f3d88e}.border-\[\#F5C2C2\]{border-color:#f5c2c2}.border-\[\#FBCFA0\]{border-color:#fbcfa0}.border-\[rgba\(52\,52\,52\,0\.08\)\]{border-color:#34343414}.border-\[rgba\(52\,52\,52\,0\.12\)\]{border-color:#3434341f}.border-\[rgba\(52\,52\,52\,0\.22\)\]{border-color:#34343438}.bg-\[\#0B5214\]{background-color:#0b5214}.bg-\[\#003E07\]{background-color:#003e07}.bg-\[\#003E07\]\/\[0\.04\]{background-color:oklab(31.5905% -.0826538 .0597585/.04)}.bg-\[\#003E07\]\/\[0\.07\]{background-color:oklab(31.5905% -.0826538 .0597585/.07)}.bg-\[\#003E07\]\/\[0\.08\]{background-color:oklab(31.5905% -.0826538 .0597585/.08)}.bg-\[\#8A8578\]{background-color:#8a8578}.bg-\[\#991B1B\]{background-color:#991b1b}.bg-\[\#343434\]{background-color:#343434}.bg-\[\#343434\]\/35{background-color:oklab(32.5037% -7.45058e-8 2.98023e-8/.35)}.bg-\[\#343434\]\/45{background-color:oklab(32.5037% -7.45058e-8 2.98023e-8/.45)}.bg-\[\#C9C2B0\]{background-color:#c9c2b0}.bg-\[\#C2410C\]{background-color:#c2410c}.bg-\[\#E7E1D0\]{background-color:#e7e1d0}.bg-\[\#ECB748\]{background-color:#ecb748}.bg-\[\#ECB748\]\/35{background-color:oklab(80.8083% .017788 .1378/.35)}.bg-\[\#ECFDF5\]{background-color:#ecfdf5}.bg-\[\#F0EEE8\]{background-color:#f0eee8}.bg-\[\#F3C969\]{background-color:#f3c969}.bg-\[\#F5F3EE\]{background-color:#f5f3ee}.bg-\[\#FEF2F2\]{background-color:#fef2f2}.bg-\[\#FEF3C7\]{background-color:#fef3c7}.bg-\[\#FFEDD5\]{background-color:#ffedd5}.bg-\[\#FFFDF7\]{background-color:#fffdf7}.bg-\[rgba\(52\,52\,52\,0\.14\)\]{background-color:#34343424}.pt-\[12vh\]{padding-top:12vh}.pl-\[60px\]{padding-left:60px}.pl-\[120px\]{padding-left:120px}.text-\[11px\]{font-size:11px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[28px\]{font-size:28px}.tracking-\[-0\.01em\]{--tw-tracking:-.01em;letter-spacing:-.01em}.text-\[\#003E07\]{color:#003e07}.text-\[\#5A5650\]{color:#5a5650}.text-\[\#6B665C\]{color:#6b665c}.text-\[\#7F1D1D\]{color:#7f1d1d}.text-\[\#9A3412\]{color:#9a3412}.text-\[\#991B1B\]{color:#991b1b}.text-\[\#78350F\]{color:#78350f}.text-\[\#92400E\]{color:#92400e}.text-\[\#343434\]{color:#343434}.text-\[\#B5AE9D\]{color:#b5ae9d}.text-\[\#ECB748\]{color:#ecb748}.text-\[\#FFF8E3\]{color:#fff8e3}.text-\[\#FFF8E3\]\/70{color:oklab(97.9009% -.000814259 .0284883/.7)}.text-\[\#FFF8E3\]\/75{color:oklab(97.9009% -.000814259 .0284883/.75)}.accent-\[\#003E07\]{accent-color:#003e07}.shadow-\[0_0_0_3px_rgba\(0\,62\,7\,0\.12\)\]{--tw-shadow:0 0 0 3px var(--tw-shadow-color,#003e071f);box-shadow:var(--tw-inset-shadow,0 0 #0000), var(--tw-inset-ring-shadow,0 0 #0000), var(--tw-ring-offset-shadow,0 0 #0000), var(--tw-ring-shadow,0 0 #0000), var(--tw-shadow,0 0 #0000)}.shadow-\[0_1px_2px_rgba\(16\,24\,40\,0\.04\)\]{--tw-shadow:0 1px 2px var(--tw-shadow-color,#1018280a);box-shadow:var(--tw-inset-shadow,0 0 #0000), var(--tw-inset-ring-shadow,0 0 #0000), var(--tw-ring-offset-shadow,0 0 #0000), var(--tw-ring-shadow,0 0 #0000), var(--tw-shadow,0 0 #0000)}.shadow-\[0_1px_2px_rgba\(52\,52\,52\,0\.10\)\,inset_0_-1px_0_rgba\(52\,52\,52\,0\.06\)\]{--tw-shadow:0 1px 2px var(--tw-shadow-color,#3434341a), inset 0 -1px 0 var(--tw-shadow-color,#3434340f);box-shadow:var(--tw-inset-shadow,0 0 #0000), var(--tw-inset-ring-shadow,0 0 #0000), var(--tw-ring-offset-shadow,0 0 #0000), var(--tw-ring-shadow,0 0 #0000), var(--tw-shadow,0 0 #0000)}.shadow-\[0_2px_6px_rgba\(0\,62\,7\,0\.22\)\]{--tw-shadow:0 2px 6px var(--tw-shadow-color,#003e0738);box-shadow:var(--tw-inset-shadow,0 0 #0000), var(--tw-inset-ring-shadow,0 0 #0000), var(--tw-ring-offset-shadow,0 0 #0000), var(--tw-ring-shadow,0 0 #0000), var(--tw-shadow,0 0 #0000)}.ring-\[\#003E07\]{--tw-ring-color:#003e07}.ring-\[\#343434\]\/30{--tw-ring-color:oklab(32.5037% -7.45058e-8 2.98023e-8/.3)}.ring-\[\#ECB748\]{--tw-ring-color:#ecb748}.ring-\[\#F3D88E\]{--tw-ring-color:#f3d88e}.ring-\[rgba\(52\,52\,52\,0\.12\)\]{--tw-ring-color:#3434341f}.ring-offset-\[\#003E07\]{--tw-ring-offset-color:#003e07}.ring-offset-\[\#FFFDF7\]{--tw-ring-offset-color:#fffdf7}@media (hover:hover){:is(:where(.group):hover .group-hover\:text-\[\#343434\]){color:#343434}}.placeholder\:text-\[\#6B665C\]::placeholder{color:#6b665c}@media (hover:hover){.hover\:border-\[\#003E07\]\/40:hover{border-color:oklab(31.5905% -.0826538 .0597585/.4)}.hover\:border-\[rgba\(52\,52\,52\,0\.4\)\]:hover{border-color:#34343466}.hover\:border-\[rgba\(52\,52\,52\,0\.12\)\]:hover{border-color:#3434341f}.hover\:border-\[rgba\(52\,52\,52\,0\.28\)\]:hover{border-color:#34343447}.hover\:bg-\[\#0B5214\]:hover{background-color:#0b5214}.hover\:bg-\[\#003E07\]\/\[0\.03\]:hover{background-color:oklab(31.5905% -.0826538 .0597585/.03)}.hover\:bg-\[\#ECE9E2\]:hover{background-color:#ece9e2}.hover\:bg-\[\#F0EEE8\]:hover{background-color:#f0eee8}.hover\:bg-\[\#F3C969\]:hover{background-color:#f3c969}.hover\:bg-\[\#F3F1EC\]:hover{background-color:#f3f1ec}.hover\:text-\[\#003E07\]:hover{color:#003e07}.hover\:text-\[\#343434\]:hover{color:#343434}}.focus\:border-\[\#003E07\]:focus{border-color:#003e07}.focus\:ring-\[\#003E07\]\/15:focus{--tw-ring-color:oklab(31.5905% -.0826538 .0597585/.15)}.focus\:ring-\[\#003E07\]\/20:focus{--tw-ring-color:oklab(31.5905% -.0826538 .0597585/.2)}.focus-visible\:ring-\[\#003E07\]:focus-visible{--tw-ring-color:#003e07}.focus-visible\:ring-\[\#ECB748\]:focus-visible{--tw-ring-color:#ecb748}.focus-visible\:ring-offset-\[\#003E07\]:focus-visible{--tw-ring-offset-color:#003e07}.focus-visible\:ring-offset-\[\#FFFDF7\]:focus-visible{--tw-ring-offset-color:#fffdf7}.active\:bg-\[\#002D05\]:active{background-color:#002d05}@media (hover:hover){.enabled\:hover\:bg-\[\#003E07\]:enabled:hover{background-color:#003e07}.enabled\:hover\:text-\[\#FFF8E3\]:enabled:hover{color:#fff8e3}.enabled\:hover\:shadow-\[0_2px_6px_rgba\(0\,62\,7\,0\.22\)\]:enabled:hover{--tw-shadow:0 2px 6px var(--tw-shadow-color,#003e0738);box-shadow:var(--tw-inset-shadow,0 0 #0000), var(--tw-inset-ring-shadow,0 0 #0000), var(--tw-ring-offset-shadow,0 0 #0000), var(--tw-ring-shadow,0 0 #0000), var(--tw-shadow,0 0 #0000)}}.enabled\:active\:bg-\[\#002D05\]:enabled:active{background-color:#002d05}.disabled\:border-\[\#CFC8B6\]:disabled{border-color:#cfc8b6}.disabled\:bg-\[\#E7E1D0\]:disabled{background-color:#e7e1d0}.disabled\:bg-\[\#ECB748\]\/35:disabled{background-color:oklab(80.8083% .017788 .1378/.35)}.disabled\:bg-\[\#F5F3EE\]:disabled{background-color:#f5f3ee}.disabled\:text-\[\#6B665C\]:disabled{color:#6b665c}.disabled\:text-\[\#FFF8E3\]\/70:disabled{color:oklab(97.9009% -.000814259 .0284883/.7)}`;
+
+const GlobalStyles = () => (
+  <style>{`
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+.font-ui{font-family:'Montserrat',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600}
+.font-display{font-family:'Playfair Display',Georgia,serif} /* LoopRoots wordmark only */
+.lr-h1{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.01em}
+.lr-h2{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:19px;line-height:26px;font-weight:700}
+.lr-h3{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:20px;font-weight:600}
+.lr-b1{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:21px;font-weight:600}
+.lr-b2{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:13px;line-height:18px;font-weight:600}
+.lr-b3{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:11px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em}
+@keyframes lr-slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes lr-fade{from{opacity:0}to{opacity:1}}
+@keyframes lr-pop{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes lr-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lr-slide{animation:lr-slide .24s cubic-bezier(.2,.8,.2,1)}
+.lr-fade{animation:lr-fade .18s ease-out}
+.lr-pop{animation:lr-pop .18s ease-out}
+.lr-rise{animation:lr-rise .22s ease-out}
+@media (prefers-reduced-motion: reduce){.lr-slide,.lr-fade,.lr-pop,.lr-rise{animation:none!important}}
+` + BRAND_UTILITIES}</style>
+);
+
+/* ------------------------------------------------------------------ */
+/*  LoopRoots Journey taxonomy: 16 legacy initiatives -> 6 pillars     */
+/* ------------------------------------------------------------------ */
+
+const PILLARS = [
+  { id: "housing", name: "Housing & Shelter", short: "Housing", Icon: Home, programs: ["LoopHousing", "LoopHome", "Emergency Housing"] },
+  { id: "transit", name: "Transit & Mobility", short: "Transit", Icon: Bus, programs: ["LoopRides", "Emergency Flight Assistance"] },
+  { id: "food", name: "Food & Essentials", short: "Food", Icon: ShoppingBasket, programs: ["LoopFoods", "Hygiene Bank"] },
+  { id: "legal", name: "Legal & Survivor Advocacy", short: "Legal", Icon: Scale, programs: ["LoopLegal", "Survivor Services"] },
+  { id: "wellness", name: "Wellness, Family & Youth", short: "Wellness", Icon: HeartHandshake, programs: ["LoopTalk", "Family Support Network", "Youth Services", "Tickets for Kids"] },
+  { id: "education", name: "Education & Stipends", short: "Education", Icon: GraduationCap, programs: ["LoopAcademy", "LoopConnect Wallet", "Journey"] },
+];
+const PILLAR_BY_ID = Object.fromEntries(PILLARS.map((p) => [p.id, p]));
+const LEGACY_COUNT = PILLARS.reduce((n, p) => n + p.programs.length, 0);
+const programPillar = (program) => PILLARS.find((p) => p.programs.includes(program));
+
+/* Color = time state (one meaning per color). Order inside a color = stakes, then time. No risk scores. */
+const BAND = {
+  overdue: { rank: 0, label: "Overdue", bar: "bg-[#991B1B]", box: "bg-[#FEF2F2] text-[#991B1B]", due: "text-[#991B1B]", chip: "border-[#F5C2C2] bg-[#FEF2F2] text-[#991B1B]" },
+  today: { rank: 1, label: "Within the day", bar: "bg-[#C2410C]", box: "bg-[#FFEDD5] text-[#9A3412]", due: "text-[#9A3412]", chip: "border-[#FBCFA0] bg-[#FFEDD5] text-[#9A3412]" },
+  nearing: { rank: 2, label: "Nearing", bar: "bg-[#ECB748]", box: "bg-[#FEF3C7] text-[#92400E]", due: "text-[#92400E]", chip: "border-[#F3D88E] bg-[#FEF3C7] text-[#92400E]" },
+  later: { rank: 3, label: "Upcoming", bar: "bg-[#C9C2B0]", box: "bg-[#F5F3EE] text-[#5A5650]", due: "text-[#5A5650]", chip: "" },
+  stable: { rank: 4, label: "Stable", bar: "bg-[#003E07]", box: "bg-[#ECFDF5] text-[#003E07]", due: "text-[#5A5650]", chip: "" },
+};
+// sort holds hours until due: negative = overdue.
+const bandOf = (c) => (c.tier === "stable" ? "stable" : c.sort < 0 ? "overdue" : c.sort < 24 ? "today" : c.sort <= 72 ? "nearing" : "later");
+const HIGH_STAKES = {
+  "Housing lapse": "Housing at risk",
+  "Eviction notice": "Housing at risk",
+  "Shelter bed expiring": "Housing at risk",
+  "Court date tomorrow": "Legal deadline",
+  "Protective order hearing": "Survivor safety",
+  "Protective order renewal": "Survivor safety",
+  "Lease renewal": "Housing at risk",
+  "Counsel unreachable": "Legal deadline",
+};
+const stakesOf = (c) => HIGH_STAKES[c.issue] || null;
+
+/* Top priority rule: if this falls through, someone could be harmed, lose safety or lose housing.
+   These pin to the top of the queue unless there's still ample time (more than 3 days) to act.
+   Survivor safety leads, then housing and legal, then time. */
+const PRIORITY_WINDOW_H = 72;
+const STAKES_RANK = { "Survivor safety": 0, "Housing at risk": 1, "Legal deadline": 1 };
+const STAKES_CONSEQUENCE = {
+  "Survivor safety": (n) => `${n}'s safety is at risk`,
+  "Housing at risk": (n) => `${n} could lose housing`,
+  "Legal deadline": (n) => `${n} could face a warrant or violation`,
+};
+const isTopPriority = (c) => c.tier !== "stable" && !!stakesOf(c) && c.sort <= PRIORITY_WINDOW_H;
+const URGENT_TIERS = ["critical", "high", "elevated"]; // section membership, not color
+const BAND_FILTERS = ["overdue", "today", "nearing"];
+
+const CASE_MANAGERS = [
+  { name: "R. Okoye", focus: "Housing & Shelter", load: 31 },
+  { name: "S. Lindqvist", focus: "Legal & Survivor Advocacy", load: 27 },
+  { name: "D. Harper", focus: "Wellness, Family & Youth", load: 38 },
+  { name: "M. Castillo", focus: "Transit & Mobility", load: 22 },
+];
+
+const ME = { name: "J. Martin", role: "Case Manager" };
+
+/* ------------------------------------------------------------------ */
+/*  Seed data                                                          */
+/* ------------------------------------------------------------------ */
+
+const H = 60; // minutes in an hour
+const D = 24 * H;
+
+const SEED_ACTIVE = [
+  {
+    code: "CC88Q", first: "Terrence", last: "Brooks", tier: "critical", issue: "Housing lapse", due: "3d overdue", sort: -72,
+    pillar: "housing", program: "Emergency Housing", programs: ["Emergency Housing", "LoopHousing", "LoopFoods"],
+    enrolled: "Jan 2026", legal: true, releaseVerified: true,
+    nextStep: "Call LoopHousing about a voucher extension, then reach Terrence by phone or text.",
+    support: [{ name: "Gloria Brooks", rel: "Sister", scope: ["Housing"], phone: "(404) 555-0147" }],
+    timeline: [
+      { ago: 50 * H, type: "contact", title: "Phone call · No answer", body: "Left a voicemail about the voucher renewal paperwork.", author: ME.name },
+      { ago: 72 * H, type: "system", title: "Emergency housing voucher lapsed", body: "Voucher #EH-2231 reached its end date without a renewal on file.", author: "System" },
+    ],
+  },
+  {
+    code: "BX21P", first: "Marisol", last: "Rivera", tier: "high", issue: "Missed check-in", due: "2d overdue", sort: -48,
+    pillar: "wellness", program: "LoopTalk", programs: ["LoopTalk", "Family Support Network", "Journey"],
+    enrolled: "Feb 2026", legal: false, releaseVerified: true,
+    nextStep: "Try a text first. Marisol responds faster to SMS than calls.",
+    support: [
+      { name: "Hector Rivera", rel: "Partner", scope: ["Check-ins", "Family visits"], phone: "(678) 555-0190" },
+      { name: "Ana Rivera", rel: "Daughter (adult)", scope: ["Family visits"], phone: "(678) 555-0133" },
+    ],
+    timeline: [
+      { ago: 2 * D, type: "system", title: "Weekly LoopTalk check-in missed", body: "No session logged for the scheduled Monday check-in.", author: "System" },
+      { ago: 9 * D, type: "contact", title: "Video · Reached", body: "Good session. Marisol started a new shift schedule and wants evening check-ins.", author: ME.name },
+    ],
+  },
+  {
+    code: "AF39K", first: "Aaliyah", last: "Rae", tier: "elevated", issue: "Court date tomorrow", due: "12h left", sort: 12,
+    pillar: "legal", program: "LoopLegal", programs: ["LoopLegal", "LoopRides", "Journey", "LoopTalk"],
+    enrolled: "Mar 2026", legal: true, releaseVerified: false,
+    nextStep: "Send the court reminder tonight and confirm the LoopRides pickup for 8:15 AM.",
+    support: [
+      { name: "Denise Rae", rel: "Mother", scope: ["Court dates", "Housing"], phone: "(404) 555-0182" },
+      { name: "Marcus Bell", rel: "Mentor · Family Support Network", scope: ["Check-ins"], phone: "(470) 555-0119" },
+    ],
+    timeline: [
+      { ago: 18 * H, type: "legal", title: "LoopLegal confirmed hearing", body: "Counsel (A. Whitmore) will meet Aaliyah at the courthouse 30 minutes before the hearing.", author: "LoopLegal" },
+      { ago: 26 * H, type: "contact", title: "Phone call · Reached", body: "Confirmed the LoopRides pickup for the hearing. Aaliyah asked for a reminder text the night before.", author: ME.name },
+      { ago: 4 * D, type: "message", title: "SMS to Aaliyah Rae", body: "Your November stipend has loaded in Journey.", author: ME.name },
+      { ago: 240 * D, type: "system", title: "Enrolled", body: "Enrolled in LoopLegal, LoopRides, Journey and LoopTalk.", author: "Intake" },
+    ],
+  },
+  {
+    code: "FL72M", first: "Darnell", last: "Okafor", tier: "elevated", issue: "Flight unconfirmed", due: "20h left", sort: 20,
+    pillar: "transit", program: "Emergency Flight Assistance", programs: ["Emergency Flight Assistance", "LoopRides"],
+    enrolled: "Aug 2026", legal: false, releaseVerified: false,
+    nextStep: "Confirm the itinerary with the travel desk and share it with Darnell.",
+    support: [{ name: "Grace Okafor", rel: "Aunt", scope: ["Travel"], phone: "(770) 555-0164" }],
+    timeline: [
+      { ago: 30 * H, type: "system", title: "Flight request submitted", body: "ATL to CLE for a family emergency. Awaiting travel desk confirmation.", author: "Intake" },
+    ],
+  },
+  {
+    code: "GT55H", first: "Jasmine", last: "Ortiz", tier: "week", issue: "Journey stipend reload", due: "Due in 3d", sort: 72,
+    pillar: "education", program: "Journey", programs: ["Journey", "LoopAcademy"], enrolled: "Apr 2026", legal: false, releaseVerified: true,
+    support: [{ name: "Luis Ortiz", rel: "Brother", scope: ["Stipends"], phone: "(404) 555-0108" }],
+  },
+  {
+    code: "DD10R", first: "Kevin", last: "Adams", tier: "week", issue: "Benefits renewal", due: "Due in 4d", sort: 96,
+    pillar: "education", program: "LoopConnect Wallet", programs: ["LoopConnect Wallet", "LoopFoods"], enrolled: "May 2026", legal: false, releaseVerified: true,
+    support: [{ name: "Tanya Adams", rel: "Spouse", scope: ["Benefits"], phone: "(678) 555-0151" }],
+  },
+  {
+    code: "RW08T", first: "Ray", last: "Whitfield", tier: "week", issue: "Ride to job interview", due: "Due in 2d", sort: 48,
+    pillar: "transit", program: "LoopRides", programs: ["LoopRides", "LoopAcademy"], enrolled: "Jun 2026", legal: false, releaseVerified: true,
+    support: [],
+  },
+  {
+    code: "HB31N", first: "Patrice", last: "Coleman", tier: "week", issue: "Youth Services enrollment", due: "Due in 5d", sort: 120,
+    pillar: "wellness", program: "Youth Services", programs: ["Youth Services", "Tickets for Kids", "Family Support Network"], enrolled: "Jul 2026", legal: false, releaseVerified: true,
+    support: [{ name: "Jerome Coleman", rel: "Father", scope: ["Youth programs"], phone: "(470) 555-0177" }],
+  },
+  {
+    code: "EE44S", first: "Linh", last: "Nguyen", tier: "week", issue: "Plan review due", due: "Due in 6d", sort: 144,
+    pillar: "wellness", program: "Family Support Network", programs: ["Family Support Network", "LoopTalk"], enrolled: "Mar 2026", legal: false, releaseVerified: false,
+    support: [{ name: "Bao Nguyen", rel: "Mother", scope: ["Plan reviews"], phone: "(404) 555-0126" }],
+  },
+  {
+    code: "HY17D", first: "Danielle", last: "Simmons", tier: "week", issue: "Hygiene kit pickup", due: "Due in 1d", sort: 24,
+    pillar: "food", program: "Hygiene Bank", programs: ["Hygiene Bank", "LoopFoods"], enrolled: "Sep 2026", legal: false, releaseVerified: true,
+    support: [],
+  },
+  {
+    code: "SV27X", first: "Keisha", last: "Lawson", tier: "week", issue: "Protective order renewal", due: "Due in 2d", sort: 48,
+    pillar: "legal", program: "Survivor Services", programs: ["Survivor Services", "LoopLegal", "Emergency Housing"],
+    enrolled: "Oct 2026", legal: true, releaseVerified: true,
+    nextStep: "Confirm counsel has the renewal filed and that Keisha's safe address is still current.",
+    support: [{ name: "Tamara Lawson", rel: "Sister", scope: ["Safety check-ins"], phone: "(404) 555-0171" }],
+    timeline: [
+      { ago: 20 * H, type: "legal", title: "Renewal hearing scheduled", body: "Temporary protective order expires in 2 days. Counsel is preparing the renewal.", author: "LoopLegal" },
+      { ago: 6 * D, type: "contact", title: "In person · Reached", body: "Safety plan reviewed. Keisha prefers contact by text only.", author: ME.name },
+    ],
+  },
+  {
+    code: "HR52P", first: "Andre", last: "Hughes", tier: "week", issue: "Lease renewal", due: "Due in 5d", sort: 120,
+    pillar: "housing", program: "LoopHousing", programs: ["LoopHousing", "LoopFoods"], enrolled: "Jun 2026", legal: false, releaseVerified: true,
+    nextStep: "Gather pay stubs for the landlord before Monday.",
+    support: [],
+  },
+  {
+    code: "9T2VS", first: "Brian", last: "Samwell", tier: "stable", issue: "On track", due: "1w ago", sort: 7 * 24,
+    pillar: "housing", program: "LoopHome", programs: ["LoopHome", "LoopAcademy"], enrolled: "Dec 2025", legal: false, releaseVerified: true,
+    support: [{ name: "Carla Samwell", rel: "Wife", scope: ["Housing"], phone: "(770) 555-0102" }],
+  },
+];
+
+const SEED_INTAKES = [
+  { code: "NH62W", first: "Nathaniel", last: "Holloway", source: "Fulton County reentry referral", pillar: "housing", program: "LoopHousing", received: "Today · 7:58 AM" },
+  { code: "EM19J", first: "Elena", last: "Mendez", source: "Survivor Services partner referral", pillar: "legal", program: "Survivor Services", received: "Yesterday · 4:12 PM" },
+  { code: "QJ40R", first: "Quincy", last: "Jefferson", source: "Self-referral through the Journey app", pillar: "transit", program: "LoopRides", received: "Yesterday · 11:30 AM" },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Deterministic generators (stable clients + rush volume)           */
+/* ------------------------------------------------------------------ */
+
+function mulberry32(seed) {
+  let a = seed;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const FIRSTS = ["Andre", "Bianca", "Carlos", "Dana", "Elijah", "Fatima", "Gabriel", "Hope", "Isaiah", "Jada", "Kendrick", "Latoya", "Malik", "Nadia", "Omar", "Priya", "Quentin", "Rosa", "Shawn", "Tiana", "Victor", "Whitney", "Xavier", "Yolanda", "Zion", "Monique", "Darius", "Imani", "Tyrone", "Celeste", "Reggie", "Lena", "Jamal", "Nia", "Hector", "Kiara", "Felix", "Ebony", "Andrea", "Calvin"];
+const LASTS = ["Washington", "Hughes", "Bennett", "Morales", "Greene", "Ali", "Foster", "Barnes", "Price", "Jenkins", "Russell", "Diaz", "Hayes", "Bryant", "Alexander", "Griffin", "Patterson", "Henderson", "Reyes", "Kim", "Walker", "Turner", "Mitchell", "Freeman", "Wallace", "Ford", "Graham", "Ellis", "Sanders", "Owens", "Payne", "Holmes", "Banks", "Lowe", "Reed", "Hart", "Fields", "Gaines", "Pruitt", "Vance"];
+const RUSH_ISSUES = {
+  housing: ["Housing lapse", "Eviction notice", "Shelter bed expiring"],
+  transit: ["Ride no-show", "Flight unconfirmed"],
+  food: ["Pantry pickup missed", "Urgent hygiene request"],
+  legal: ["Court date tomorrow", "Protective order hearing", "Counsel unreachable"],
+  wellness: ["Missed check-in", "Family visit conflict", "Youth enrollment lapsed"],
+  education: ["Stipend payment failed", "Journey stipend frozen", "Attendance drop"],
+};
+const FUTURE_ISSUES = new Set(["Court date tomorrow", "Protective order hearing", "Flight unconfirmed", "Shelter bed expiring"]);
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
+
+function makeGenerated(count, seed, kind) {
+  const rnd = mulberry32(seed);
+  const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const pillar = pick(PILLARS);
+    const program = pick(pillar.programs);
+    const extra = pick(PILLARS).programs;
+    const programs = Array.from(new Set([program, pick(extra)]));
+    const code = Array.from({ length: 5 }, () => pick(CODE_CHARS.split(""))).join("");
+    const first = pick(FIRSTS);
+    const last = pick(LASTS);
+    let tier, issue, due, sort;
+    if (kind === "stable") {
+      const days = 8 + Math.floor(rnd() * 40);
+      tier = "stable"; issue = "On track"; sort = days * 24;
+      due = days < 7 ? `${days}d ago` : `${Math.floor(days / 7)}w ago`;
+    } else {
+      const r = rnd();
+      issue = pick(RUSH_ISSUES[pillar.id]);
+      // Upcoming events count down; missed items count up.
+      tier = FUTURE_ISSUES.has(issue) ? "elevated" : r < 0.4 ? "critical" : r < 0.8 ? "high" : "elevated";
+      if (tier === "elevated") { const h = 2 + Math.floor(rnd() * 22); due = `${h}h left`; sort = h; }
+      else { const h = 6 + Math.floor(rnd() * 90); sort = -h; due = h >= 24 ? `${Math.floor(h / 24)}d overdue` : `${h}h overdue`; }
+    }
+    out.push({
+      code, first, last, tier, issue, due, sort, pillar: pillar.id, program, programs,
+      enrolled: pick(["Nov 2025", "Jan 2026", "Mar 2026", "May 2026", "Jul 2026", "Sep 2026"]),
+      legal: rnd() < 0.35, releaseVerified: rnd() < 0.6,
+      support: rnd() < 0.75 ? [{ name: `${pick(FIRSTS)} ${last}`, rel: pick(["Sibling", "Parent", "Partner", "Mentor · Family Support Network", "Cousin"]), scope: [pillar.short], phone: `(404) 555-01${String(10 + Math.floor(rnd() * 89))}` }] : [],
+      generated: true,
+    });
+  }
+  return out;
+}
+
+const STABLE_GENERATED = makeGenerated(41, 7, "stable");
+const RUSH_GENERATED = makeGenerated(64, 42, "rush");
+
+/* ------------------------------------------------------------------ */
+/*  Helpers                                                            */
+/* ------------------------------------------------------------------ */
+
+const cx = (...c) => c.filter(Boolean).join(" ");
+const fullName = (c) => `${c.first} ${c.last}`;
+const shortName = (c) => `${c.first[0]}. ${c.last}`;
+const initials = (c) => `${c.first[0]}${c.last[0]}`;
+
+function fmtStamp(date) {
+  const now = new Date();
+  const time = date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const diff = Math.round((startOf(now) - startOf(date)) / 86400000);
+  if (diff === 0) return `Today · ${time}`;
+  if (diff === 1) return `Yesterday · ${time}`;
+  return `${date.toLocaleDateString([], { month: "short", day: "numeric", year: date.getFullYear() !== now.getFullYear() ? "numeric" : undefined })} · ${time}`;
+}
+
+function sortQueue(a, b) {
+  const pa = isTopPriority(a) ? 0 : 1;
+  const pb = isTopPriority(b) ? 0 : 1;
+  if (pa !== pb) return pa - pb;
+  if (pa === 0) {
+    const s = STAKES_RANK[stakesOf(a)] - STAKES_RANK[stakesOf(b)];
+    return s !== 0 ? s : a.sort - b.sort;
+  }
+  return sortByUrgency(a, b);
+}
+
+const SORTS = [
+  { id: "urgent", label: "Most urgent", desc: "Safety, housing and legal first. Overdue before upcoming." },
+  { id: "due", label: "Due next", desc: "Soonest upcoming deadline first. Overdue follows." },
+  { id: "contact", label: "Longest without contact", desc: "Who hasn't heard from you in the longest." },
+];
+const sortByDueNext = (a, b) => {
+  const oa = a.sort < 0 ? 1 : 0;
+  const ob = b.sort < 0 ? 1 : 0;
+  return oa !== ob ? oa - ob : a.sort - b.sort;
+};
+const fmtAgo = (h) => (!isFinite(h) ? "No contact yet" : h < 1 ? "Contact just now" : h < 24 ? `Contact ${Math.round(h)}h ago` : `Contact ${Math.round(h / 24)}d ago`);
+
+function sortByUrgency(a, b) {
+  const r = BAND[bandOf(a)].rank - BAND[bandOf(b)].rank;
+  if (r !== 0) return r;
+  const st = (stakesOf(a) ? 0 : 1) - (stakesOf(b) ? 0 : 1);
+  return st !== 0 ? st : a.sort - b.sort;
+}
+
+let uid = 0;
+const nextId = () => `e${Date.now().toString(36)}${(uid++).toString(36)}`;
+
+const hashCode = (str) => [...str].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+
+function seedState(c) {
+  const base = c.timeline || [
+    { ago: (1 + (hashCode(c.code) % 21)) * D + (hashCode(c.code) % 9) * H, type: "contact", title: "Phone call · Reached", body: `Routine check-in. ${c.first} is on track with ${c.program}.`, author: ME.name },
+    { ago: 60 * D, type: "system", title: "Enrolled", body: `Enrolled in ${c.programs.join(", ")}.`, author: "Intake" },
+  ];
+  return {
+    timeline: base.map((e) => ({ ...e, id: nextId(), ts: new Date(Date.now() - e.ago * 60000), status: "synced" })),
+    releaseVerified: c.releaseVerified,
+    transferTo: null,
+    legalReferral: false,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/*  Small UI primitives                                                */
+/* ------------------------------------------------------------------ */
+
+function Avatar({ c, size = "md" }) {
+  const s = size === "xl" ? "h-24 w-24 text-2xl" : size === "sm" ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm";
+  return (
+    <span className={cx("inline-flex shrink-0 items-center justify-center rounded-full bg-[#003E07] font-semibold", size === "xl" ? "text-[#ECB748]" : "text-[#FFF8E3]", s)}>
+      {initials(c)}
+    </span>
+  );
+}
+
+/* CTA matrix (LoopRoots v0.1). Marigold is only ever placed on Pine or Slate surfaces. */
+const CTA = {
+  base: "inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-semibold transition-colors focus:outline-none disabled:cursor-not-allowed",
+  primary: {
+    rest: "bg-[#003E07] text-[#FFF8E3]",
+    hover: "bg-[#0B5214] text-[#FFF8E3]",
+    focus: "bg-[#003E07] text-[#FFF8E3] ring-2 ring-[#003E07] ring-offset-2 ring-offset-[#FFFDF7]",
+    disabled: "bg-[#E7E1D0] text-[#6B665C]",
+    live: "hover:bg-[#0B5214] active:bg-[#002D05] focus-visible:ring-2 focus-visible:ring-[#003E07] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF7] disabled:bg-[#E7E1D0] disabled:text-[#6B665C]",
+  },
+  secondary: {
+    rest: "border-[1.5px] border-[#003E07] bg-white text-[#003E07] shadow-[0_1px_2px_rgba(52,52,52,0.10),inset_0_-1px_0_rgba(52,52,52,0.06)]",
+    hover: "border-[1.5px] border-[#003E07] bg-[#003E07] text-[#FFF8E3] shadow-[0_2px_6px_rgba(0,62,7,0.22)]",
+    focus: "border-[1.5px] border-[#003E07] bg-white text-[#003E07] shadow-[0_1px_2px_rgba(52,52,52,0.10),inset_0_-1px_0_rgba(52,52,52,0.06)] ring-2 ring-[#003E07] ring-offset-2 ring-offset-[#FFFDF7]",
+    disabled: "border-[1.5px] border-[#CFC8B6] bg-[#F5F3EE] text-[#6B665C] shadow-none",
+    live: "enabled:hover:bg-[#003E07] enabled:hover:text-[#FFF8E3] enabled:hover:shadow-[0_2px_6px_rgba(0,62,7,0.22)] enabled:active:bg-[#002D05] focus-visible:ring-2 focus-visible:ring-[#003E07] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF7] disabled:border-[#CFC8B6] disabled:bg-[#F5F3EE] disabled:text-[#6B665C] disabled:shadow-none",
+  },
+  ghost: {
+    rest: "text-[#343434]",
+    hover: "bg-[#F0EEE8] text-[#343434]",
+    focus: "text-[#343434] ring-2 ring-[#003E07] ring-offset-2 ring-offset-[#FFFDF7]",
+    disabled: "text-[#6B665C]",
+    live: "hover:bg-[#F0EEE8] focus-visible:ring-2 focus-visible:ring-[#003E07] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF7] disabled:text-[#6B665C]",
+  },
+  marigold: {
+    rest: "bg-[#ECB748] text-[#003E07]",
+    hover: "bg-[#F3C969] text-[#003E07]",
+    focus: "bg-[#ECB748] text-[#003E07] ring-2 ring-[#ECB748] ring-offset-2 ring-offset-[#003E07]",
+    disabled: "bg-[#ECB748]/35 text-[#FFF8E3]/70",
+    live: "hover:bg-[#F3C969] focus-visible:ring-2 focus-visible:ring-[#ECB748] focus-visible:ring-offset-2 focus-visible:ring-offset-[#003E07] disabled:bg-[#ECB748]/35 disabled:text-[#FFF8E3]/70",
+  },
+};
+
+function Btn({ children, variant = "primary", className, ...props }) {
+  const v = CTA[variant];
+  return (
+    <button
+      {...props}
+      className={cx(CTA.base, v.rest, v.live, className)}
+    >
+      {children}
+    </button>
+  );
+}
+
+function Switch({ checked, onChange, label, disabled }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      disabled={disabled}
+      onClick={() => onChange(!checked)}
+      className={cx(
+        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003E07] disabled:cursor-not-allowed disabled:opacity-50",
+        checked ? "bg-[#003E07]" : "bg-[#8A8578]"
+      )}
+    >
+      <span className={cx("inline-block h-5 w-5 rounded-full bg-white shadow transition-transform", checked ? "translate-x-[22px]" : "translate-x-0.5")} />
+    </button>
+  );
+}
+
+function Kbd({ children }) {
+  return <kbd className="rounded border border-[rgba(52,52,52,0.22)] bg-[#FFFDF7] px-1.5 py-0.5 font-ui text-[11px] font-semibold text-[#5A5650]">{children}</kbd>;
+}
+
+function SectionHeader({ title, count, open, onToggle, right }) {
+  return (
+    <div className="mb-2.5 mt-8 flex items-center justify-between">
+      <h2 className="lr-h2 flex items-baseline gap-2 text-[#343434]">
+        {title}
+        {typeof count === "number" && <span className="lr-b2 text-[#5A5650]">({count})</span>}
+      </h2>
+      <div className="flex items-center gap-3">
+        {right}
+        {onToggle && (
+          <button
+            onClick={onToggle}
+            aria-expanded={open}
+            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-semibold text-[#343434] hover:bg-[#ECE9E2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003E07]"
+          >
+            [{open ? "Show less" : "Show more"} {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}]
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Case row                                                           */
+/* ------------------------------------------------------------------ */
+
+function CaseRow({ c, state, onOpen, ctx, rank, note }) {
+  const band = bandOf(c);
+  const t = BAND[band];
+  const stakes = stakesOf(c);
+  const top = isTopPriority(c);
+  const pending = state?.timeline.some((e) => e.status === "pending");
+  const ctxProgram = ctx.program && c.programs.includes(ctx.program) ? ctx.program : c.program;
+  return (
+    <li>
+      <button
+        onClick={() => onOpen(c.code)}
+        data-case-row={c.code}
+        className="group relative flex w-full items-center gap-4 overflow-hidden rounded-md border border-[rgba(52,52,52,0.12)] bg-white py-2.5 pl-5 pr-4 text-left shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition hover:border-[rgba(52,52,52,0.28)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003E07]"
+      >
+        <span className={cx("absolute inset-y-0 left-0 w-[3px]", t.bar)} aria-hidden="true" />
+        {rank && <span className="-mr-1 w-5 shrink-0 text-right text-xs tabular-nums text-[#6B665C]">{rank}</span>}
+        <span className={cx("flex h-7 w-7 shrink-0 items-center justify-center rounded text-sm font-bold", t.box)} aria-label={t.label}>
+          {band === "overdue" || band === "today" ? "!" : band === "stable" ? <Check className="h-4 w-4" strokeWidth={3} /> : <span className="h-1.5 w-1.5 rounded-full bg-current" />}
+        </span>
+        <span className="w-32 shrink-0 truncate text-sm font-semibold text-[#343434]">{shortName(c)}</span>
+        <span className="w-20 shrink-0 tabular-nums text-xs text-[#5A5650]">#{c.code}</span>
+        <span className="min-w-0 flex-1 truncate text-sm text-[#343434]">{c.issue}</span>
+        {stakes && (
+          <span
+            title={top ? "Top priority: due within 3 days" : "High stakes, ample time left"}
+            className={cx(
+              "inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold",
+              top ? "border-[#343434] bg-[#343434] text-[#FFF8E3]" : "border-[#343434]/15 bg-white text-[#343434]"
+            )}
+          >
+            {top && <ShieldAlert className="h-4 w-4 text-[#ECB748]" />}
+            {stakes}
+          </span>
+        )}
+        <span className="hidden shrink-0 items-center gap-1.5 xl:flex">
+          {state?.transferTo && (
+            <span className="rounded-full border border-[rgba(52,52,52,0.22)] bg-[#FFFDF7] px-2 py-0.5 text-[11px] font-semibold text-[#343434]">Transfer pending</span>
+          )}
+          {pending && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-[rgba(52,52,52,0.22)] bg-[#FFFDF7] px-2 py-0.5 text-[11px] font-semibold text-[#5A5650]">
+              <CloudOff className="h-4 w-4" /> Queued
+            </span>
+          )}
+          <span className={cx("rounded-full px-2 py-0.5 text-[11px] font-semibold", ctx.pillar ? "bg-[#003E07]/[0.07] text-[#003E07]" : "bg-[#F5F3EE] text-[#5A5650]")}>
+            {ctxProgram}
+          </span>
+        </span>
+        {note && <span className="w-32 shrink-0 text-right text-xs font-semibold text-[#5A5650]">{note}</span>}
+        <span className={cx("w-24 shrink-0 text-right text-sm", t.due)}>{c.due}</span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-[#B5AE9D] transition group-hover:text-[#343434]" />
+      </button>
+    </li>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Journey pillar switcher (Cmd/Ctrl + K)                             */
+/* ------------------------------------------------------------------ */
+
+function OneNavSwitcher({ open, onClose, ctx, onSelect, flagCounts }) {
+  const [q, setQ] = useState("");
+  const [active, setActive] = useState(0);
+  const listRef = useRef(null);
+  const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (open) { setQ(""); setActive(0); setTimeout(() => inputRef.current?.focus(), 10); }
+  }, [open]);
+
+  const items = useMemo(() => {
+    const s = q.trim().toLowerCase();
+    const out = [];
+    if (!s || "all pillars everything".includes(s)) out.push({ kind: "all", key: "all" });
+    PILLARS.forEach((p) => {
+      const pm = p.name.toLowerCase().includes(s);
+      const progs = p.programs.filter((pr) => !s || pm || pr.toLowerCase().includes(s));
+      if (!s || pm || progs.length) {
+        out.push({ kind: "pillar", key: p.id, pillar: p });
+        progs.forEach((pr) => out.push({ kind: "program", key: `${p.id}:${pr}`, pillar: p, program: pr }));
+      }
+    });
+    return out;
+  }, [q]);
+
+  useEffect(() => setActive(0), [q]);
+  useEffect(() => {
+    listRef.current?.querySelector(`[data-idx="${active}"]`)?.scrollIntoView({ block: "nearest" });
+  }, [active]);
+
+  if (!open) return null;
+
+  const choose = (it) => {
+    if (!it) return;
+    if (it.kind === "all") onSelect({ pillar: null, program: null });
+    else if (it.kind === "pillar") onSelect({ pillar: it.pillar.id, program: null });
+    else onSelect({ pillar: it.pillar.id, program: it.program });
+  };
+  const isCurrent = (it) =>
+    (it.kind === "all" && !ctx.pillar) ||
+    (it.kind === "pillar" && ctx.pillar === it.pillar.id && !ctx.program) ||
+    (it.kind === "program" && ctx.program === it.program);
+
+  const onKey = (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(items.length - 1, a + 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
+    else if (e.key === "Enter") { e.preventDefault(); choose(items[active]); }
+    else if (e.key === "Escape") { e.preventDefault(); onClose(); }
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-start justify-center bg-[#343434]/45 px-4 pt-[12vh] lr-fade" onMouseDown={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Journey program switcher"
+        className="w-full max-w-xl overflow-hidden rounded-xl border border-[rgba(52,52,52,0.12)] bg-white shadow-2xl lr-pop"
+        onMouseDown={(e) => e.stopPropagation()}
+        onKeyDown={onKey}
+      >
+        <div className="flex items-center gap-3 border-b border-[rgba(52,52,52,0.12)] px-4 py-3">
+          <Search className="h-4 w-4 text-[#6B665C]" />
+          <input
+            ref={inputRef}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Jump to a pillar or program, like LoopRides"
+            className="flex-1 bg-transparent text-sm text-[#343434] placeholder:text-[#6B665C] focus:outline-none"
+            aria-label="Search pillars and programs"
+          />
+          <Kbd>esc</Kbd>
+        </div>
+        <div className="flex items-center justify-between bg-[#F5F3EE] px-4 py-2 lr-b3 text-[#5A5650]">
+          <span>LoopRoots Journey</span>
+          <span className="normal-case tracking-normal font-semibold">{LEGACY_COUNT} legacy programs → {PILLARS.length} pillars</span>
+        </div>
+        <ul ref={listRef} className="max-h-[52vh] overflow-y-auto py-1.5" role="listbox">
+          {items.length === 0 && (
+            <li className="px-4 py-8 text-center text-sm text-[#5A5650]">Nothing matches “{q}”. Try a program name.</li>
+          )}
+          {items.map((it, idx) => {
+            const isActive = idx === active;
+            const current = isCurrent(it);
+            if (it.kind === "all") {
+              return (
+                <li key={it.key} data-idx={idx} role="option" aria-selected={isActive}>
+                  <button onMouseEnter={() => setActive(idx)} onClick={() => choose(it)} className={cx("flex w-full items-center gap-3 px-4 py-2.5 text-left", isActive && "bg-[#F5F3EE]")}>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#F5F3EE] text-[#343434]"><LayoutGrid className="h-4 w-4" /></span>
+                    <span className="flex-1 text-sm font-semibold text-[#343434]">All pillars</span>
+                    {current && <Check className="h-4 w-4 text-[#003E07]" />}
+                  </button>
+                </li>
+              );
+            }
+            if (it.kind === "pillar") {
+              const { Icon } = it.pillar;
+              return (
+                <li key={it.key} data-idx={idx} role="option" aria-selected={isActive} className="mt-1 border-t border-[rgba(52,52,52,0.08)] pt-1">
+                  <button onMouseEnter={() => setActive(idx)} onClick={() => choose(it)} className={cx("flex w-full items-center gap-3 px-4 py-2.5 text-left", isActive && "bg-[#F5F3EE]")}>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-md bg-[#003E07]/[0.08] text-[#003E07]"><Icon className="h-4 w-4" /></span>
+                    <span className="flex-1">
+                      <span className="block text-sm font-semibold text-[#343434]">{it.pillar.name}</span>
+                      <span className="block text-xs text-[#5A5650]">{it.pillar.programs.length} programs consolidated</span>
+                    </span>
+                    {flagCounts[it.pillar.id] > 0 && (
+                      <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-semibold text-[#92400E] ring-1 ring-[#F3D88E]">{flagCounts[it.pillar.id]} {flagCounts[it.pillar.id] === 1 ? "flag" : "flags"}</span>
+                    )}
+                    {current && <Check className="h-4 w-4 text-[#003E07]" />}
+                  </button>
+                </li>
+              );
+            }
+            return (
+              <li key={it.key} data-idx={idx} role="option" aria-selected={isActive}>
+                <button onMouseEnter={() => setActive(idx)} onClick={() => choose(it)} className={cx("flex w-full items-center gap-3 py-2 pl-[60px] pr-4 text-left", isActive && "bg-[#F5F3EE]")}>
+                  <CornerDownLeft className="h-4 w-4 -scale-x-100 text-[#B5AE9D]" />
+                  <span className="flex-1 text-sm text-[#343434]">{it.program}</span>
+                  <span className="lr-b3 text-[#6B665C]">{it.program === "Journey" ? "Now the app" : "Legacy"}</span>
+                  {current && <Check className="h-4 w-4 text-[#003E07]" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="flex items-center gap-4 border-t border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] px-4 py-2 text-[11px] text-[#5A5650]">
+          <span className="flex items-center gap-1"><Kbd>↑</Kbd><Kbd>↓</Kbd> navigate</span>
+          <span className="flex items-center gap-1"><Kbd>↵</Kbd> set context</span>
+          <span className="ml-auto">Your place in the caseload is kept</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Slide-over drawer shell                                            */
+/* ------------------------------------------------------------------ */
+
+function Drawer({ title, subtitle, icon: Icon, onClose, children, footer }) {
+  return (
+    <div className="fixed inset-0 z-40 flex justify-end">
+      <div className="absolute inset-0 bg-[#343434]/35 lr-fade" onClick={onClose} />
+      <aside role="dialog" aria-modal="true" aria-label={title} className="relative flex h-full w-full max-w-[460px] flex-col border-l border-[rgba(52,52,52,0.12)] bg-white shadow-2xl lr-slide">
+        <header className="flex items-start gap-3 border-b border-[rgba(52,52,52,0.12)] px-6 py-5">
+          <span className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-md bg-[#003E07]/[0.08] text-[#003E07]"><Icon className="h-4 w-4" /></span>
+          <div className="flex-1">
+            <h2 className="lr-h2 text-[#003E07]">{title}</h2>
+            {subtitle && <p className="lr-b2 text-[#5A5650]">{subtitle}</p>}
+          </div>
+          <button onClick={onClose} aria-label="Close" className="rounded p-1 text-[#6B665C] hover:bg-[#F0EEE8] hover:text-[#343434]"><X className="h-5 w-5" /></button>
+        </header>
+        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <footer className="flex items-center justify-end gap-2 border-t border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] px-6 py-4">{footer}</footer>
+      </aside>
+    </div>
+  );
+}
+
+const Label = ({ children, htmlFor }) => (
+  <label htmlFor={htmlFor} className="mb-1.5 block lr-b3 text-[#5A5650]">{children}</label>
+);
+const inputCls = "w-full rounded-md border border-[rgba(52,52,52,0.22)] bg-white px-3 py-2 text-sm text-[#343434] placeholder:text-[#6B665C] focus:border-[#003E07] focus:outline-none focus:ring-2 focus:ring-[#003E07]/20";
+
+function Segmented({ options, value, onChange }) {
+  return (
+    <div className="grid gap-1 rounded-lg bg-[#F5F3EE] p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0,1fr))` }}>
+      {options.map((o) => (
+        <button
+          key={o}
+          type="button"
+          onClick={() => onChange(o)}
+          className={cx("rounded-md px-2 py-1.5 text-xs font-semibold transition", value === o ? "bg-white text-[#003E07] shadow-sm" : "text-[#5A5650] hover:text-[#343434]")}
+        >
+          {o}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function OfflineNote() {
+  return (
+    <div className="mb-4 flex items-start gap-2 rounded-md border border-[rgba(52,52,52,0.22)] bg-[#FFFDF7] px-3 py-2.5 text-xs text-[#343434]">
+      <CloudOff className="mt-0.5 h-4 w-4 shrink-0" />
+      You're offline. This saves on your device and syncs to the record when you reconnect.
+    </div>
+  );
+}
+
+const CHANNELS = [
+  { id: "SMS", hint: "Text message to their phone" },
+  { id: "Email", hint: "Sent to the email on file" },
+  { id: "Portal", hint: "Shows up in their Journey app" },
+];
+
+function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJumpToConsent }) {
+  const recipients = [
+    { id: "client", name: fullName(client), rel: "Client", allowed: true },
+    ...client.support.map((s) => ({ id: s.name, name: s.name, rel: s.rel, allowed: state.releaseVerified })),
+  ];
+  const initial = recipients.find((r) => r.id === preset && r.allowed)?.id || "client";
+  const [to, setTo] = useState(initial);
+  const [channel, setChannel] = useState("SMS");
+  const [body, setBody] = useState("");
+  const [noteOn, setNoteOn] = useState(false);
+  const [note, setNote] = useState("");
+  const [followUp, setFollowUp] = useState(false);
+  const [followDate, setFollowDate] = useState("");
+  const toObj = recipients.find((r) => r.id === to);
+  const blocked = !toObj?.allowed;
+  const valid = body.trim().length > 1 && !blocked;
+  const firstName = toObj?.id === "client" ? client.first : toObj?.name.split(" ")[0];
+  const templates = {
+    "Check-in": `Hi ${firstName}, checking in on how this week is going. Reply whenever you can.`,
+    Reminder: `Hi ${firstName}, a quick reminder about the upcoming appointment. Let me know if a ride through LoopRides would help.`,
+    "Ride confirmed": `Hi ${firstName}, the LoopRides pickup is confirmed. The driver will text when they're 10 minutes out.`,
+  };
+  const send = () =>
+    valid && onSend({ to: toObj, channel, body: body.trim(), note: noteOn ? note.trim() : "", followUp: followUp && followDate ? followDate : null });
+
+  return (
+    <Drawer
+      title="Contact"
+      subtitle={`${fullName(client)} · #${client.code}`}
+      icon={MessageSquare}
+      onClose={onClose}
+      footer={
+        <>
+          <Btn variant="ghost" onClick={onClose}>Cancel</Btn>
+          <Btn onClick={send} disabled={!valid}><Send className="h-4 w-4" />{offline ? "Queue and log" : "Send and log"}</Btn>
+        </>
+      }
+    >
+      {offline && <OfflineNote />}
+      <div className="space-y-5">
+        <div>
+          <Label>To</Label>
+          <ul className="space-y-1.5">
+            {recipients.map((r) => (
+              <li key={r.id}>
+                <button
+                  type="button"
+                  disabled={!r.allowed}
+                  onClick={() => setTo(r.id)}
+                  className={cx(
+                    "flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left transition",
+                    to === r.id ? "border-[#003E07] bg-[#003E07]/[0.04]" : "border-[rgba(52,52,52,0.12)] hover:border-[rgba(52,52,52,0.28)]",
+                    !r.allowed && "cursor-not-allowed bg-[#FFFDF7] opacity-70 hover:border-[rgba(52,52,52,0.12)]"
+                  )}
+                >
+                  <span className={cx("flex h-4 w-4 items-center justify-center rounded-full border", to === r.id ? "border-[#003E07]" : "border-[rgba(52,52,52,0.22)]")}>
+                    {to === r.id && <span className="h-2 w-2 rounded-full bg-[#003E07]" />}
+                  </span>
+                  <span className="flex-1">
+                    <span className="lr-b2 block text-[#343434]">{r.name}</span>
+                    <span className="block text-xs text-[#5A5650]">{r.rel}</span>
+                  </span>
+                  {!r.allowed && <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#92400E]"><Lock className="h-4 w-4" /> Release needed</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+          {!state.releaseVerified && client.support.length > 0 && (
+            <p className="mt-2 text-xs text-[#5A5650]">
+              Support circle contacts unlock once the legal release is verified.{" "}
+              <button onClick={onJumpToConsent} className="font-semibold text-[#003E07] underline underline-offset-2">Review release</button>
+            </p>
+          )}
+        </div>
+
+        <div>
+          <Label>Send by</Label>
+          <Segmented options={CHANNELS.map((c) => c.id)} value={channel} onChange={setChannel} />
+          <p className="mt-1.5 text-xs text-[#5A5650]">{CHANNELS.find((c) => c.id === channel).hint}. Calls and in-person visits are arranged directly between you and {client.first}.</p>
+        </div>
+
+        <div>
+          <Label htmlFor="contact-msg">Message</Label>
+          <div className="mb-2 flex flex-wrap gap-1.5">
+            {Object.entries(templates).map(([k, v]) => (
+              <button key={k} type="button" onClick={() => setBody(v)} className="rounded-full border border-[rgba(52,52,52,0.12)] bg-white px-2.5 py-1 text-xs font-semibold text-[#343434] hover:border-[#003E07]/40 hover:bg-[#003E07]/[0.03]">{k}</button>
+            ))}
+          </div>
+          <textarea
+            id="contact-msg"
+            autoFocus
+            rows={6}
+            value={body}
+            onChange={(e) => setBody(e.target.value)}
+            onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") send(); }}
+            placeholder={`Write to ${toObj?.name || client.first}`}
+            className={cx(inputCls, "resize-none")}
+          />
+          <p className="mt-1.5 flex justify-between text-[11px] text-[#6B665C]"><span>{body.length}/480</span><span><Kbd>⌘</Kbd> <Kbd>↵</Kbd> to send</span></p>
+        </div>
+
+        <div className="rounded-lg border border-[rgba(52,52,52,0.12)]">
+          <p className="lr-b3 border-b border-[rgba(52,52,52,0.08)] px-3 py-2 text-[#5A5650]">For the care team</p>
+          <div className="space-y-3 p-3">
+            <div className="flex items-center justify-between">
+              <span>
+                <span className="lr-b2 block text-[#343434]">Add an internal note</span>
+                <span className="block text-xs text-[#5A5650]">Saved to the timeline. Never sent to {toObj?.name || client.first}.</span>
+              </span>
+              <Switch checked={noteOn} onChange={setNoteOn} label="Add an internal note" />
+            </div>
+            {noteOn && (
+              <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What the next person should know." className={cx(inputCls, "resize-none")} aria-label="Internal note" />
+            )}
+            <div className="flex items-center justify-between border-t border-[rgba(52,52,52,0.08)] pt-3">
+              <span className="lr-b2 text-[#343434]">Schedule a follow-up</span>
+              <Switch checked={followUp} onChange={setFollowUp} label="Schedule a follow-up" />
+            </div>
+            {followUp && <input type="date" value={followDate} onChange={(e) => setFollowDate(e.target.value)} className={inputCls} aria-label="Follow-up date" />}
+          </div>
+        </div>
+      </div>
+    </Drawer>
+  );
+}
+
+function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
+  const pillarName = PILLAR_BY_ID[client.pillar].name;
+  const ranked = [...CASE_MANAGERS].sort((a, b) => (a.focus === pillarName ? 0 : 1) - (b.focus === pillarName ? 0 : 1) || a.load - b.load);
+  const minLoad = Math.min(...CASE_MANAGERS.map((m) => m.load));
+  const handoff = preset === "handoff";
+  const [to, setTo] = useState(handoff ? ranked[0].name : null);
+  const [reason, setReason] = useState(handoff ? "Needs action sooner than I can" : "Specialty fit");
+  const [note, setNote] = useState("");
+  const [warm, setWarm] = useState(true);
+  const valid = !!to && !offline;
+  return (
+    <Drawer
+      title="Transfer client"
+      subtitle={`${fullName(client)} · #${client.code}`}
+      icon={ArrowLeftRight}
+      onClose={onClose}
+      footer={
+        <>
+          <Btn variant="ghost" onClick={onClose}>Cancel</Btn>
+          <Btn onClick={() => valid && onTransfer({ to, reason, note: note.trim(), warm })} disabled={!valid}>Request transfer</Btn>
+        </>
+      }
+    >
+      {offline && (
+        <div className="mb-4 flex items-start gap-2 rounded-md border border-[#F3D88E] bg-[#FEF3C7] px-3 py-2.5 text-xs text-[#92400E]">
+          <WifiOff className="mt-0.5 h-4 w-4 shrink-0" />
+          Transfers reassign the record, so they need a live connection. Log a contact instead and transfer once you're back online.
+        </div>
+      )}
+      <div className="space-y-5">
+        <div>
+          <Label>Receiving case manager</Label>
+          <ul className="space-y-1.5">
+            {ranked.map((m) => (
+              <li key={m.name}>
+                <button
+                  type="button"
+                  disabled={offline}
+                  onClick={() => setTo(m.name)}
+                  className={cx("flex w-full items-center gap-3 rounded-md border px-3 py-2.5 text-left transition disabled:opacity-60", to === m.name ? "border-[#003E07] bg-[#003E07]/[0.04]" : "border-[rgba(52,52,52,0.12)] hover:border-[rgba(52,52,52,0.28)]")}
+                >
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F3EE] text-xs font-semibold text-[#343434]">{m.name.replace(". ", "")[0]}{m.name.split(" ")[1][0]}</span>
+                  <span className="flex-1">
+                    <span className="block text-sm font-semibold text-[#343434]">{m.name}</span>
+                    <span className="block text-xs text-[#5A5650]">{m.focus}</span>
+                    {(m.focus === pillarName || m.load === minLoad) && (
+                      <span className="mt-1 inline-block rounded bg-[#003E07]/[0.07] px-1.5 py-px text-[11px] font-semibold text-[#003E07]">
+                        {m.focus === pillarName ? "Best fit for this case" : "Most capacity"}
+                      </span>
+                    )}
+                  </span>
+                  <span className="text-xs text-[#5A5650]">{m.load} clients</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <Label htmlFor="reason">Reason</Label>
+          <select id="reason" value={reason} onChange={(e) => setReason(e.target.value)} className={inputCls} disabled={offline}>
+            {["Needs action sooner than I can", "Specialty fit", "Caseload balance", "Client request", "Relocation"].map((r) => <option key={r}>{r}</option>)}
+          </select>
+        </div>
+        <div>
+          <Label htmlFor="handoff">Handoff note</Label>
+          <textarea id="handoff" rows={4} value={note} onChange={(e) => setNote(e.target.value)} disabled={offline} placeholder="Context the next case manager needs on day one." className={cx(inputCls, "resize-none")} />
+        </div>
+        <label className="flex items-start gap-3 rounded-lg border border-[rgba(52,52,52,0.12)] p-3">
+          <input type="checkbox" checked={warm} onChange={(e) => setWarm(e.target.checked)} disabled={offline} className="mt-0.5 h-4 w-4 accent-[#003E07]" />
+          <span>
+            <span className="block text-sm font-semibold text-[#343434]">Warm handoff</span>
+            <span className="block text-xs text-[#5A5650]">Schedule a three-way intro so {client.first} meets their new case manager with you there.</span>
+          </span>
+        </label>
+        <p className="text-xs text-[#5A5650]">{client.first} stays on your caseload until the receiving case manager accepts.</p>
+      </div>
+    </Drawer>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Support circle (consent gated)                                     */
+/* ------------------------------------------------------------------ */
+
+function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef, highlight }) {
+  const [confirming, setConfirming] = useState(false);
+  const [checked, setChecked] = useState(false);
+  const verified = state.releaseVerified;
+  useEffect(() => { setConfirming(false); setChecked(false); }, [client.code]);
+
+  const toggle = (next) => {
+    if (next) { setConfirming(true); setChecked(false); }
+    else onVerify(false);
+  };
+
+  return (
+    <section ref={cardRef} className={cx("rounded-lg border bg-white p-5 transition-shadow", highlight ? "border-[#003E07] shadow-[0_0_0_3px_rgba(0,62,7,0.12)]" : "border-[rgba(52,52,52,0.12)]")}>
+      <div className="flex items-start justify-between">
+        <div>
+          <p className="lr-b3 text-[#5A5650]">Family Support Network</p>
+          <h3 className="lr-h3 mt-0.5 text-[#343434]">Support Circle</h3>
+        </div>
+        <Users className="h-4 w-4 text-[#6B665C]" />
+      </div>
+
+      <div className={cx("mt-4 flex items-center justify-between gap-3 rounded-md px-3 py-2.5", verified ? "bg-[#ECFDF5]" : "bg-[#FEF3C7]")}>
+        <span className="flex items-center gap-2 text-sm font-semibold text-[#343434]">
+          {verified ? <ShieldCheck className="h-4 w-4 text-[#003E07]" /> : <ShieldAlert className="h-4 w-4 text-[#92400E]" />}
+          Legal Release & Waiver Verified
+        </span>
+        <Switch checked={verified || confirming} onChange={toggle} label="Legal Release and Waiver Verified" disabled={offline || client.support.length === 0} />
+      </div>
+      {offline && <p className="mt-2 text-[11px] text-[#5A5650]">Consent changes need a live connection.</p>}
+
+      {confirming && !verified && (
+        <div className="mt-3 rounded-md border border-[rgba(52,52,52,0.12)] p-3 lr-rise">
+          <label className="flex items-start gap-2 text-xs text-[#343434]">
+            <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#003E07]" />
+            I reviewed the signed release and waiver on file (Form LR-7, signed by {client.first}) and it covers the scopes listed below.
+          </label>
+          <div className="mt-3 flex justify-end gap-2">
+            <Btn variant="ghost" className="px-2.5 py-1.5 text-xs" onClick={() => setConfirming(false)}>Cancel</Btn>
+            <Btn className="px-2.5 py-1.5 text-xs" disabled={!checked} onClick={() => { onVerify(true); setConfirming(false); }}>Confirm verification</Btn>
+          </div>
+        </div>
+      )}
+
+      {!verified && !confirming && client.support.length > 0 && (
+        <p className="mt-3 text-xs leading-relaxed text-[#92400E]">
+          Updates to this circle are blocked. Verify the signed release before sharing anything about {client.first}.
+        </p>
+      )}
+
+      {client.support.length === 0 ? (
+        <p className="mt-4 text-sm text-[#5A5650]">No authorized contacts on file.</p>
+      ) : (
+        <ul className="mt-4 divide-y divide-[rgba(52,52,52,0.08)]">
+          {client.support.map((s) => (
+            <li key={s.name} className="py-3 first:pt-0 last:pb-0">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-[#343434]">{s.name}</p>
+                  <p className="text-xs text-[#5A5650]">{s.rel}</p>
+                  <p className="mt-1 tabular-nums text-xs text-[#5A5650]">{verified ? s.phone : `(•••) •••-${s.phone.slice(-4)}`}</p>
+                </div>
+                <button
+                  onClick={() => verified && onShare(s.name)}
+                  disabled={!verified}
+                  title={verified ? "Share an update" : "Blocked until the release is verified"}
+                  className={cx(
+                    "inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold transition",
+                    verified ? "border-[rgba(52,52,52,0.22)] text-[#343434] hover:bg-[#F3F1EC]" : "cursor-not-allowed border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] text-[#6B665C]"
+                  )}
+                >
+                  {verified ? <Send className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+                  Share update
+                </button>
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1">
+                {s.scope.map((sc) => (
+                  <span key={sc} className="rounded bg-[#F5F3EE] px-1.5 py-0.5 text-[11px] font-semibold text-[#5A5650]">{sc}</span>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Activity timeline                                                  */
+/* ------------------------------------------------------------------ */
+
+const ENTRY_ICON = {
+  contact: PhoneCall,
+  message: MessageSquare,
+  system: FileText,
+  transfer: ArrowLeftRight,
+  consent: ShieldCheck,
+  legal: Scale,
+};
+
+function Timeline({ entries }) {
+  return (
+    <ol className="relative">
+      {entries.map((e, i) => {
+        const Icon = ENTRY_ICON[e.type] || FileText;
+        const last = i === entries.length - 1;
+        return (
+          <li key={e.id} className={cx("relative flex gap-4 pb-6", e.fresh && "lr-rise")}>
+            {!last && <span className="absolute left-[15px] top-8 h-[calc(100%-24px)] w-px bg-[rgba(52,52,52,0.14)]" aria-hidden="true" />}
+            <span className={cx("relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ring-4 ring-white", e.fresh ? "bg-[#003E07] text-[#FFF8E3]" : "bg-[#F5F3EE] text-[#5A5650]")}>
+              <Icon className="h-4 w-4" />
+            </span>
+            <div className={cx("min-w-0 flex-1 rounded-md", e.fresh && "-mx-2 -my-1 bg-[#F5F3EE] px-2 py-1")}>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <p className="lr-h3 text-[#343434]">{e.title}</p>
+                {e.fresh && <span className="rounded bg-[#003E07] px-1.5 py-px lr-b3 text-[#FFF8E3]">New</span>}
+                {e.status === "pending" && (
+                  <span className="inline-flex items-center gap-1 rounded border border-[rgba(52,52,52,0.22)] bg-white px-1.5 py-px lr-b3 text-[#5A5650]">
+                    <CloudOff className="h-4 w-4" /> Queued
+                  </span>
+                )}
+              </div>
+              {e.body && <p className="lr-b1 mt-0.5 whitespace-pre-line text-[#343434]">{e.body}</p>}
+              <p className="lr-b3 mt-1.5 text-[#5A5650]">{fmtStamp(e.ts)} · {e.author}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Edge-case state switcher                                           */
+/* ------------------------------------------------------------------ */
+
+const MODES = [
+  { id: "normal", label: "Normal Caseload", desc: "A typical day, 4 urgent flags", Icon: LayoutGrid },
+  { id: "rush", label: "High-Volume Rush", desc: "65+ urgent cases at once", Icon: Zap },
+  { id: "offline", label: "Offline Sync Mode", desc: "Saves queue on device", Icon: WifiOff },
+  { id: "empty", label: "Empty State", desc: "New hire, nothing assigned", Icon: Inbox },
+];
+
+function SortMenu({ value, onChange }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const h = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, []);
+  const cur = SORTS.find((x) => x.id === value);
+  return (
+    <div className="relative shrink-0" ref={ref}>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className="inline-flex items-center gap-1.5 rounded-md border border-[rgba(52,52,52,0.12)] bg-white px-2.5 py-1 text-xs font-semibold text-[#343434] hover:border-[rgba(52,52,52,0.28)]"
+      >
+        <ArrowUpDown className="h-4 w-4 text-[#5A5650]" />
+        <span className="text-[#5A5650]">Sort:</span> {cur.label}
+        <ChevronDown className="h-4 w-4 text-[#6B665C]" />
+      </button>
+      {open && (
+        <div role="menu" className="absolute right-0 z-30 mt-1.5 w-72 overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white py-1 shadow-xl lr-pop">
+          {SORTS.map((o) => (
+            <button
+              key={o.id}
+              role="menuitemradio"
+              aria-checked={value === o.id}
+              onClick={() => { onChange(o.id); setOpen(false); }}
+              className="flex w-full items-start gap-3 px-3 py-2 text-left hover:bg-[#F3F1EC]"
+            >
+              <span className="flex-1">
+                <span className="block text-sm font-semibold text-[#343434]">
+                  {o.label}
+                  {o.id === "urgent" && <span className="ml-1.5 rounded bg-[#F5F3EE] px-1 py-px text-[11px] font-semibold text-[#5A5650]">Default</span>}
+                </span>
+                <span className="block text-xs text-[#5A5650]">{o.desc}</span>
+              </span>
+              {value === o.id && <Check className="mt-0.5 h-4 w-4 text-[#003E07]" />}
+            </button>
+          ))}
+          <p className="border-t border-[rgba(52,52,52,0.08)] px-3 py-2 text-[11px] text-[#6B665C]">Remembered on this device</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ModeSwitcher({ mode, onChange }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const h = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, []);
+  const cur = MODES.find((m) => m.id === mode);
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className="inline-flex items-center gap-2 rounded-md border border-[rgba(52,52,52,0.12)] bg-white px-3 py-1.5 text-xs font-semibold text-[#343434] shadow-sm hover:border-[rgba(52,52,52,0.28)]"
+      >
+        <SlidersHorizontal className="h-4 w-4 text-[#5A5650]" />
+        <span className="text-[#5A5650]">State:</span> {cur.label}
+        <ChevronDown className="h-4 w-4 text-[#6B665C]" />
+      </button>
+      {open && (
+        <div role="menu" className="absolute right-0 z-30 mt-1.5 w-64 overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white py-1 shadow-xl lr-pop">
+          <p className="px-3 pb-1 pt-2 lr-b3 text-[#6B665C]">Prototype states</p>
+          {MODES.map((m) => (
+            <button
+              key={m.id}
+              role="menuitemradio"
+              aria-checked={mode === m.id}
+              onClick={() => { onChange(m.id); setOpen(false); }}
+              className="flex w-full items-start gap-3 px-3 py-2 text-left hover:bg-[#F3F1EC]"
+            >
+              <m.Icon className={cx("mt-0.5 h-4 w-4", mode === m.id ? "text-[#003E07]" : "text-[#6B665C]")} />
+              <span className="flex-1">
+                <span className="block text-sm font-semibold text-[#343434]">{m.label}</span>
+                <span className="block text-xs text-[#5A5650]">{m.desc}</span>
+              </span>
+              {mode === m.id && <Check className="mt-0.5 h-4 w-4 text-[#003E07]" />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  LoopRoots v0.1 Design System (live reference page)                 */
+/* ------------------------------------------------------------------ */
+
+function relLum(hex) {
+  const n = hex.replace("#", "");
+  const ch = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)));
+  return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+}
+function contrast(a, b) {
+  const [hi, lo] = [relLum(a), relLum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+function rating(r, large) {
+  if (r >= 7) return { label: "AAA", tone: "pass" };
+  if (r >= 4.5) return { label: "AA", tone: "pass" };
+  if (r >= 3 && large) return { label: "AA large", tone: "pass" };
+  return { label: "Fail", tone: "fail" };
+}
+
+const DS_BRAND = [
+  { name: "Loop Ivory", hex: "#FFF8E3", role: "Text and labels on Pine and Slate. Not used as a page background.", ink: "#343434" },
+  { name: "Loop Pine", hex: "#003E07", role: "Primary CTAs, active nav, H1 headers, dark anchor banners.", ink: "#FFF8E3" },
+  { name: "Loop Marigold", hex: "#ECB748", role: "Milestones, indicator bars, large numerals. Pine or Slate surfaces only.", ink: "#003E07" },
+  { name: "Loop Slate", hex: "#343434", role: "Body copy, form labels, dark summary cards.", ink: "#FFF8E3" },
+];
+const DS_SURFACES = [
+  { name: "Card", hex: "#FFFFFF", note: "Elevated content" },
+  { name: "Canvas", hex: "#FFFDF7", note: "App background and sidebar" },
+  { name: "Tint", hex: "#F5F3EE", note: "Chips, hovers, control tracks" },
+  { name: "Muted ink", hex: "#5A5650", note: "Metadata, helper text" },
+];
+const DS_SEMANTIC = [
+  { name: "Urgent · Action needed", fg: "#92400E", bg: "#FEF3C7", use: "Alerts, release needed, nearing deadlines" },
+  { name: "Verified · Counsel covered", fg: "#003E07", bg: "#ECFDF5", use: "Legal coverage, verified releases, stable" },
+  { name: "Escalation", fg: "#991B1B", bg: "#FEF2F2", use: "Overdue, top-priority banners" },
+  { name: "Within the day", fg: "#9A3412", bg: "#FFEDD5", use: "Time band added for the triage queue" },
+];
+const DS_PAIRS = [
+  { fg: "#343434", bg: "#FFFDF7", use: "Body copy on canvas" },
+  { fg: "#003E07", bg: "#FFFDF7", use: "H1 headers on canvas" },
+  { fg: "#FFF8E3", bg: "#003E07", use: "Primary CTA label, anchor banners" },
+  { fg: "#ECB748", bg: "#003E07", use: "Marigold accents on Pine", large: true },
+  { fg: "#ECB748", bg: "#343434", use: "Marigold accents on Slate", large: true },
+  { fg: "#003E07", bg: "#ECB748", use: "Marigold CTA label" },
+  { fg: "#5A5650", bg: "#FFFDF7", use: "Muted metadata on canvas" },
+  { fg: "#5A5650", bg: "#F5F3EE", use: "Muted text on tint chips" },
+  { fg: "#92400E", bg: "#FEF3C7", use: "Urgent status" },
+  { fg: "#003E07", bg: "#ECFDF5", use: "Verified status" },
+  { fg: "#991B1B", bg: "#FEF2F2", use: "Escalation status" },
+  { fg: "#ECB748", bg: "#FFFDF7", use: "Never. Marigold text on the canvas", never: true },
+  { fg: "#ECB748", bg: "#FFFFFF", use: "Never. Marigold text on white", never: true },
+];
+const DS_TYPE = [
+  { token: "H1", cls: "lr-h1 text-[#003E07]", spec: "Montserrat · 26/34 · Bold · −0.01em", use: "Page headers, client names", sample: "Aaliyah Rae" },
+  { token: "H2", cls: "lr-h2 text-[#343434]", spec: "Montserrat · 19/26 · Bold", use: "Section and drawer headers", sample: "Urgent Responses" },
+  { token: "H3", cls: "lr-h3 text-[#343434]", spec: "Montserrat · 14/20 · SemiBold", use: "Card titles, initiatives, client list names", sample: "Support Circle" },
+  { token: "B1", cls: "lr-b1 text-[#343434]", spec: "Montserrat · 14/21 · SemiBold", use: "Table rows, notes, timeline copy", sample: "Confirmed the LoopRides pickup for the hearing." },
+  { token: "B2", cls: "lr-b2 text-[#343434]", spec: "Montserrat · 13/18 · SemiBold", use: "Form inputs, metadata, drawer labels", sample: "Enrolled Mar 2026 · #AF39K" },
+  { token: "B3", cls: "lr-b3 text-[#5A5650]", spec: "Montserrat · 11/16 · Bold · Uppercase · +0.06em", use: "Eyebrows, timestamps, column headers", sample: "Today · 8:42 AM" },
+];
+const DS_ICONS = [
+  ["LayoutGrid", LayoutGrid], ["PhoneCall", PhoneCall], ["MessageSquare", MessageSquare], ["ArrowLeftRight", ArrowLeftRight],
+  ["ShieldCheck", ShieldCheck], ["ShieldAlert", ShieldAlert], ["Scale", Scale], ["Home", Home],
+  ["Bus", Bus], ["HeartHandshake", HeartHandshake], ["GraduationCap", GraduationCap], ["CloudOff", CloudOff],
+];
+
+function DsSection({ eyebrow, title, children, note }) {
+  return (
+    <section className="mt-10">
+      <p className="lr-b3 text-[#5A5650]">{eyebrow}</p>
+      <h2 className="lr-h2 mt-1 text-[#343434]">{title}</h2>
+      {note && <p className="lr-b1 mt-1 max-w-2xl text-[#5A5650]">{note}</p>}
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+function DesignSystemView() {
+  const states = ["rest", "hover", "focus", "disabled"];
+  const stateLabel = { rest: "Default", hover: "Hover", focus: "Focus", disabled: "Disabled" };
+  return (
+    <div className="lr-fade">
+      <p className="lr-b3 text-[#5A5650]">LoopRoots v0.2</p>
+      <h1 className="lr-h1 text-[#003E07]">Design System</h1>
+      <p className="lr-b1 mt-2 max-w-2xl text-[#343434]">
+        The tokens, type and components behind LoopTroop CM, taken from the LoopRoots Rebrand Guide. Every screen in this prototype draws from this page. Contrast ratios below are calculated live from the hex values.
+      </p>
+
+      {/* Brand colors */}
+      <DsSection eyebrow="Foundations" title="Brand palette">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {DS_BRAND.map((c) => (
+            <div key={c.name} className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+              <div className="flex h-24 items-end p-3" style={{ background: c.hex }}>
+                <span className="lr-b3" style={{ color: c.ink }}>{c.name}</span>
+              </div>
+              <div className="p-3">
+                <p className="lr-h3 tabular-nums text-[#343434]">{c.hex}</p>
+                <p className="lr-b2 mt-1 text-[#5A5650]">{c.role}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {DS_SURFACES.map((c) => (
+            <div key={c.name} className="flex items-center gap-3 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-3">
+              <span className="h-9 w-9 shrink-0 rounded-md border border-[rgba(52,52,52,0.12)]" style={{ background: c.swatch || c.hex }} />
+              <span className="min-w-0">
+                <span className="lr-h3 block text-[#343434]">{c.name}</span>
+                <span className="lr-b2 block truncate tabular-nums text-[#5A5650]">{c.hex}</span>
+                <span className="lr-b2 block text-[#5A5650]">{c.note}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </DsSection>
+
+      {/* Semantic */}
+      <DsSection eyebrow="Foundations" title="Semantic status" note="Status tints are tuned to sit beside Pine and Marigold without competing. Text always uses the deep shade of its own family.">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {DS_SEMANTIC.map((t) => (
+            <div key={t.name} className="flex items-center justify-between gap-3 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-3">
+              <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ color: t.fg, background: t.bg }}>{t.name}</span>
+              <span className="lr-b2 text-right text-[#5A5650]">{t.use}<br /><span className="tabular-nums">{t.fg} on {t.bg}</span></span>
+            </div>
+          ))}
+        </div>
+      </DsSection>
+
+      {/* Contrast */}
+      <DsSection eyebrow="Accessibility" title="WCAG pairing matrix" note="AA needs 4.5:1 for body text and 3:1 for large text (24px, or 19px bold). Marigold passes AA on Pine and Slate, and the brand still keeps it to numerals, badges, indicator bars and icons there.">
+        <div className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+          <table className="w-full text-left">
+            <thead className="bg-[#FFFDF7]">
+              <tr className="lr-b3 text-[#5A5650]">
+                <th className="px-4 py-2.5 font-bold">Sample</th>
+                <th className="px-4 py-2.5 font-bold">Pairing</th>
+                <th className="px-4 py-2.5 font-bold">Ratio</th>
+                <th className="px-4 py-2.5 font-bold">Rating</th>
+                <th className="px-4 py-2.5 font-bold">Use</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[rgba(52,52,52,0.08)]">
+              {DS_PAIRS.map((p) => {
+                const r = contrast(p.fg, p.bg);
+                const rt = p.never ? { label: "Fail", tone: "fail" } : rating(r, p.large);
+                return (
+                  <tr key={p.fg + p.bg} className="lr-b2 text-[#343434]">
+                    <td className="px-4 py-2.5">
+                      <span className="inline-flex h-9 w-20 items-center justify-center rounded-md border border-[rgba(52,52,52,0.12)] text-lg font-bold" style={{ color: p.fg, background: p.bg }}>Aa</span>
+                    </td>
+                    <td className="px-4 py-2.5 tabular-nums">{p.fg} on {p.bg}</td>
+                    <td className="px-4 py-2.5 tabular-nums">{r.toFixed(2)}:1</td>
+                    <td className="px-4 py-2.5">
+                      <span className={cx("rounded-full px-2 py-0.5 text-xs font-semibold", rt.tone === "pass" ? "bg-[#ECFDF5] text-[#003E07]" : "bg-[#FEF2F2] text-[#991B1B]")}>{rt.label}</span>
+                    </td>
+                    <td className={cx("px-4 py-2.5", p.never && "font-semibold text-[#991B1B]")}>{p.use}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </DsSection>
+
+      {/* Type */}
+      <DsSection eyebrow="Foundations" title="Type scale" note="Montserrat runs the whole product, SemiBold and up, so nothing reads thin on the cream canvas. Playfair Display is kept for the LoopRoots wordmark only.">
+        <div className="divide-y divide-[rgba(52,52,52,0.08)] rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+          {DS_TYPE.map((t) => (
+            <div key={t.token} className="grid grid-cols-[56px_minmax(0,1fr)_280px] items-center gap-4 px-5 py-4">
+              <span className="lr-b3 text-[#003E07]">{t.token}</span>
+              <span className={t.cls}>{t.sample}</span>
+              <span className="lr-b2 text-[#5A5650]">{t.spec}<br />{t.use}</span>
+            </div>
+          ))}
+        </div>
+      </DsSection>
+
+      {/* CTAs */}
+      <DsSection eyebrow="Components" title="Buttons" note="Secondary rests as a Pine outline on a white fill with a soft shadow, then fills Pine on hover. Primary is reserved for committing an action, like Send. Focus rings are 2px Pine with a 2px offset.">
+        <div className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+          <div className="grid grid-cols-[120px_repeat(4,minmax(0,1fr))] gap-4 border-b border-[rgba(52,52,52,0.08)] bg-[#FFFDF7] px-5 py-2.5">
+            <span />
+            {states.map((st) => <span key={st} className="lr-b3 text-[#5A5650]">{stateLabel[st]}</span>)}
+          </div>
+          {["primary", "secondary", "ghost"].map((v) => (
+            <div key={v} className="grid grid-cols-[120px_repeat(4,minmax(0,1fr))] items-center gap-4 bg-[#FFFDF7] px-5 py-4">
+              <span className="lr-h3 capitalize text-[#343434]">{v}</span>
+              {states.map((st) => (
+                <span key={st}>
+                  <span className={cx(CTA.base, CTA[v][st], st === "disabled" && "cursor-not-allowed")} aria-hidden="true">
+                    <MessageSquare className="h-4 w-4" /> Contact
+                  </span>
+                </span>
+              ))}
+            </div>
+          ))}
+          <div className="grid grid-cols-[120px_repeat(4,minmax(0,1fr))] items-center gap-4 bg-[#003E07] px-5 py-4">
+            <span className="lr-h3 text-[#FFF8E3]">Marigold<br /><span className="lr-b3 text-[#FFF8E3]/75">Pine only</span></span>
+            {states.map((st) => (
+              <span key={st}>
+                <span className={cx(CTA.base, CTA.marigold[st])} aria-hidden="true">
+                  <CheckCircle2 className="h-4 w-4" /> Verify release
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </DsSection>
+
+      {/* Triage system */}
+      <DsSection eyebrow="Patterns" title="Triage signals" note="Color tells time. Tags tell stakes. Safety, housing and legal cases due within 3 days pin to the top, survivors first.">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
+          {["overdue", "today", "nearing", "later", "stable"].map((b) => (
+            <div key={b} className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+              <div className={cx("h-1.5", BAND[b].bar)} />
+              <div className="p-3">
+                <p className="lr-h3 text-[#343434]">{BAND[b].label}</p>
+                <p className={cx("lr-b2 mt-1", BAND[b].due)}>
+                  {{ overdue: "2d overdue", today: "12h left", nearing: "Due in 2d", later: "Due in 5d", stable: "1w ago" }[b]}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#343434] bg-[#343434] px-2 py-0.5 text-[11px] font-semibold text-[#FFF8E3]"><ShieldAlert className="h-4 w-4 text-[#ECB748]" /> Survivor safety</span>
+          <span className="lr-b2 text-[#5A5650]">Top priority, inside the 3-day window</span>
+          <span className="mx-2 h-4 w-px bg-[#C9C2B0]" />
+          <span className="rounded-full border border-[#343434]/15 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#343434]">Housing at risk</span>
+          <span className="lr-b2 text-[#5A5650]">High stakes, ample time left</span>
+        </div>
+      </DsSection>
+
+      {/* Icons */}
+      <DsSection eyebrow="Components" title="Iconography" note="Lucide, outline, 2px stroke, currentColor. 16px inline with text and inside controls. 20px for navigation and empty states. Every icon sits beside a label or carries an aria-label.">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          {[16, 20].map((size) => (
+            <div key={size} className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
+              <p className="lr-b3 text-[#5A5650]">{size}px · {size === 16 ? "inline and controls" : "navigation and empty states"}</p>
+              <div className="mt-3 grid grid-cols-6 gap-3">
+                {DS_ICONS.map(([name, Icon]) => (
+                  <span key={name} title={name} className="flex h-10 items-center justify-center rounded-md bg-[#F5F3EE] text-[#003E07]">
+                    <Icon style={{ width: size, height: size }} strokeWidth={2} aria-hidden="true" />
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </DsSection>
+
+      {/* Imagery */}
+      <DsSection eyebrow="Guidelines" title="Imagery">
+        <div className="flex items-start gap-4 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#003E07] text-[#ECB748]"><ImageIcon className="h-5 w-5" /></span>
+          <ul className="lr-b1 list-disc space-y-1 pl-4 text-[#343434]">
+            <li>No AI-generated images or illustrations, anywhere.</li>
+            <li>Photography is real and free-use (Unsplash, Pexels), showing dignity, connection and support networks.</li>
+            <li>No incarceration imagery: bars, handcuffs, chain-link. No pity framing, cold clinical looks or dark filters.</li>
+            <li>Inside the product, clients appear as initials on Pine. Faces are never needed to do the work.</li>
+          </ul>
+        </div>
+      </DsSection>
+
+      {/* Shape */}
+      <DsSection eyebrow="Foundations" title="Shape and elevation">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[
+            ["Control radius", "6px", "Buttons, inputs, chips"],
+            ["Card radius", "8px", "Cards, drawers, banners"],
+            ["Card border", "1px", "rgba(52, 52, 52, 0.12)"],
+            ["Focus ring", "2px + 2px", "Pine ring, offset on canvas"],
+          ].map(([k, v, n]) => (
+            <div key={k} className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
+              <p className="lr-b3 text-[#5A5650]">{k}</p>
+              <p className="mt-1 text-[22px] font-bold text-[#003E07]">{v}</p>
+              <p className="lr-b2 mt-1 text-[#5A5650]">{n}</p>
+            </div>
+          ))}
+        </div>
+      </DsSection>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  App                                                                */
+/* ------------------------------------------------------------------ */
+
+export default function App() {
+  const [view, setView] = useState("caseload");
+  const [selectedCode, setSelectedCode] = useState(null);
+  const [ctx, setCtx] = useState({ pillar: null, program: null });
+  const [query, setQuery] = useState("");
+  const [searchQ, setSearchQ] = useState("");
+  const [mode, setMode] = useState("normal");
+  const [bannerOpen, setBannerOpen] = useState(true);
+  const [stableOpen, setStableOpen] = useState(false);
+  const [weekOpen, setWeekOpen] = useState(true);
+  const [switcherOpen, setSwitcherOpen] = useState(false);
+  const [drawer, setDrawer] = useState(null); // { type, preset }
+  const [store, setStore] = useState({});
+  const [intakes, setIntakes] = useState(SEED_INTAKES);
+  const [accepted, setAccepted] = useState([]);
+  const [toasts, setToasts] = useState([]);
+  const [rushShown, setRushShown] = useState(22);
+  const [tierFilter, setTierFilter] = useState(null);
+  const [sortMode, setSortModeRaw] = useState(() => {
+    try { const v = window.localStorage.getItem("looptroop.sort"); return SORTS.some((x) => x.id === v) ? v : "urgent"; } catch { return "urgent"; }
+  });
+  const setSortMode = (v) => {
+    setSortModeRaw(v);
+    setRushShown(22);
+    try { window.localStorage.setItem("looptroop.sort", v); } catch { /* storage unavailable */ }
+  };
+  const [consentPulse, setConsentPulse] = useState(false);
+
+  const scrollRef = useRef(null);
+  const savedScroll = useRef(0);
+  const seedCache = useRef({});
+  const consentRef = useRef(null);
+  const searchRef = useRef(null);
+  const offline = mode === "offline";
+
+  /* ---------- data ---------- */
+  const allClients = useMemo(() => {
+    if (mode === "empty") return [...accepted];
+    const base = [...SEED_ACTIVE, ...STABLE_GENERATED];
+    return mode === "rush" ? [...base, ...RUSH_GENERATED, ...accepted] : [...base, ...accepted];
+  }, [mode, accepted]);
+  const byCode = useMemo(() => Object.fromEntries(allClients.map((c) => [c.code, c])), [allClients]);
+  const selected = selectedCode ? byCode[selectedCode] : null;
+
+  const getState = useCallback(
+    (c) => {
+      if (store[c.code]) return store[c.code];
+      if (!seedCache.current[c.code]) seedCache.current[c.code] = seedState(c);
+      return seedCache.current[c.code];
+    },
+    [store]
+  );
+  const update = useCallback((c, fn) => {
+    setStore((s) => {
+      const cur = s[c.code] || seedCache.current[c.code] || (seedCache.current[c.code] = seedState(c));
+      return { ...s, [c.code]: fn(cur) };
+    });
+  }, []);
+
+  const toast = useCallback((msg, tone = "default") => {
+    const id = nextId();
+    setToasts((t) => [...t, { id, msg, tone }]);
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3800);
+  }, []);
+
+  const addEntry = useCallback(
+    (c, entry) => {
+      const e = { id: nextId(), ts: new Date(), author: ME.name, status: offline ? "pending" : "synced", fresh: true, ...entry };
+      update(c, (s) => ({ ...s, timeline: [e, ...s.timeline] }));
+    },
+    [offline, update]
+  );
+
+  /* ---------- filtering ---------- */
+  const matchesCtx = useCallback(
+    // Pillar context filters by the flag's owning pillar; program context matches any client enrolled in that program.
+    (c) => !ctx.pillar || (ctx.program ? c.programs.includes(ctx.program) : c.pillar === ctx.pillar),
+    [ctx]
+  );
+  const matchesQuery = (c, q) => {
+    const s = q.trim().toLowerCase();
+    if (!s) return true;
+    return `${c.first} ${c.last} ${c.code} ${c.issue} ${c.programs.join(" ")}`.toLowerCase().includes(s);
+  };
+
+  const filtered = useMemo(() => allClients.filter((c) => matchesCtx(c) && matchesQuery(c, query)), [allClients, matchesCtx, query]);
+  const lastContactH = useCallback(
+    (c) => {
+      const e = getState(c).timeline.find((x) => x.type === "contact" || x.type === "message");
+      return e ? (Date.now() - e.ts.getTime()) / 3600000 : Infinity;
+    },
+    [getState]
+  );
+  const comparator = useCallback(
+    (fallback) =>
+      sortMode === "due" ? sortByDueNext : sortMode === "contact" ? (a, b) => lastContactH(b) - lastContactH(a) || sortQueue(a, b) : fallback,
+    [sortMode, lastContactH]
+  );
+  const urgentAll = useMemo(
+    () => filtered.filter((c) => URGENT_TIERS.includes(c.tier) || isTopPriority(c)).sort(comparator(sortQueue)),
+    [filtered, comparator]
+  );
+  const urgent = tierFilter ? urgentAll.filter((c) => bandOf(c) === tierFilter) : urgentAll;
+  const week = useMemo(() => filtered.filter((c) => c.tier === "week" && !isTopPriority(c)).sort(comparator(sortByUrgency)), [filtered, comparator]);
+  const rowNote = (c) => (sortMode === "contact" ? fmtAgo(lastContactH(c)) : undefined);
+  const sortLabel = SORTS.find((x) => x.id === sortMode).label;
+  const stable = useMemo(() => filtered.filter((c) => c.tier === "stable").sort((a, b) => a.sort - b.sort), [filtered]);
+  const tierCounts = useMemo(() => {
+    const o = { overdue: 0, today: 0, nearing: 0 };
+    urgentAll.forEach((c) => { const b = bandOf(c); if (b in o) o[b]++; });
+    return o;
+  }, [urgentAll]);
+
+  const flagCounts = useMemo(() => {
+    const o = {};
+    allClients.forEach((c) => { if (c.tier !== "stable") o[c.pillar] = (o[c.pillar] || 0) + 1; });
+    return o;
+  }, [allClients]);
+
+  const pendingCount = useMemo(
+    () => Object.values(store).reduce((n, s) => n + s.timeline.filter((e) => e.status === "pending").length, 0),
+    [store]
+  );
+
+  /* ---------- navigation ---------- */
+  const openClient = (code) => {
+    if (scrollRef.current) savedScroll.current = scrollRef.current.scrollTop;
+    setSelectedCode(code);
+    setView("caseload");
+    requestAnimationFrame(() => scrollRef.current?.scrollTo({ top: 0 }));
+  };
+  const backToCaseload = () => {
+    const from = selectedCode;
+    setSelectedCode(null);
+    setDrawer(null);
+    requestAnimationFrame(() => {
+      scrollRef.current?.scrollTo({ top: savedScroll.current });
+      if (from) document.querySelector(`main [data-case-row="${from}"]`)?.focus({ preventScroll: true });
+    });
+  };
+  const goView = (v) => {
+    setView(v);
+    setSelectedCode(null);
+    setDrawer(null);
+    requestAnimationFrame(() => scrollRef.current?.scrollTo({ top: 0 }));
+  };
+
+  useEffect(() => {
+    if (selectedCode && !byCode[selectedCode]) setSelectedCode(null);
+  }, [byCode, selectedCode]);
+
+  /* ---------- keyboard ---------- */
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSwitcherOpen((o) => !o);
+        return;
+      }
+      const tag = (e.target.tagName || "").toLowerCase();
+      const typing = ["input", "textarea", "select"].includes(tag) || e.target.isContentEditable;
+      if (e.key === "Escape") {
+        if (switcherOpen) setSwitcherOpen(false);
+        else if (drawer) setDrawer(null);
+        else if (selectedCode && !typing) backToCaseload();
+        return;
+      }
+      if (typing || drawer || switcherOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (e.key === "/") {
+        e.preventDefault();
+        searchRef.current?.focus();
+        return;
+      }
+      if ((key === "j" || key === "k") && view === "caseload" && !selectedCode) {
+        const rows = [...document.querySelectorAll("main [data-case-row]")];
+        if (!rows.length) return;
+        e.preventDefault();
+        const i = rows.indexOf(document.activeElement);
+        const next = i < 0 ? 0 : key === "j" ? Math.min(rows.length - 1, i + 1) : Math.max(0, i - 1);
+        rows[next].focus();
+        rows[next].scrollIntoView({ block: "nearest" });
+        return;
+      }
+      if (key === "c") {
+        if (selectedCode) {
+          e.preventDefault();
+          setDrawer({ type: "contact" });
+        } else if (view === "caseload" && document.activeElement?.dataset?.caseRow) {
+          e.preventDefault();
+          openClient(document.activeElement.dataset.caseRow);
+          setDrawer({ type: "contact" });
+        }
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [switcherOpen, drawer, view, selectedCode]);
+
+  /* ---------- actions ---------- */
+  const ctxLabel = ctx.program || (ctx.pillar ? PILLAR_BY_ID[ctx.pillar].name : "All pillars");
+
+  const selectContext = (next) => {
+    setCtx(next);
+    setSwitcherOpen(false);
+    setRushShown(22);
+    const label = next.program || (next.pillar ? PILLAR_BY_ID[next.pillar].name : "All pillars");
+    if (selected) toast(`Context set to ${label}. You're still on ${fullName(selected)}'s profile.`);
+    else if (view !== "caseload") toast(`Context set to ${label}.`);
+  };
+
+  const changeMode = (next) => {
+    if (next === mode) return;
+    if (mode === "offline" && pendingCount > 0) {
+      setStore((s) => Object.fromEntries(Object.entries(s).map(([k, v]) => [k, { ...v, timeline: v.timeline.map((e) => ({ ...e, status: "synced" })) }])));
+      toast(`Back online. Synced ${pendingCount} queued ${pendingCount === 1 ? "change" : "changes"}.`, "success");
+    }
+    if (next === "rush") { setWeekOpen(false); setStableOpen(false); setRushShown(22); }
+    else { setWeekOpen(true); setTierFilter(null); }
+    if (next === "offline") toast("Offline mode. New notes and messages will queue on this device.");
+    setDrawer(null);
+    setMode(next);
+    requestAnimationFrame(() => scrollRef.current?.scrollTo({ top: 0 }));
+  };
+
+  const acceptIntake = (it) => {
+    setIntakes((list) => list.filter((x) => x.code !== it.code));
+    setAccepted((list) => [
+      ...list,
+      {
+        ...it, tier: "week", issue: "Intake assessment", due: "Due in 2d", sort: 48, programs: [it.program], enrolled: "Nov 2026",
+        legal: false, releaseVerified: false, support: [],
+        timeline: [{ ago: 1, type: "system", title: "Accepted to caseload", body: `${it.source}. Intake assessment due within 48 hours.`, author: ME.name }],
+      },
+    ]);
+    toast(`${fullName(it)} added to This Week.`, "success");
+  };
+
+  const jumpToConsent = () => {
+    setDrawer(null);
+    setTimeout(() => {
+      consentRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      setConsentPulse(true);
+      setTimeout(() => setConsentPulse(false), 1800);
+    }, 120);
+  };
+
+  /* ---------- render helpers ---------- */
+  const navItems = [
+    { id: "caseload", label: "Caseload", Icon: LayoutGrid },
+    { id: "intakes", label: "Intakes", Icon: CornerUpLeft, badge: intakes.length },
+    { id: "reports", label: "Reports", Icon: BarChart3 },
+    { id: "search", label: "Search", Icon: Search },
+    { id: "design", label: "Design System", Icon: Palette },
+  ];
+
+  const ActivePillarIcon = ctx.pillar ? PILLAR_BY_ID[ctx.pillar].Icon : LayoutGrid;
+
+  return (
+    <div className="font-ui flex h-screen w-full overflow-hidden bg-[#FFFDF7] text-[#343434] antialiased">
+      <GlobalStyles />
+
+      {/* ---------------- Sidebar ---------------- */}
+      <aside className="flex w-[232px] shrink-0 flex-col border-r border-[rgba(52,52,52,0.12)] bg-[#FFFDF7]">
+        <button
+          onClick={() => setSwitcherOpen(true)}
+          className="group mx-3 mt-4 flex items-center gap-2.5 rounded-lg px-2 py-2 text-left transition hover:bg-[#F3F1EC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003E07]"
+          aria-label="Open Journey program switcher"
+        >
+          <span className="min-w-0 flex-1 leading-tight">
+            <span className="font-display block text-[24px] font-semibold leading-8 tracking-[-0.01em] text-[#003E07]">LoopRoots</span>
+            <span className="flex items-center gap-1 lr-b3 text-[#5A5650]">
+              LoopTroop · CM <ChevronDown className="h-4 w-4 transition group-hover:translate-y-px" />
+            </span>
+          </span>
+        </button>
+        <div className="mx-5 mb-4 mt-0.5 flex items-center gap-1 text-[11px] text-[#6B665C]">
+          <Command className="h-4 w-4" /> K to switch programs
+        </div>
+
+        <nav className="flex-1 space-y-1 px-3" aria-label="Primary">
+          {navItems.map((n) => {
+            const active = view === n.id;
+            return (
+              <div key={n.id}>
+                <button
+                  onClick={() => goView(n.id)}
+                  aria-current={active ? "page" : undefined}
+                  className={cx(
+                    "relative flex w-full items-center gap-3 overflow-hidden rounded-md px-3 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003E07] focus-visible:ring-offset-2",
+                    active ? "bg-[#003E07] text-[#FFF8E3]" : "text-[#343434] hover:bg-[#F0EEE8]"
+                  )}
+                >
+                  {active && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-[#ECB748]" aria-hidden="true" />}
+                  <n.Icon className={cx("h-5 w-5", active ? "text-[#ECB748]" : "text-[#5A5650]")} />
+                  <span className="flex-1 text-left">{n.label}</span>
+                  {n.badge > 0 && <span className="rounded-full bg-[#ECB748] px-1.5 text-[11px] font-bold text-[#343434]">{n.badge}</span>}
+                </button>
+                {n.id === "caseload" && active && selected && (
+                  <p className="ml-[38px] mt-0.5 truncate border-l-2 border-[#003E07]/30 pl-2 text-xs text-[#003E07]">{fullName(selected)}</p>
+                )}
+              </div>
+            );
+          })}
+        </nav>
+
+        <p className="mx-5 mb-2 text-[11px] leading-4 text-[#5A5650]">Demo data. Every client, case and phone number here is fictional.</p>
+        <div className="px-3 pb-2">
+          <button onClick={() => toast("Settings aren't part of this prototype.")} className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-[#343434] hover:bg-[#F3F1EC]">
+            <Settings className="h-4 w-4 text-[#5A5650]" /> Settings
+          </button>
+        </div>
+        <div className="flex items-center gap-3 border-t border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] px-4 py-3">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#003E07] text-xs font-semibold text-[#ECB748]">JM</span>
+          <span className="flex-1 leading-tight">
+            <span className="block text-sm font-semibold">{ME.name}</span>
+            <span className="block text-xs text-[#5A5650]">{ME.role}</span>
+          </span>
+          <MoreHorizontal className="h-4 w-4 text-[#5A5650]" />
+        </div>
+      </aside>
+
+      {/* ---------------- Main ---------------- */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Utility bar */}
+        <div className="flex items-center gap-3 border-b border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] px-8 py-3">
+          <button
+            onClick={() => setSwitcherOpen(true)}
+            className="inline-flex max-w-[360px] items-center gap-2 rounded-full border border-[rgba(52,52,52,0.12)] bg-white py-1 pl-1.5 pr-3 text-xs font-semibold text-[#343434] shadow-sm hover:border-[rgba(52,52,52,0.28)]"
+          >
+            <span className={cx("flex h-6 w-6 items-center justify-center rounded-full", ctx.pillar ? "bg-[#003E07] text-[#FFF8E3]" : "bg-[#F5F3EE] text-[#5A5650]")}>
+              <ActivePillarIcon className="h-4 w-4" />
+            </span>
+            <span className="truncate">
+              {ctx.pillar ? (
+                <>
+                  {PILLAR_BY_ID[ctx.pillar].short}
+                  {ctx.program && <span className="text-[#5A5650]"> › {ctx.program}</span>}
+                </>
+              ) : (
+                "All pillars"
+              )}
+            </span>
+            <Kbd>⌘K</Kbd>
+          </button>
+          {ctx.pillar && (
+            <button onClick={() => setCtx({ pillar: null, program: null })} className="rounded-full p-1 text-[#6B665C] hover:bg-[#ECE9E2] hover:text-[#343434]" aria-label="Clear context">
+              <X className="h-4 w-4" />
+            </button>
+          )}
+          <div className="ml-auto flex items-center gap-3">
+            {offline && (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#343434] px-2.5 py-1 text-[11px] font-semibold text-[#FFF8E3]">
+                <WifiOff className="h-4 w-4" /> Offline{pendingCount > 0 && ` · ${pendingCount} queued`}
+              </span>
+            )}
+            <ModeSwitcher mode={mode} onChange={changeMode} />
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B665C]" />
+              <input
+                ref={searchRef}
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  if (view !== "caseload" || selectedCode) { setView("caseload"); setSelectedCode(null); setDrawer(null); }
+                }}
+                placeholder="Search"
+                aria-label="Search caseload"
+                className="w-56 rounded-md border border-[rgba(52,52,52,0.12)] bg-white py-1.5 pl-8 pr-8 text-sm placeholder:text-[#6B665C] focus:border-[#003E07] focus:outline-none focus:ring-2 focus:ring-[#003E07]/15"
+              />
+              {query ? (
+                <button onClick={() => setQuery("")} className="absolute right-2 top-1/2 -translate-y-1/2 text-[#6B665C] hover:text-[#343434]" aria-label="Clear search"><X className="h-4 w-4" /></button>
+              ) : (
+                <span className="absolute right-2 top-1/2 -translate-y-1/2"><Kbd>/</Kbd></span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Mode banners */}
+        {offline && (
+          <div className="flex items-center gap-3 border-b border-[rgba(52,52,52,0.22)] bg-[#F5F3EE] px-8 py-2 text-xs text-[#343434]">
+            <CloudOff className="h-4 w-4" />
+            <span className="flex-1">
+              You're offline. Notes and messages save on this device{pendingCount > 0 ? ` (${pendingCount} waiting)` : ""} and sync when you reconnect. Transfers and consent changes are paused.
+            </span>
+            <button onClick={() => toast("Still offline. We'll retry automatically.")} className="inline-flex items-center gap-1 font-semibold text-[#343434] hover:underline">
+              <RefreshCw className="h-4 w-4" /> Retry sync
+            </button>
+          </div>
+        )}
+
+        <main ref={scrollRef} className="flex-1 overflow-y-auto">
+          <div className="mx-auto max-w-[1080px] px-8 pb-16 pt-6">
+            {/* ================= Caseload ================= */}
+            {view === "caseload" && !selected && (
+              <div className="lr-fade">
+                <div className="flex items-end justify-between">
+                  <div>
+                    <p className="lr-b3 text-[#5A5650]">Case management</p>
+                    <h1 className="lr-h1 text-[#003E07]">Caseload</h1>
+                    <p className="lr-b2 mt-1 text-[#5A5650]">
+                      {allClients.length} active clients{ctx.pillar && ` · ${filtered.length} in ${ctxLabel}`}
+                    </p>
+                  </div>
+                  {mode === "rush" && (
+                    <Btn variant="secondary" className="py-1.5 text-xs" onClick={() => toast("Coverage request sent to your supervisor.", "success")}>
+                      <UserPlus className="h-4 w-4" /> Request coverage
+                    </Btn>
+                  )}
+                </div>
+
+                {/* Dark anchor summary (Pine surface: the only place Marigold numerals appear) */}
+                {allClients.length > 0 && (() => {
+                  const hr = new Date().getHours();
+                  const greet = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+                  const stats = [
+                    { label: "Top priority", value: urgentAll.filter(isTopPriority).length },
+                    { label: "Overdue", value: filtered.filter((c) => bandOf(c) === "overdue").length },
+                    { label: "Due today", value: filtered.filter((c) => bandOf(c) === "today").length },
+                    { label: "This week", value: week.length },
+                  ];
+                  return (
+                    <section className="mt-5 flex flex-wrap items-center justify-between gap-6 rounded-lg bg-[#003E07] px-6 py-5" aria-label="Caseload summary">
+                      <div>
+                        <p className="lr-b3 text-[#FFF8E3]/75">{new Date().toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" })}</p>
+                        <p className="lr-h2 mt-1 text-[#FFF8E3]">{greet}, {ME.name}</p>
+                      </div>
+                      <dl className="flex gap-8">
+                        {stats.map((st) => (
+                          <div key={st.label} className="min-w-[72px]">
+                            <dd className="text-[28px] font-bold leading-8 text-[#ECB748] tabular-nums">{st.value}</dd>
+                            <dt className="lr-b3 mt-1 text-[#FFF8E3]">{st.label}</dt>
+                          </div>
+                        ))}
+                      </dl>
+                    </section>
+                  );
+                })()}
+
+                {/* Alert banner */}
+                {bannerOpen && intakes.length > 0 && mode !== "rush" && (
+                  <div className="mt-3 flex items-center gap-3 border-y border-[rgba(52,52,52,0.12)] py-2.5">
+                    <AlertTriangle className="h-4 w-4 text-[#92400E]" />
+                    <button onClick={() => goView("intakes")} className="flex-1 text-left text-sm text-[#343434] hover:underline">
+                      {intakes.length} new {intakes.length === 1 ? "case" : "cases"} awaiting your response
+                    </button>
+                    <button onClick={() => goView("intakes")} aria-label="Go to intakes" className="rounded p-1 text-[#343434] hover:bg-[#ECE9E2]"><ArrowRight className="h-4 w-4" /></button>
+                    <button onClick={() => setBannerOpen(false)} aria-label="Dismiss" className="rounded p-1 text-[#6B665C] hover:bg-[#ECE9E2] hover:text-[#343434]"><X className="h-4 w-4" /></button>
+                  </div>
+                )}
+                {mode === "rush" && (
+                  <div className="mt-3 flex items-start gap-3 rounded-md border border-[#F3D88E] bg-[#FEF3C7] px-4 py-3">
+                    <Zap className="mt-0.5 h-4 w-4 text-[#92400E]" />
+                    <div className="flex-1 text-sm text-[#78350F]">
+                      <p className="font-semibold">High-volume rush: {urgentAll.length} urgent cases</p>
+                      <p className="text-xs text-[#92400E]">Safety, housing and legal cases due within 3 days lead, survivors first. Then overdue, then due today. This Week and Stable are collapsed.</p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Pillar filter */}
+                {mode !== "empty" && (
+                  <div className="mt-4">
+                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        onClick={() => selectContext({ pillar: null, program: null })}
+                        className={cx("rounded-full border px-3 py-1 text-xs font-semibold transition", !ctx.pillar ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434] hover:border-[rgba(52,52,52,0.28)]")}
+                      >
+                        All
+                      </button>
+                      {PILLARS.map((p) => {
+                        const on = ctx.pillar === p.id;
+                        return (
+                          <button
+                            key={p.id}
+                            onClick={() => selectContext({ pillar: on && !ctx.program ? null : p.id, program: null })}
+                            className={cx("inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition", on ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434] hover:border-[rgba(52,52,52,0.28)]")}
+                          >
+                            <p.Icon className="h-4 w-4" />
+                            {p.short}
+                            {flagCounts[p.id] > 0 && <span className={cx("text-[11px]", on ? "text-[#FFF8E3]/70" : "text-[#6B665C]")}>{flagCounts[p.id]}</span>}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {allClients.length > 0 && <SortMenu value={sortMode} onChange={setSortMode} />}
+                    </div>
+                    {ctx.pillar && (
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5 pl-1 lr-rise">
+                        <span className="lr-b3 text-[#6B665C]">Programs</span>
+                        {PILLAR_BY_ID[ctx.pillar].programs.map((pr) => (
+                          <button
+                            key={pr}
+                            onClick={() => selectContext({ pillar: ctx.pillar, program: ctx.program === pr ? null : pr })}
+                            className={cx("rounded-md border px-2 py-0.5 text-[11px] font-semibold transition", ctx.program === pr ? "border-[#003E07] bg-[#003E07]/[0.07] text-[#003E07]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#5A5650] hover:border-[rgba(52,52,52,0.28)]")}
+                          >
+                            {pr}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {allClients.length > 0 && (
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5A5650]" aria-label="Keyboard shortcuts">
+                    <span className="flex items-center gap-1"><Kbd>J</Kbd><Kbd>K</Kbd> move</span>
+                    <span className="flex items-center gap-1"><Kbd>↵</Kbd> open</span>
+                    <span className="flex items-center gap-1"><Kbd>C</Kbd> contact</span>
+                    <span className="flex items-center gap-1"><Kbd>/</Kbd> search</span>
+                    <span className="flex items-center gap-1"><Kbd>⌘K</Kbd> pillars</span>
+                  </div>
+                )}
+
+                {/* Empty states */}
+                {allClients.length === 0 ? (
+                  <div className="mt-16 flex flex-col items-center text-center lr-rise">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#F5F3EE] ring-1 ring-[rgba(52,52,52,0.12)]"><Inbox className="h-7 w-7 text-[#003E07]" /></span>
+                    <h2 className="lr-h1 mt-5 text-[#003E07]">Your caseload is clear</h2>
+                    <p className="mt-2 max-w-sm text-sm text-[#5A5650]">No clients are assigned to you yet. New intakes land here once you accept them.</p>
+                    <div className="mt-6 flex gap-2">
+                      {intakes.length > 0 && <Btn onClick={() => goView("intakes")}><CornerUpLeft className="h-4 w-4" /> Review intakes ({intakes.length})</Btn>}
+                      <Btn variant="secondary" onClick={() => changeMode("normal")}>Load sample caseload</Btn>
+                    </div>
+                  </div>
+                ) : filtered.length === 0 ? (
+                  <div className="mt-12 rounded-lg border border-dashed border-[rgba(52,52,52,0.22)] bg-white px-6 py-10 text-center">
+                    <Search className="mx-auto h-6 w-6 text-[#6B665C]" />
+                    <p className="mt-3 text-sm font-semibold text-[#343434]">No cases match {query ? `“${query}”` : ""}{query && ctx.pillar ? " in " : ""}{ctx.pillar ? ctxLabel : ""}</p>
+                    <div className="mt-4 flex justify-center gap-2">
+                      {query && <Btn variant="secondary" className="py-1.5 text-xs" onClick={() => setQuery("")}>Clear search</Btn>}
+                      {ctx.pillar && <Btn variant="secondary" className="py-1.5 text-xs" onClick={() => setCtx({ pillar: null, program: null })}>Show all pillars</Btn>}
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    {/* Urgent */}
+                    <SectionHeader
+                      title="Urgent Responses"
+                      count={urgentAll.length}
+                      right={
+                        mode === "rush" && (
+                          <div className="flex gap-1.5">
+                            {BAND_FILTERS.filter((t) => tierCounts[t] > 0).map((t) => (
+                              <button
+                                key={t}
+                                onClick={() => { setTierFilter(tierFilter === t ? null : t); setRushShown(22); }}
+                                className={cx("rounded-full border px-2 py-0.5 text-[11px] font-semibold", BAND[t].chip, tierFilter === t && "ring-2 ring-offset-1 ring-[#343434]/30")}
+                              >
+                                {t === "today" ? "Today" : BAND[t].label} {tierCounts[t]}
+                              </button>
+                            ))}
+                          </div>
+                        )
+                      }
+                    />
+                    {urgent.length === 0 ? (
+                      <div className="flex items-center gap-2 rounded-md border border-[rgba(52,52,52,0.12)] bg-white px-4 py-3 text-sm text-[#5A5650]">
+                        <CheckCircle2 className="h-4 w-4 text-[#003E07]" /> Nothing urgent here right now.
+                      </div>
+                    ) : (
+                      <>
+                        {mode === "rush" ? (
+                          <>
+                            {sortMode !== "urgent" && urgent.some(isTopPriority) && (
+                              <div className="mb-3 flex items-center gap-2 rounded-md border border-[#343434]/15 bg-white px-3 py-2 text-xs text-[#343434]">
+                                <ShieldAlert className="h-4 w-4 shrink-0" />
+                                <span className="flex-1">
+                                  Sorted by {sortLabel.toLowerCase()}. {urgent.filter(isTopPriority).length} top-priority cases are mixed in, not pinned.
+                                </span>
+                                <button onClick={() => setSortMode("urgent")} className="font-semibold text-[#003E07] hover:underline">Back to most urgent</button>
+                              </div>
+                            )}
+                            <div className="mb-2 flex items-center justify-between">
+                              <p className="text-xs font-semibold text-[#343434]">
+                                {sortMode === "urgent" ? "Start here" : sortLabel}{" "}
+                                <span className="font-semibold text-[#5A5650]">· {sortMode === "urgent" ? "your next" : "first"} {Math.min(10, urgent.length)}</span>
+                              </p>
+                              <p className="text-[11px] text-[#5A5650]">Refills as you close cases</p>
+                            </div>
+                            <ul className="space-y-2">
+                              {urgent.slice(0, 10).map((c, i) => (
+                                <CaseRow key={c.code} c={c} state={store[c.code]} onOpen={openClient} ctx={ctx} rank={i + 1} note={rowNote(c)} />
+                              ))}
+                            </ul>
+                            {urgent.length > 10 && (
+                              <>
+                                <div className="my-4 flex items-center gap-3">
+                                  <span className="flex-1 border-t border-dashed border-[rgba(52,52,52,0.22)]" />
+                                  <span className="text-[11px] font-semibold text-[#5A5650]">{urgent.length - 10} more in queue</span>
+                                  <span className="flex-1 border-t border-dashed border-[rgba(52,52,52,0.22)]" />
+                                </div>
+                                <ul className="space-y-2 opacity-90">
+                                  {urgent.slice(10, rushShown).map((c, i) => (
+                                    <CaseRow key={c.code} c={c} state={store[c.code]} onOpen={openClient} ctx={ctx} rank={i + 11} note={rowNote(c)} />
+                                  ))}
+                                </ul>
+                              </>
+                            )}
+                          </>
+                        ) : sortMode !== "urgent" ? (
+                          <>
+                            {urgent.some(isTopPriority) && (
+                              <div className="mb-2 flex items-center gap-2 rounded-md border border-[#343434]/15 bg-white px-3 py-2 text-xs text-[#343434]">
+                                <ShieldAlert className="h-4 w-4 shrink-0" />
+                                <span className="flex-1">
+                                  Sorted by {sortLabel.toLowerCase()}. {urgent.filter(isTopPriority).length} top-priority {urgent.filter(isTopPriority).length === 1 ? "case is" : "cases are"} mixed in below.
+                                </span>
+                                <button onClick={() => setSortMode("urgent")} className="font-semibold text-[#003E07] hover:underline">Back to most urgent</button>
+                              </div>
+                            )}
+                            <ul className="space-y-2">
+                              {urgent.map((c) => (
+                                <CaseRow key={c.code} c={c} state={store[c.code]} onOpen={openClient} ctx={ctx} note={rowNote(c)} />
+                              ))}
+                            </ul>
+                          </>
+                        ) : (
+                          <>
+                            {urgent.some(isTopPriority) && (
+                              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[#343434]">
+                                <ShieldAlert className="h-4 w-4" /> Top priority
+                                <span className="font-semibold text-[#5A5650]">· safety, housing or a legal deadline due within 3 days</span>
+                              </p>
+                            )}
+                            <ul className="space-y-2">
+                              {urgent.filter(isTopPriority).map((c) => (
+                                <CaseRow key={c.code} c={c} state={store[c.code]} onOpen={openClient} ctx={ctx} />
+                              ))}
+                            </ul>
+                            {urgent.some(isTopPriority) && urgent.some((c) => !isTopPriority(c)) && (
+                              <p className="mb-2 mt-5 text-xs font-semibold text-[#5A5650]">Other urgent</p>
+                            )}
+                            <ul className="space-y-2">
+                              {urgent.filter((c) => !isTopPriority(c)).map((c) => (
+                                <CaseRow key={c.code} c={c} state={store[c.code]} onOpen={openClient} ctx={ctx} />
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                        {mode === "rush" && urgent.length > rushShown && (
+                          <button
+                            onClick={() => setRushShown((n) => n + 12)}
+                            className="mt-2 w-full rounded-md border border-dashed border-[rgba(52,52,52,0.22)] bg-white py-2 text-xs font-semibold text-[#343434] hover:border-[rgba(52,52,52,0.4)]"
+                          >
+                            Show 12 more · {urgent.length - rushShown} remaining
+                          </button>
+                        )}
+                      </>
+                    )}
+
+                    {/* This week */}
+                    <SectionHeader title="This Week" count={week.length} open={weekOpen} onToggle={mode === "rush" ? () => setWeekOpen((o) => !o) : undefined} />
+                    {(weekOpen || mode !== "rush") &&
+                      (week.length === 0 ? (
+                        <p className="rounded-md border border-[rgba(52,52,52,0.12)] bg-white px-4 py-3 text-sm text-[#5A5650]">Nothing due this week.</p>
+                      ) : (
+                        <ul className="space-y-2">{week.map((c) => <CaseRow key={c.code} c={c} state={store[c.code]} onOpen={openClient} ctx={ctx} note={rowNote(c)} />)}</ul>
+                      ))}
+
+                    {/* Stable */}
+                    {stable.length > 0 && (
+                      <>
+                        <SectionHeader title="Stable Clients" count={stable.length} open={stableOpen} onToggle={() => setStableOpen((o) => !o)} />
+                        <ul className="space-y-2">
+                          {(stableOpen ? stable : mode === "rush" ? [] : stable.slice(0, 1)).map((c) => (
+                            <CaseRow key={c.code} c={c} state={store[c.code]} onOpen={openClient} ctx={ctx} />
+                          ))}
+                        </ul>
+                        {!stableOpen && stable.length > 1 && (
+                          <button onClick={() => setStableOpen(true)} className="mt-2 text-xs font-semibold text-[#5A5650] hover:text-[#003E07]">
+                            + {mode === "rush" ? stable.length : stable.length - 1} more on track
+                          </button>
+                        )}
+                      </>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
+
+            {/* ================= Client profile ================= */}
+            {view === "caseload" && selected && (() => {
+              const c = selected;
+              const st = getState(c);
+              const t = BAND[bandOf(c)];
+              const stakes = stakesOf(c);
+              return (
+                <div className="lr-fade">
+                  <div className="flex items-center justify-between">
+                    <button onClick={backToCaseload} aria-keyshortcuts="Escape" className="inline-flex items-center gap-2 lr-b3 text-[#343434] hover:text-[#003E07]">
+                      <ArrowLeft className="h-4 w-4" /> Back to Caseload
+                    </button>
+                    <span className="flex items-center gap-3 text-xs text-[#5A5650]" aria-hidden="true">
+                      <span className="flex items-center gap-1"><Kbd>C</Kbd> contact</span>
+                      <span className="flex items-center gap-1"><Kbd>esc</Kbd> back</span>
+                    </span>
+                  </div>
+
+                  <div className="mt-4 border-y border-[rgba(52,52,52,0.12)] py-6">
+                    <div className="flex items-start gap-6">
+                      <Avatar c={c} size="xl" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <h1 className="lr-h1 text-[#003E07]">{fullName(c)}</h1>
+                            <p className="mt-1 flex items-center gap-3 text-sm text-[#343434]">
+                              <span className="tabular-nums">#{c.code}</span>
+                              <span className="h-4 w-px bg-[#C9C2B0]" />
+                              <span>Enrolled {c.enrolled}</span>
+                            </p>
+                          </div>
+                          {c.tier !== "stable" && (
+                            <span className="flex shrink-0 flex-col items-end gap-1.5">
+                              <span className={cx("inline-flex items-center gap-2 text-sm", t.due)}>
+                                <span className={cx("h-4 w-[3px] rounded-full", t.bar)} />
+                                {c.issue} · {c.due}
+                              </span>
+                              {stakes && <span className="rounded-full border border-[#343434]/15 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#343434]">{stakes}</span>}
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-4 flex flex-wrap gap-2.5">
+                          <Btn variant="secondary" title="Contact (C)" aria-keyshortcuts="C" onClick={() => setDrawer({ type: "contact" })}><MessageSquare className="h-4 w-4" /> Contact</Btn>
+                          <Btn variant="secondary" onClick={() => setDrawer({ type: "transfer" })} disabled={!!st.transferTo}>
+                            <ArrowLeftRight className="h-4 w-4" /> {st.transferTo ? "Transfer requested" : "Transfer"}
+                          </Btn>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Badges */}
+                    <div className="mt-6 flex flex-wrap items-center gap-2 pl-[120px]">
+                      {c.legal ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#003E07]/20 bg-[#ECFDF5] px-3 py-1 text-xs font-semibold text-[#003E07]">
+                          <Scale className="h-4 w-4" /> LoopLegal Counsel Assigned · Covered by Foundation
+                        </span>
+                      ) : st.legalReferral ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(52,52,52,0.22)] bg-white px-3 py-1 text-xs font-semibold text-[#5A5650]">
+                          <Clock className="h-4 w-4" /> LoopLegal referral pending
+                        </span>
+                      ) : (
+                        <button
+                          onClick={() => { update(c, (s) => ({ ...s, legalReferral: true })); addEntry(c, { type: "legal", title: "Referred to LoopLegal", body: "Referral sent for a counsel intake. Covered by Foundation if accepted." }); toast("Referral sent to LoopLegal.", "success"); }}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[rgba(52,52,52,0.22)] bg-white px-3 py-1 text-xs font-semibold text-[#5A5650] hover:border-[#003E07]/40 hover:text-[#003E07]"
+                        >
+                          <Scale className="h-4 w-4" /> No counsel assigned · Refer to LoopLegal
+                        </button>
+                      )}
+                      <span className="mx-1 h-4 w-px bg-[#C9C2B0]" />
+                      {c.programs.map((pr) => {
+                        const p = programPillar(pr);
+                        const inCtx = ctx.pillar && (ctx.program ? ctx.program === pr : p?.id === ctx.pillar);
+                        return (
+                          <span
+                            key={pr}
+                            title={p?.name}
+                            className={cx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold", inCtx ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434]")}
+                          >
+                            {p && <p.Icon className="h-4 w-4" />} {pr}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {isTopPriority(c) && !st.transferTo && (
+                    <div className="mt-4 flex items-center gap-3 rounded-md border border-[#F5C2C2] bg-[#FEF2F2] px-4 py-3">
+                      <ShieldAlert className="h-5 w-5 shrink-0 text-[#991B1B]" />
+                      <div className="flex-1">
+                        <p className="text-sm font-semibold text-[#7F1D1D]">Top priority · {STAKES_CONSEQUENCE[stakes](c.first)}</p>
+                        <p className="text-xs text-[#7F1D1D]">This can't fall through. Act inside the window, or hand it to a case manager with the time and skills to move it now.</p>
+                      </div>
+                      <Btn variant="secondary" className="shrink-0 py-1.5 text-xs" onClick={() => setDrawer({ type: "transfer", preset: "handoff" })} disabled={offline}>
+                        <UserPlus className="h-4 w-4" /> Find a case manager with capacity
+                      </Btn>
+                    </div>
+                  )}
+
+                  {st.transferTo && (
+                    <div className="mt-4 flex items-center gap-2 rounded-md border border-[rgba(52,52,52,0.22)] bg-[#FFFDF7] px-4 py-2.5 text-sm text-[#343434]">
+                      <ArrowLeftRight className="h-4 w-4" /> Transfer to {st.transferTo} is waiting for their acceptance. {c.first} stays with you until then.
+                    </div>
+                  )}
+
+                  <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+                    <section className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-6 lg:col-span-2">
+                      <div className="mb-5 flex items-center justify-between">
+                        <h2 className="lr-h3 text-[#343434]">Activity Timeline</h2>
+                        <button onClick={() => setDrawer({ type: "contact" })} className="text-xs font-semibold text-[#003E07] hover:underline">+ New contact</button>
+                      </div>
+                      <Timeline entries={st.timeline} />
+                    </section>
+
+                    <div className="space-y-6">
+                      {c.nextStep && (
+                        <section className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-5">
+                          <p className="lr-b3 text-[#5A5650]">Next step</p>
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#343434]">{c.nextStep}</p>
+                        </section>
+                      )}
+                      <SupportCircleCard
+                        client={c}
+                        state={st}
+                        offline={offline}
+                        cardRef={consentRef}
+                        highlight={consentPulse}
+                        onShare={(name) => setDrawer({ type: "contact", preset: name })}
+                        onVerify={(v) => {
+                          update(c, (s) => ({ ...s, releaseVerified: v }));
+                          addEntry(c, v
+                            ? { type: "consent", title: "Legal release & waiver verified", body: "Form LR-7 reviewed. Support circle updates are now allowed within the listed scopes." }
+                            : { type: "consent", title: "Release marked unverified", body: "Support circle updates are blocked until the release is verified again." });
+                          toast(v ? "Release verified. Support circle unlocked." : "Support circle updates blocked.", v ? "success" : "default");
+                        }}
+                      />
+                      <section className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-5 text-sm">
+                        <p className="lr-b3 text-[#5A5650]">Case details</p>
+                        <dl className="mt-3 space-y-2">
+                          <div className="flex justify-between"><dt className="text-[#5A5650]">Primary pillar</dt><dd className="font-semibold">{PILLAR_BY_ID[c.pillar].name}</dd></div>
+                          <div className="flex justify-between"><dt className="text-[#5A5650]">Case manager</dt><dd className="font-semibold">{ME.name}</dd></div>
+                          <div className="flex justify-between"><dt className="text-[#5A5650]">Status</dt><dd className="font-semibold">{isTopPriority(c) ? "Top priority" : t.label}</dd></div>
+                        </dl>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* ================= Intakes ================= */}
+            {view === "intakes" && (
+              <div className="lr-fade">
+                <p className="lr-b3 text-[#5A5650]">New referrals</p>
+                <h1 className="lr-h1 text-[#003E07]">Intakes</h1>
+                <p className="lr-b2 mt-1 text-[#5A5650]">New referrals waiting on a case manager</p>
+                {intakes.length === 0 ? (
+                  <div className="mt-10 flex flex-col items-center text-center">
+                    <CheckCircle2 className="h-8 w-8 text-[#003E07]" />
+                    <p className="mt-3 text-sm font-semibold">All caught up</p>
+                    <p className="text-sm text-[#5A5650]">Accepted intakes are in This Week on your caseload.</p>
+                    <Btn variant="secondary" className="mt-4" onClick={() => goView("caseload")}>Go to caseload</Btn>
+                  </div>
+                ) : (
+                  <ul className="mt-5 space-y-2.5">
+                    {intakes.map((it) => {
+                      const p = PILLAR_BY_ID[it.pillar];
+                      return (
+                        <li key={it.code} className="flex items-center gap-4 rounded-md border border-[rgba(52,52,52,0.12)] bg-white px-4 py-3.5">
+                          <Avatar c={it} />
+                          <div className="min-w-0 flex-1">
+                            <p className="text-sm font-semibold">{fullName(it)} <span className="ml-1 tabular-nums text-xs font-semibold text-[#5A5650]">#{it.code}</span></p>
+                            <p className="text-xs text-[#5A5650]">{it.source} · {it.received}</p>
+                          </div>
+                          <span className="hidden items-center gap-1.5 rounded-full bg-[#F5F3EE] px-2.5 py-1 text-xs font-semibold text-[#343434] md:inline-flex"><p.Icon className="h-4 w-4" /> {it.program}</span>
+                          <Btn onClick={() => acceptIntake(it)} className="py-1.5 text-xs">Accept</Btn>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            )}
+
+            {/* ================= Reports ================= */}
+            {view === "reports" && (
+              <div className="lr-fade">
+                <p className="lr-b3 text-[#5A5650]">Workload</p>
+                <h1 className="lr-h1 text-[#003E07]">Reports</h1>
+                <p className="lr-b2 mt-1 text-[#5A5650]">Workload view for {ME.name}{ctx.pillar ? ` · ${ctxLabel}` : ""}</p>
+                {(() => {
+                  const scope = allClients.filter(matchesCtx);
+                  const urgentN = scope.filter((c) => URGENT_TIERS.includes(c.tier)).length;
+                  const weekN = scope.filter((c) => c.tier === "week").length;
+                  const withCircle = scope.filter((c) => c.support.length > 0);
+                  const verifiedN = withCircle.filter((c) => getState(c).releaseVerified).length;
+                  const tiles = [
+                    { label: "Active clients", value: scope.length },
+                    { label: "Urgent flags", value: urgentN },
+                    { label: "Due this week", value: weekN },
+                    { label: "Releases verified", value: withCircle.length ? `${verifiedN}/${withCircle.length}` : "0" },
+                  ];
+                  const max = Math.max(1, ...PILLARS.map((p) => flagCounts[p.id] || 0));
+                  return (
+                    <>
+                      <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+                        {tiles.map((tl) => (
+                          <div key={tl.label} className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
+                            <p className="text-xs text-[#5A5650]">{tl.label}</p>
+                            <p className="mt-1 text-2xl font-semibold tabular-nums text-[#343434]">{tl.value}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <section className="mt-6 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-6">
+                        <h2 className="text-sm font-semibold">Open flags by pillar</h2>
+                        <p className="text-xs text-[#5A5650]">Urgent and this-week items across the 6 Journey pillars</p>
+                        <ul className="mt-5 space-y-3">
+                          {PILLARS.map((p) => {
+                            const n = flagCounts[p.id] || 0;
+                            return (
+                              <li key={p.id} className="grid grid-cols-[180px_1fr_32px] items-center gap-3 text-sm">
+                                <span className="flex items-center gap-2 text-[#343434]"><p.Icon className="h-4 w-4 text-[#5A5650]" /> {p.short}</span>
+                                <span className="h-2.5 overflow-hidden rounded-full bg-[#F5F3EE]">
+                                  <span className="block h-full rounded-full bg-[#003E07]" style={{ width: `${(n / max) * 100}%` }} />
+                                </span>
+                                <span className="text-right tabular-nums text-[#5A5650]">{n}</span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </section>
+                    </>
+                  );
+                })()}
+              </div>
+            )}
+
+            {/* ================= Design System ================= */}
+            {view === "design" && <DesignSystemView />}
+
+            {/* ================= Search ================= */}
+            {view === "search" && (
+              <div className="lr-fade">
+                <p className="lr-b3 text-[#5A5650]">All pillars</p>
+                <h1 className="lr-h1 text-[#003E07]">Search</h1>
+                <div className="relative mt-4">
+                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B665C]" />
+                  <input
+                    autoFocus
+                    value={searchQ}
+                    onChange={(e) => setSearchQ(e.target.value)}
+                    placeholder="Name, case ID, issue or program"
+                    className="w-full rounded-lg border border-[rgba(52,52,52,0.12)] bg-white py-3 pl-11 pr-4 text-sm focus:border-[#003E07] focus:outline-none focus:ring-2 focus:ring-[#003E07]/15"
+                  />
+                </div>
+                <p className="mt-2 text-xs text-[#5A5650]">Searches every pillar, ignoring the current context.</p>
+                {searchQ.trim() && (() => {
+                  const res = allClients.filter((c) => matchesQuery(c, searchQ)).sort(sortByUrgency);
+                  return res.length ? (
+                    <ul className="mt-4 space-y-2">{res.slice(0, 40).map((c) => <CaseRow key={c.code} c={c} state={store[c.code]} onOpen={openClient} ctx={{ pillar: null, program: null }} />)}</ul>
+                  ) : (
+                    <p className="mt-8 text-center text-sm text-[#5A5650]">No clients match “{searchQ}”.</p>
+                  );
+                })()}
+              </div>
+            )}
+          </div>
+        </main>
+      </div>
+
+      {/* ---------------- Overlays ---------------- */}
+      <OneNavSwitcher open={switcherOpen} onClose={() => setSwitcherOpen(false)} ctx={ctx} onSelect={selectContext} flagCounts={flagCounts} />
+
+      {selected && drawer?.type === "contact" && (
+        <ContactDrawer
+          key={drawer.preset || "contact"}
+          client={selected}
+          state={getState(selected)}
+          offline={offline}
+          preset={drawer.preset}
+          onClose={() => setDrawer(null)}
+          onJumpToConsent={jumpToConsent}
+          onSend={({ to, channel, body, note, followUp }) => {
+            const fu = followUp ? `\nFollow-up set for ${new Date(followUp + "T12:00:00").toLocaleDateString([], { month: "short", day: "numeric" })}.` : "";
+            const internal = note ? `\n\nCare team note: ${note}` : "";
+            addEntry(selected, { type: "message", title: `${channel} to ${to.name}`, body: body + internal + fu });
+            setDrawer(null);
+            toast(offline ? `Queued for ${to.name}. Logged on this device until you reconnect.` : `Sent to ${to.name} and logged to the timeline.`, offline ? "default" : "success");
+          }}
+        />
+      )}
+      {selected && drawer?.type === "transfer" && (
+        <TransferDrawer
+          client={selected}
+          offline={offline}
+          preset={drawer.preset}
+          onClose={() => setDrawer(null)}
+          onTransfer={({ to, reason, note, warm }) => {
+            update(selected, (s) => ({ ...s, transferTo: to }));
+            addEntry(selected, {
+              type: "transfer",
+              title: `Transfer requested to ${to}`,
+              body: `Reason: ${reason}.${warm ? " Warm handoff requested." : ""}${note ? `\n${note}` : ""}`,
+            });
+            setDrawer(null);
+            toast(`Transfer request sent to ${to}.`, "success");
+          }}
+        />
+      )}
+
+      {/* Toasts */}
+      <div className="pointer-events-none fixed bottom-5 right-5 z-[60] flex w-[360px] flex-col gap-2" aria-live="polite">
+        {toasts.map((t) => (
+          <div key={t.id} className="pointer-events-auto flex items-start gap-2.5 rounded-lg bg-[#003E07] px-4 py-3 text-sm text-[#FFF8E3] shadow-xl lr-rise">
+            {t.tone === "success" ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ECB748]" /> : <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ECB748]" />}
+            <span className="flex-1">{t.msg}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
