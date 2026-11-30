@@ -56,7 +56,7 @@ import {
 /* Compiled rules for every custom-value Tailwind class in this file (brand colors, exact sizes).
    Shipped inline so the brand renders even where Tailwind can't generate arbitrary values,
    such as previews that load a fixed Tailwind stylesheet. Regenerate if classes change. */
-const BRAND_UTILITIES = String.raw`.left-\[15px\]{left:15px}.z-\[60\]{z-index:60}.ml-\[38px\]{margin-left:38px}.h-\[3px\]{height:3px}.h-\[calc\(100\%-24px\)\]{height:calc(100% - 24px)}.max-h-\[52vh\]{max-height:52vh}.w-\[232px\]{width:232px}.w-\[3px\]{width:3px}.min-w-\[15rem\]{min-width:15rem}.min-w-\[640px\]{min-width:640px}.min-w-\[720px\]{min-width:720px}.max-w-\[1080px\]{max-width:1080px}.max-w-\[360px\]{max-width:360px}.max-w-\[460px\]{max-width:460px}.grid-cols-\[120px_repeat\(4\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:120px repeat(4,minmax(0,1fr))}.grid-cols-\[96px_1fr_32px\]{grid-template-columns:96px 1fr 32px}.divide-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]>:not([hidden])~:not([hidden]){border-color:rgba(52,52,52,.08)}.border-\[1\.5px\]{border-width:1.5px}.border-\[\#003E07\]{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.border-\[\#003E07\]\/20{border-color:rgba(0,62,7,.2)}.border-\[\#003E07\]\/30{border-color:rgba(0,62,7,.3)}.border-\[\#343434\]{--tw-border-opacity:1;border-color:rgb(52 52 52/var(--tw-border-opacity,1))}.border-\[\#343434\]\/15{border-color:rgba(52,52,52,.15)}.border-\[\#CFC8B6\]{--tw-border-opacity:1;border-color:rgb(207 200 182/var(--tw-border-opacity,1))}.border-\[\#E9C3B8\]{--tw-border-opacity:1;border-color:rgb(233 195 184/var(--tw-border-opacity,1))}.border-\[\#EBC39F\]{--tw-border-opacity:1;border-color:rgb(235 195 159/var(--tw-border-opacity,1))}.border-\[\#EED796\]{--tw-border-opacity:1;border-color:rgb(238 215 150/var(--tw-border-opacity,1))}.border-\[\#FFF8E3\]\/20{border-color:rgba(255,248,227,.2)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]{border-color:rgba(52,52,52,.08)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{border-color:rgba(52,52,52,.12)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.22\)\]{border-color:rgba(52,52,52,.22)}.bg-\[\#003E07\]{--tw-bg-opacity:1;background-color:rgb(0 62 7/var(--tw-bg-opacity,1))}.bg-\[\#003E07\]\/\[0\.04\]{background-color:rgba(0,62,7,.04)}.bg-\[\#003E07\]\/\[0\.07\]{background-color:rgba(0,62,7,.07)}.bg-\[\#003E07\]\/\[0\.08\]{background-color:rgba(0,62,7,.08)}.bg-\[\#0B5214\]{--tw-bg-opacity:1;background-color:rgb(11 82 20/var(--tw-bg-opacity,1))}.bg-\[\#343434\]{--tw-bg-opacity:1;background-color:rgb(52 52 52/var(--tw-bg-opacity,1))}.bg-\[\#343434\]\/35{background-color:rgba(52,52,52,.35)}.bg-\[\#343434\]\/45{background-color:rgba(52,52,52,.45)}.bg-\[\#8A8578\]{--tw-bg-opacity:1;background-color:rgb(138 133 120/var(--tw-bg-opacity,1))}.bg-\[\#A33A24\]{--tw-bg-opacity:1;background-color:rgb(163 58 36/var(--tw-bg-opacity,1))}.bg-\[\#C9651F\]{--tw-bg-opacity:1;background-color:rgb(201 101 31/var(--tw-bg-opacity,1))}.bg-\[\#C9C2B0\]{--tw-bg-opacity:1;background-color:rgb(201 194 176/var(--tw-bg-opacity,1))}.bg-\[\#E7E1D0\]{--tw-bg-opacity:1;background-color:rgb(231 225 208/var(--tw-bg-opacity,1))}.bg-\[\#E8F1E6\]{--tw-bg-opacity:1;background-color:rgb(232 241 230/var(--tw-bg-opacity,1))}.bg-\[\#ECB748\]{--tw-bg-opacity:1;background-color:rgb(236 183 72/var(--tw-bg-opacity,1))}.bg-\[\#ECB748\]\/35{background-color:rgba(236,183,72,.35)}.bg-\[\#F0EEE8\]{--tw-bg-opacity:1;background-color:rgb(240 238 232/var(--tw-bg-opacity,1))}.bg-\[\#F3C969\]{--tw-bg-opacity:1;background-color:rgb(243 201 105/var(--tw-bg-opacity,1))}.bg-\[\#F5F3EE\]{--tw-bg-opacity:1;background-color:rgb(245 243 238/var(--tw-bg-opacity,1))}.bg-\[\#F8ECE7\]{--tw-bg-opacity:1;background-color:rgb(248 236 231/var(--tw-bg-opacity,1))}.bg-\[\#FAEBDD\]{--tw-bg-opacity:1;background-color:rgb(250 235 221/var(--tw-bg-opacity,1))}.bg-\[\#FBF1D3\]{--tw-bg-opacity:1;background-color:rgb(251 241 211/var(--tw-bg-opacity,1))}.bg-\[\#FFFDF7\]{--tw-bg-opacity:1;background-color:rgb(255 253 247/var(--tw-bg-opacity,1))}.bg-\[rgba\(52\2c 52\2c 52\2c 0\.14\)\]{background-color:rgba(52,52,52,.14)}.pb-\[env\(safe-area-inset-bottom\)\]{padding-bottom:env(safe-area-inset-bottom)}.pl-\[60px\]{padding-left:60px}.pt-\[12vh\]{padding-top:12vh}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.text-\[\#003E07\]{--tw-text-opacity:1;color:rgb(0 62 7/var(--tw-text-opacity,1))}.text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}.text-\[\#5A5650\]{--tw-text-opacity:1;color:rgb(90 86 80/var(--tw-text-opacity,1))}.text-\[\#5E4507\]{--tw-text-opacity:1;color:rgb(94 69 7/var(--tw-text-opacity,1))}.text-\[\#6B665C\]{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.text-\[\#6E2014\]{--tw-text-opacity:1;color:rgb(110 32 20/var(--tw-text-opacity,1))}.text-\[\#6F5208\]{--tw-text-opacity:1;color:rgb(111 82 8/var(--tw-text-opacity,1))}.text-\[\#7F3B0E\]{--tw-text-opacity:1;color:rgb(127 59 14/var(--tw-text-opacity,1))}.text-\[\#8E2A1A\]{--tw-text-opacity:1;color:rgb(142 42 26/var(--tw-text-opacity,1))}.text-\[\#A94F14\]{--tw-text-opacity:1;color:rgb(169 79 20/var(--tw-text-opacity,1))}.text-\[\#B5AE9D\]{--tw-text-opacity:1;color:rgb(181 174 157/var(--tw-text-opacity,1))}.text-\[\#ECB748\]{--tw-text-opacity:1;color:rgb(236 183 72/var(--tw-text-opacity,1))}.text-\[\#FFF8E3\]{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.text-\[\#FFF8E3\]\/50{color:rgba(255,248,227,.5)}.text-\[\#FFF8E3\]\/70{color:rgba(255,248,227,.7)}.text-\[\#FFF8E3\]\/75{color:rgba(255,248,227,.75)}.text-\[\#FFF8E3\]\/80{color:rgba(255,248,227,.8)}.decoration-\[\#8E2A1A\]\/40{text-decoration-color:rgba(142,42,26,.4)}.accent-\[\#003E07\]{accent-color:#003e07}.shadow-\[0_0_0_3px_rgba\(0\2c 62\2c 7\2c 0\.12\)\]{--tw-shadow:0 0 0 3px rgba(0,62,7,.12);--tw-shadow-colored:0 0 0 3px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(16\2c 24\2c 40\2c 0\.04\)\]{--tw-shadow:0 1px 2px rgba(16,24,40,.04);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(52\2c 52\2c 52\2c 0\.10\)\2c inset_0_-1px_0_rgba\(52\2c 52\2c 52\2c 0\.06\)\]{--tw-shadow:0 1px 2px rgba(52,52,52,.1),inset 0 -1px 0 rgba(52,52,52,.06);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color),inset 0 -1px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]{--tw-shadow:0 2px 6px rgba(0,62,7,.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\],.shadow-none{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-\[\#003E07\]{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7/var(--tw-ring-opacity,1))}.ring-\[\#343434\]\/30{--tw-ring-color:rgba(52,52,52,.3)}.ring-\[\#E9C3B8\]{--tw-ring-opacity:1;--tw-ring-color:rgb(233 195 184/var(--tw-ring-opacity,1))}.ring-\[\#EBC39F\]{--tw-ring-opacity:1;--tw-ring-color:rgb(235 195 159/var(--tw-ring-opacity,1))}.ring-\[\#ECB748\]{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72/var(--tw-ring-opacity,1))}.ring-\[\#EED796\]{--tw-ring-opacity:1;--tw-ring-color:rgb(238 215 150/var(--tw-ring-opacity,1))}.ring-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{--tw-ring-color:rgba(52,52,52,.12)}.ring-offset-\[\#003E07\]{--tw-ring-offset-color:#003e07}.ring-offset-\[\#FFFDF7\]{--tw-ring-offset-color:#fffdf7}.placeholder\:text-\[\#6B665C\]::-moz-placeholder{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.placeholder\:text-\[\#6B665C\]::placeholder{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.hover\:border-\[\#003E07\]:hover{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.hover\:border-\[\#003E07\]\/40:hover{border-color:rgba(0,62,7,.4)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover{border-color:rgba(52,52,52,.12)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.28\)\]:hover{border-color:rgba(52,52,52,.28)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.4\)\]:hover{border-color:rgba(52,52,52,.4)}.hover\:bg-\[\#003E07\]\/\[0\.03\]:hover{background-color:rgba(0,62,7,.03)}.hover\:bg-\[\#0B5214\]:hover{--tw-bg-opacity:1;background-color:rgb(11 82 20/var(--tw-bg-opacity,1))}.hover\:bg-\[\#ECE9E2\]:hover{--tw-bg-opacity:1;background-color:rgb(236 233 226/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F0EEE8\]:hover{--tw-bg-opacity:1;background-color:rgb(240 238 232/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F3C969\]:hover{--tw-bg-opacity:1;background-color:rgb(243 201 105/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F3F1EC\]:hover{--tw-bg-opacity:1;background-color:rgb(243 241 236/var(--tw-bg-opacity,1))}.hover\:text-\[\#003E07\]:hover{--tw-text-opacity:1;color:rgb(0 62 7/var(--tw-text-opacity,1))}.hover\:text-\[\#343434\]:hover{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}.hover\:text-\[\#FFF8E3\]:hover{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.focus\:border-\[\#003E07\]:focus{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.focus\:ring-\[\#003E07\]\/15:focus{--tw-ring-color:rgba(0,62,7,.15)}.focus\:ring-\[\#003E07\]\/20:focus{--tw-ring-color:rgba(0,62,7,.2)}.focus-visible\:ring-\[\#003E07\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7/var(--tw-ring-opacity,1))}.focus-visible\:ring-\[\#ECB748\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72/var(--tw-ring-opacity,1))}.focus-visible\:ring-offset-\[\#003E07\]:focus-visible{--tw-ring-offset-color:#003e07}.focus-visible\:ring-offset-\[\#FFFDF7\]:focus-visible{--tw-ring-offset-color:#fffdf7}.active\:bg-\[\#002D05\]:active{--tw-bg-opacity:1;background-color:rgb(0 45 5/var(--tw-bg-opacity,1))}.enabled\:hover\:bg-\[\#003E07\]:hover:enabled{--tw-bg-opacity:1;background-color:rgb(0 62 7/var(--tw-bg-opacity,1))}.enabled\:hover\:text-\[\#FFF8E3\]:hover:enabled{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.enabled\:hover\:shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]:hover:enabled{--tw-shadow:0 2px 6px rgba(0,62,7,.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.enabled\:active\:bg-\[\#002D05\]:active:enabled{--tw-bg-opacity:1;background-color:rgb(0 45 5/var(--tw-bg-opacity,1))}.disabled\:border-\[\#CFC8B6\]:disabled{--tw-border-opacity:1;border-color:rgb(207 200 182/var(--tw-border-opacity,1))}.disabled\:bg-\[\#E7E1D0\]:disabled{--tw-bg-opacity:1;background-color:rgb(231 225 208/var(--tw-bg-opacity,1))}.disabled\:bg-\[\#ECB748\]\/35:disabled{background-color:rgba(236,183,72,.35)}.disabled\:bg-\[\#F5F3EE\]:disabled{--tw-bg-opacity:1;background-color:rgb(245 243 238/var(--tw-bg-opacity,1))}.disabled\:text-\[\#6B665C\]:disabled{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.disabled\:text-\[\#FFF8E3\]\/70:disabled{color:rgba(255,248,227,.7)}.disabled\:hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover:disabled{border-color:rgba(52,52,52,.12)}.group:hover .group-hover\:text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-\[180px_1fr_1fr\]{grid-template-columns:180px 1fr 1fr}.sm\:grid-cols-\[180px_1fr_32px\]{grid-template-columns:180px 1fr 32px}.sm\:grid-cols-\[56px_minmax\(0\2c 1fr\)_280px\]{grid-template-columns:56px minmax(0,1fr) 280px}.sm\:pl-\[120px\]{padding-left:120px}}@media (min-width:768px){.md\:w-\[360px\]{width:360px}.md\:text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}}`;
+const BRAND_UTILITIES = String.raw`.left-\[15px\]{left:15px}.z-\[60\]{z-index:60}.ml-\[38px\]{margin-left:38px}.h-\[3px\]{height:3px}.h-\[calc\(100\%-24px\)\]{height:calc(100% - 24px)}.max-h-\[52vh\]{max-height:52vh}.w-\[232px\]{width:232px}.w-\[3px\]{width:3px}.min-w-\[15rem\]{min-width:15rem}.min-w-\[640px\]{min-width:640px}.min-w-\[720px\]{min-width:720px}.max-w-\[1080px\]{max-width:1080px}.max-w-\[360px\]{max-width:360px}.max-w-\[460px\]{max-width:460px}.grid-cols-\[120px_repeat\(4\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:120px repeat(4,minmax(0,1fr))}.grid-cols-\[96px_1fr_32px\]{grid-template-columns:96px 1fr 32px}.divide-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]>:not([hidden])~:not([hidden]){border-color:rgba(52,52,52,.08)}.border-\[1\.5px\]{border-width:1.5px}.border-\[\#003E07\]{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.border-\[\#003E07\]\/20{border-color:rgba(0,62,7,.2)}.border-\[\#003E07\]\/30{border-color:rgba(0,62,7,.3)}.border-\[\#343434\]{--tw-border-opacity:1;border-color:rgb(52 52 52/var(--tw-border-opacity,1))}.border-\[\#343434\]\/15{border-color:rgba(52,52,52,.15)}.border-\[\#CFC8B6\]{--tw-border-opacity:1;border-color:rgb(207 200 182/var(--tw-border-opacity,1))}.border-\[\#E9C3B8\]{--tw-border-opacity:1;border-color:rgb(233 195 184/var(--tw-border-opacity,1))}.border-\[\#EBC39F\]{--tw-border-opacity:1;border-color:rgb(235 195 159/var(--tw-border-opacity,1))}.border-\[\#EED796\]{--tw-border-opacity:1;border-color:rgb(238 215 150/var(--tw-border-opacity,1))}.border-\[\#FFF8E3\]\/25{border-color:rgba(255,248,227,.25)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]{border-color:rgba(52,52,52,.08)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{border-color:rgba(52,52,52,.12)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.22\)\]{border-color:rgba(52,52,52,.22)}.bg-\[\#003E07\]{--tw-bg-opacity:1;background-color:rgb(0 62 7/var(--tw-bg-opacity,1))}.bg-\[\#003E07\]\/\[0\.04\]{background-color:rgba(0,62,7,.04)}.bg-\[\#003E07\]\/\[0\.07\]{background-color:rgba(0,62,7,.07)}.bg-\[\#003E07\]\/\[0\.08\]{background-color:rgba(0,62,7,.08)}.bg-\[\#0B5214\]{--tw-bg-opacity:1;background-color:rgb(11 82 20/var(--tw-bg-opacity,1))}.bg-\[\#343434\]{--tw-bg-opacity:1;background-color:rgb(52 52 52/var(--tw-bg-opacity,1))}.bg-\[\#343434\]\/35{background-color:rgba(52,52,52,.35)}.bg-\[\#343434\]\/45{background-color:rgba(52,52,52,.45)}.bg-\[\#8A8578\]{--tw-bg-opacity:1;background-color:rgb(138 133 120/var(--tw-bg-opacity,1))}.bg-\[\#A33A24\]{--tw-bg-opacity:1;background-color:rgb(163 58 36/var(--tw-bg-opacity,1))}.bg-\[\#C9651F\]{--tw-bg-opacity:1;background-color:rgb(201 101 31/var(--tw-bg-opacity,1))}.bg-\[\#C9C2B0\]{--tw-bg-opacity:1;background-color:rgb(201 194 176/var(--tw-bg-opacity,1))}.bg-\[\#E7E1D0\]{--tw-bg-opacity:1;background-color:rgb(231 225 208/var(--tw-bg-opacity,1))}.bg-\[\#E8F1E6\]{--tw-bg-opacity:1;background-color:rgb(232 241 230/var(--tw-bg-opacity,1))}.bg-\[\#ECB748\]{--tw-bg-opacity:1;background-color:rgb(236 183 72/var(--tw-bg-opacity,1))}.bg-\[\#ECB748\]\/35{background-color:rgba(236,183,72,.35)}.bg-\[\#F0EEE8\]{--tw-bg-opacity:1;background-color:rgb(240 238 232/var(--tw-bg-opacity,1))}.bg-\[\#F3C969\]{--tw-bg-opacity:1;background-color:rgb(243 201 105/var(--tw-bg-opacity,1))}.bg-\[\#F5F3EE\]{--tw-bg-opacity:1;background-color:rgb(245 243 238/var(--tw-bg-opacity,1))}.bg-\[\#F8ECE7\]{--tw-bg-opacity:1;background-color:rgb(248 236 231/var(--tw-bg-opacity,1))}.bg-\[\#FAEBDD\]{--tw-bg-opacity:1;background-color:rgb(250 235 221/var(--tw-bg-opacity,1))}.bg-\[\#FBF1D3\]{--tw-bg-opacity:1;background-color:rgb(251 241 211/var(--tw-bg-opacity,1))}.bg-\[\#FFFDF7\]{--tw-bg-opacity:1;background-color:rgb(255 253 247/var(--tw-bg-opacity,1))}.bg-\[rgba\(52\2c 52\2c 52\2c 0\.14\)\]{background-color:rgba(52,52,52,.14)}.pb-\[env\(safe-area-inset-bottom\)\]{padding-bottom:env(safe-area-inset-bottom)}.pl-\[60px\]{padding-left:60px}.pt-\[12vh\]{padding-top:12vh}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.text-\[\#003E07\]{--tw-text-opacity:1;color:rgb(0 62 7/var(--tw-text-opacity,1))}.text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}.text-\[\#5A5650\]{--tw-text-opacity:1;color:rgb(90 86 80/var(--tw-text-opacity,1))}.text-\[\#5E4507\]{--tw-text-opacity:1;color:rgb(94 69 7/var(--tw-text-opacity,1))}.text-\[\#6B665C\]{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.text-\[\#6E2014\]{--tw-text-opacity:1;color:rgb(110 32 20/var(--tw-text-opacity,1))}.text-\[\#6F5208\]{--tw-text-opacity:1;color:rgb(111 82 8/var(--tw-text-opacity,1))}.text-\[\#7F3B0E\]{--tw-text-opacity:1;color:rgb(127 59 14/var(--tw-text-opacity,1))}.text-\[\#8E2A1A\]{--tw-text-opacity:1;color:rgb(142 42 26/var(--tw-text-opacity,1))}.text-\[\#A94F14\]{--tw-text-opacity:1;color:rgb(169 79 20/var(--tw-text-opacity,1))}.text-\[\#B5AE9D\]{--tw-text-opacity:1;color:rgb(181 174 157/var(--tw-text-opacity,1))}.text-\[\#ECB748\]{--tw-text-opacity:1;color:rgb(236 183 72/var(--tw-text-opacity,1))}.text-\[\#FFF8E3\]{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.text-\[\#FFF8E3\]\/50{color:rgba(255,248,227,.5)}.text-\[\#FFF8E3\]\/70{color:rgba(255,248,227,.7)}.text-\[\#FFF8E3\]\/75{color:rgba(255,248,227,.75)}.text-\[\#FFF8E3\]\/80{color:rgba(255,248,227,.8)}.text-\[\#FFF8E3\]\/85{color:rgba(255,248,227,.85)}.decoration-\[\#8E2A1A\]\/40{text-decoration-color:rgba(142,42,26,.4)}.accent-\[\#003E07\]{accent-color:#003e07}.shadow-\[0_0_0_3px_rgba\(0\2c 62\2c 7\2c 0\.12\)\]{--tw-shadow:0 0 0 3px rgba(0,62,7,.12);--tw-shadow-colored:0 0 0 3px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(16\2c 24\2c 40\2c 0\.04\)\]{--tw-shadow:0 1px 2px rgba(16,24,40,.04);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(52\2c 52\2c 52\2c 0\.10\)\2c inset_0_-1px_0_rgba\(52\2c 52\2c 52\2c 0\.06\)\]{--tw-shadow:0 1px 2px rgba(52,52,52,.1),inset 0 -1px 0 rgba(52,52,52,.06);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color),inset 0 -1px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]{--tw-shadow:0 2px 6px rgba(0,62,7,.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\],.shadow-none{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-\[\#003E07\]{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7/var(--tw-ring-opacity,1))}.ring-\[\#343434\]\/30{--tw-ring-color:rgba(52,52,52,.3)}.ring-\[\#E9C3B8\]{--tw-ring-opacity:1;--tw-ring-color:rgb(233 195 184/var(--tw-ring-opacity,1))}.ring-\[\#EBC39F\]{--tw-ring-opacity:1;--tw-ring-color:rgb(235 195 159/var(--tw-ring-opacity,1))}.ring-\[\#ECB748\]{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72/var(--tw-ring-opacity,1))}.ring-\[\#EED796\]{--tw-ring-opacity:1;--tw-ring-color:rgb(238 215 150/var(--tw-ring-opacity,1))}.ring-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{--tw-ring-color:rgba(52,52,52,.12)}.ring-offset-\[\#003E07\]{--tw-ring-offset-color:#003e07}.ring-offset-\[\#FFFDF7\]{--tw-ring-offset-color:#fffdf7}.placeholder\:text-\[\#6B665C\]::-moz-placeholder{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.placeholder\:text-\[\#6B665C\]::placeholder{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.hover\:border-\[\#003E07\]:hover{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.hover\:border-\[\#003E07\]\/40:hover{border-color:rgba(0,62,7,.4)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover{border-color:rgba(52,52,52,.12)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.28\)\]:hover{border-color:rgba(52,52,52,.28)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.4\)\]:hover{border-color:rgba(52,52,52,.4)}.hover\:bg-\[\#003E07\]\/\[0\.03\]:hover{background-color:rgba(0,62,7,.03)}.hover\:bg-\[\#0B5214\]:hover{--tw-bg-opacity:1;background-color:rgb(11 82 20/var(--tw-bg-opacity,1))}.hover\:bg-\[\#ECE9E2\]:hover{--tw-bg-opacity:1;background-color:rgb(236 233 226/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F0EEE8\]:hover{--tw-bg-opacity:1;background-color:rgb(240 238 232/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F3C969\]:hover{--tw-bg-opacity:1;background-color:rgb(243 201 105/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F3F1EC\]:hover{--tw-bg-opacity:1;background-color:rgb(243 241 236/var(--tw-bg-opacity,1))}.hover\:text-\[\#003E07\]:hover{--tw-text-opacity:1;color:rgb(0 62 7/var(--tw-text-opacity,1))}.hover\:text-\[\#343434\]:hover{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}.hover\:text-\[\#FFF8E3\]:hover{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.focus\:border-\[\#003E07\]:focus{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.focus\:ring-\[\#003E07\]\/15:focus{--tw-ring-color:rgba(0,62,7,.15)}.focus\:ring-\[\#003E07\]\/20:focus{--tw-ring-color:rgba(0,62,7,.2)}.focus-visible\:ring-\[\#003E07\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7/var(--tw-ring-opacity,1))}.focus-visible\:ring-\[\#ECB748\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72/var(--tw-ring-opacity,1))}.focus-visible\:ring-offset-\[\#003E07\]:focus-visible{--tw-ring-offset-color:#003e07}.focus-visible\:ring-offset-\[\#FFFDF7\]:focus-visible{--tw-ring-offset-color:#fffdf7}.active\:bg-\[\#002D05\]:active{--tw-bg-opacity:1;background-color:rgb(0 45 5/var(--tw-bg-opacity,1))}.enabled\:hover\:bg-\[\#003E07\]:hover:enabled{--tw-bg-opacity:1;background-color:rgb(0 62 7/var(--tw-bg-opacity,1))}.enabled\:hover\:text-\[\#FFF8E3\]:hover:enabled{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.enabled\:hover\:shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]:hover:enabled{--tw-shadow:0 2px 6px rgba(0,62,7,.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.enabled\:active\:bg-\[\#002D05\]:active:enabled{--tw-bg-opacity:1;background-color:rgb(0 45 5/var(--tw-bg-opacity,1))}.disabled\:border-\[\#CFC8B6\]:disabled{--tw-border-opacity:1;border-color:rgb(207 200 182/var(--tw-border-opacity,1))}.disabled\:bg-\[\#E7E1D0\]:disabled{--tw-bg-opacity:1;background-color:rgb(231 225 208/var(--tw-bg-opacity,1))}.disabled\:bg-\[\#ECB748\]\/35:disabled{background-color:rgba(236,183,72,.35)}.disabled\:bg-\[\#F5F3EE\]:disabled{--tw-bg-opacity:1;background-color:rgb(245 243 238/var(--tw-bg-opacity,1))}.disabled\:text-\[\#6B665C\]:disabled{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.disabled\:text-\[\#FFF8E3\]\/70:disabled{color:rgba(255,248,227,.7)}.disabled\:hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover:disabled{border-color:rgba(52,52,52,.12)}.group:hover .group-hover\:text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-\[180px_1fr_1fr\]{grid-template-columns:180px 1fr 1fr}.sm\:grid-cols-\[180px_1fr_32px\]{grid-template-columns:180px 1fr 32px}.sm\:grid-cols-\[56px_minmax\(0\2c 1fr\)_280px\]{grid-template-columns:56px minmax(0,1fr) 280px}.sm\:pl-\[120px\]{padding-left:120px}}@media (min-width:768px){.md\:w-\[360px\]{width:360px}.md\:text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}}`;
 
 const GlobalStyles = () => (
   <style>{`
@@ -126,7 +126,7 @@ const HIGH_STAKES = {
 const stakesOf = (c) => HIGH_STAKES[c.issue] || null;
 
 /* Top priority rule: if this falls through, someone could be harmed, lose safety or lose housing.
-   These pin to the top of the queue unless there's still ample time (more than 3 days) to act.
+   These pin to the top of the queue unless there's more than 3 days left to act.
    Survivor safety leads, then housing and legal, then time. */
 const PRIORITY_WINDOW_H = 72;
 const STAKES_RANK = { "Survivor safety": 0, "Housing at risk": 1, "Legal deadline": 1 };
@@ -152,6 +152,14 @@ const fmtFree = (h) => (h < 1 ? "free now" : h < 24 ? `free in ${Math.round(h)}h
 
 /* Recommend who can take a case: they need room, and for anything inside the save window
    they need to be free before the deadline. Focus match breaks ties. Every pick says why. */
+/* One sentence that explains the ranking, shared by Route and Transfer so they never disagree. */
+function rankingNote(hoursLeft, who) {
+  const rule = "A matching focus picks between them, then whoever has more room.";
+  if (hoursLeft == null) return `Ranked by room on their caseload. ${rule}`;
+  if (hoursLeft < 0) return `${who} is already overdue, so anyone with room who's free in the next 2 hours qualifies. ${rule}`;
+  return `Anyone with room who's free in the next ${Math.round(hoursLeft)}h qualifies. ${rule}`;
+}
+
 function rankCaseManagers(pillarName, hoursLeft) {
   const window = hoursLeft == null ? Infinity : hoursLeft < 0 ? 2 : hoursLeft;
   const scored = CASE_MANAGERS.map((m) => {
@@ -166,7 +174,7 @@ function rankCaseManagers(pillarName, hoursLeft) {
     ...m,
     best: m.name === best.name && m.room > 0,
     mostRoom: m.name === mostRoom.name && m.name !== best.name,
-    reason: [m.fit ? `${m.focus.split(" ")[0]} focus` : null, m.room > 0 ? `room for ${m.room}` : "at capacity", fmtFree(m.freeIn), hoursLeft != null && !m.inTime ? "not before the deadline" : null].filter(Boolean).join(" · "),
+    reason: [m.fit ? `${m.focus.split(" ")[0]} focus` : null, m.room > 0 ? `room for ${m.room}` : "at capacity", fmtFree(m.freeIn), hoursLeft != null && !m.inTime ? (hoursLeft < 0 ? "not free in the next 2h" : "not free in time") : null].filter(Boolean).join(" · "),
   }));
 }
 
@@ -386,10 +394,11 @@ function makeGenerated(count, seed, kind) {
     const copy = ISSUE_COPY[issue];
     const who = { first };
     const flaggedAgo = sort < 0 ? -sort * H : 20 * H;
+    const dueDay = new Date(Date.now() + sort * 3600000).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
     const timeline = copy
       ? [
-          { ago: flaggedAgo, type: copy.type, title: copy.title, body: `${copy.body(who)} ${sort < 0 ? `Now ${due}.` : `Deadline: ${due}.`}`, author: copy.type === "legal" ? "LoopLegal" : "System" },
-          { ago: flaggedAgo + 2 * D, type: "contact", title: "Phone call · Reached", body: `Routine check-in. ${first} was on track before the ${issue.toLowerCase()}.`, author: ME.name },
+          { ago: flaggedAgo, type: copy.type, title: copy.title, body: `${copy.body(who)} ${sort < 0 ? "The deadline passed with no action logged." : `Due ${dueDay}.`}`, author: copy.type === "legal" ? "LoopLegal" : "System" },
+          { ago: flaggedAgo + 2 * D, type: "contact", title: "Phone call · Reached", body: `Routine check-in. ${first} said things were steady and had no open requests.`, author: ME.name },
           { ago: 90 * D, type: "system", title: "Enrolled", body: `Enrolled in ${programs.join(", ")}.`, author: "Intake" },
         ]
       : undefined;
@@ -478,6 +487,14 @@ function seedState(c) {
   ];
   // Seeded history lands in working hours (8 AM to 6 PM), like a real caseload.
   const now = Date.now();
+  // The Enrolled entry always matches the enrolled month in the header.
+  const enrolledAgo = (() => {
+    const [mon, yr] = (c.enrolled || "").split(" ");
+    const d = new Date(`${mon} ${3 + (hashCode(c.code) % 20)}, ${yr} 10:00`);
+    if (isNaN(d)) return null;
+    return Math.max(D, Math.round((now - d.getTime()) / 60000));
+  })();
+  const fixed = base.map((e) => (e.title === "Enrolled" && enrolledAgo ? { ...e, ago: enrolledAgo } : e));
   const stamp = (e, i) => {
     const d = new Date(now - e.ago * 60000);
     const h = d.getHours();
@@ -489,7 +506,7 @@ function seedState(c) {
     return d;
   };
   return {
-    timeline: base.map((e, i) => ({ ...e, id: nextId(), ts: stamp(e, i), status: "synced" })).sort((x, y) => y.ts - x.ts),
+    timeline: fixed.map((e, i) => ({ ...e, id: nextId(), ts: stamp(e, i), status: "synced" })).sort((x, y) => y.ts - x.ts),
     releaseVerified: c.releaseVerified,
     transferTo: null,
     legalReferral: false,
@@ -937,8 +954,10 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
   ];
   const initial = recipients.find((r) => r.id === preset && r.allowed)?.id || "client";
   const [to, setTo] = useState(initial);
-  const [mode, setMode] = useState("Message");
-  const [channel, setChannel] = useState("SMS");
+  const pref = (client.contactPref || "").toLowerCase();
+  const prefersCall = /call/.test(pref) && !/text/.test(pref);
+  const [mode, setMode] = useState(prefersCall && preset == null ? "Log" : "Message");
+  const [channel, setChannel] = useState(/email/.test(pref) ? "Email" : /portal/.test(pref) ? "Portal" : "SMS");
   const [logType, setLogType] = useState("Call");
   const [outcome, setOutcome] = useState("Reached");
   const [logNote, setLogNote] = useState("");
@@ -984,6 +1003,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
             {client.safetyNote ? <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> : <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-[#5A5650]" />}
             <span>
               <span className="font-semibold">{client.first} prefers: {client.contactPref || "Any"}.</span>
+              {prefersCall && !client.safetyNote && <> Call first, then log how it went here.</>}
               {client.safetyNote && <> {client.safetyNote}</>}
             </span>
           </div>
@@ -1105,7 +1125,8 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
   const ranked = rankCaseManagers(pillarName, hoursLeft);
   const handoff = preset === "handoff";
   const [to, setTo] = useState(handoff ? ranked[0].name : null);
-  const [reason, setReason] = useState(handoff ? "Needs action sooner than I can" : "Specialty fit");
+  const pressing = handoff || (hoursLeft != null && hoursLeft < 24);
+  const [reason, setReason] = useState(pressing ? "Needs action sooner than I can" : "Specialty fit");
   const [note, setNote] = useState("");
   const [warm, setWarm] = useState(true);
   const valid = !!to && !offline;
@@ -1131,9 +1152,7 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
       <div className="space-y-5">
         <div>
           <Label>Receiving case manager</Label>
-          <p className="-mt-1 mb-2 text-xs text-[#5A5650]">
-            {hoursLeft == null ? "Ranked by room on their caseload, then focus." : `Ranked by who has room and is free before ${client.first}'s deadline (${client.due.toLowerCase()}), then focus.`}
-          </p>
+          <p className="-mt-1 mb-2 text-xs text-[#5A5650]">{rankingNote(hoursLeft, client.first)}</p>
           <ul className="space-y-1.5">
             {ranked.map((m) => (
               <li key={m.name}>
@@ -1770,7 +1789,7 @@ function DesignSystemView() {
           <span className="lr-b2 text-[#5A5650]">Top priority, inside the 3-day window</span>
           <span className="mx-2 h-4 w-px bg-[#C9C2B0]" />
           <span className="rounded-full border border-[#343434]/15 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#343434]">Housing at risk</span>
-          <span className="lr-b2 text-[#5A5650]">High stakes, ample time left</span>
+          <span className="lr-b2 text-[#5A5650]">High stakes, more than 3 days left</span>
         </div>
       </DsSection>
 
@@ -1958,7 +1977,7 @@ function IntakeCard({ it, onAccept, onRoute }) {
       {routing && (
         <div className="lr-rise border-t border-[rgba(52,52,52,0.08)] px-4 py-4">
           <p className="lr-b3 text-[#5A5650]">Route to a case manager</p>
-          <p className="mt-1 text-xs text-[#5A5650]">{INTAKE_WINDOW[it.stakes] != null ? `${it.stakes} referrals need first contact within ${INTAKE_WINDOW[it.stakes]}h, so room and availability come before focus.` : "Ranked by room on their caseload, then focus."}</p>
+          <p className="mt-1 text-xs text-[#5A5650]">{INTAKE_WINDOW[it.stakes] != null && <>{it.stakes} referrals need first contact within {INTAKE_WINDOW[it.stakes]}h. </>}{rankingNote(INTAKE_WINDOW[it.stakes] ?? null, it.first)}</p>
           <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
             {ranked.map((m) => (
               <li key={m.name}>
@@ -2105,6 +2124,11 @@ export default function App() {
   const tierCounts = useMemo(() => {
     const o = { overdue: 0, today: 0, nearing: 0 };
     urgentAll.forEach((c) => { const b = bandOf(c); if (b in o) o[b]++; });
+    return o;
+  }, [urgentAll]);
+  const tierTop = useMemo(() => {
+    const o = { overdue: 0, today: 0, nearing: 0 };
+    urgentAll.forEach((c) => { const b = bandOf(c); if (b in o && isTopPriority(c)) o[b]++; });
     return o;
   }, [urgentAll]);
 
@@ -2439,11 +2463,12 @@ export default function App() {
                   const od = rest.filter((c) => bandOf(c) === "overdue").length;
                   const td = rest.filter((c) => bandOf(c) === "today").length;
                   const soon = rest.length - od - td;
+                  const weekAll = allClients.filter(inWeek).length;
                   const stats = [
                     { label: "Top priority", value: top.length, hint: "Safety, housing or legal stakes inside 3 days" },
-                    { label: "Overdue", value: od, hint: "Not counting top priority" },
-                    { label: "Due today", value: td, hint: "Not counting top priority" },
-                    ...(soon ? [{ label: "Due soon", value: soon, hint: "Not counting top priority" }] : []),
+                    { label: "Other overdue", value: od, hint: "Overdue, not counting top priority" },
+                    { label: "Other due today", value: td, hint: "Due today, not counting top priority" },
+                    ...(soon ? [{ label: "Other due soon", value: soon, hint: "Due in 1 to 3 days, not counting top priority" }] : []),
                   ];
                   return (
                     <section className="mt-3 rounded-lg bg-[#003E07] px-5 py-3 text-[#FFF8E3]" aria-label="Caseload summary">
@@ -2455,7 +2480,7 @@ export default function App() {
                         {bannerOpen && intakes.length > 0 && mode !== "rush" && (
                           <span className="flex items-center gap-1 text-sm">
                             <button onClick={() => goView("intakes")} className="flex items-center gap-2 rounded font-semibold hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ECB748]">
-                              <span className="rounded-full bg-[#ECB748] px-1.5 text-[11px] font-bold leading-5 text-[#343434]">{intakes.length}</span>
+                              <span className="h-2 w-2 rounded-full bg-[#ECB748]" aria-hidden="true" />
                               {intakes.length} new {intakes.length === 1 ? "referral" : "referrals"} waiting on you
                               <ArrowRight className="h-4 w-4" />
                             </button>
@@ -2463,21 +2488,29 @@ export default function App() {
                           </span>
                         )}
                       </div>
-                      <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:flex sm:flex-wrap sm:items-end sm:gap-x-5 sm:gap-y-2">
+                      {/* Phone: the total and this week up top, the parts as one sentence underneath */}
+                      <div className="mt-2 sm:hidden">
+                        <div className="flex items-baseline justify-between gap-3">
+                          <p className="flex items-baseline gap-2"><span className="text-[22px] font-bold leading-7 text-[#ECB748] tabular-nums">{now.length}</span><span className="lr-b3 text-[#FFF8E3]">Need you now</span></p>
+                          <p className="flex items-baseline gap-2"><span className="text-[22px] font-bold leading-7 text-[#FFF8E3] tabular-nums">{weekAll}</span><span className="lr-b3 text-[#FFF8E3]/80">This week</span></p>
+                        </div>
+                        <p className="mt-1 text-xs text-[#FFF8E3]/85">= {stats.map((st) => `${st.value} ${st.label.toLowerCase()}`).join(" + ")}</p>
+                      </div>
+                      <dl className="mt-2 hidden flex-wrap items-end gap-x-5 gap-y-2 sm:flex">
                         {stats.map((st, i) => (
                           <div key={st.label} title={st.hint} className="flex items-baseline gap-2">
-                            {i > 0 && <span className="hidden text-[18px] font-semibold text-[#FFF8E3]/50 sm:inline" aria-hidden="true">+</span>}
+                            {i > 0 && <span className="text-[18px] font-semibold text-[#FFF8E3]/50" aria-hidden="true">+</span>}
                             <dd className="text-[22px] font-bold leading-7 text-[#ECB748] tabular-nums">{st.value}</dd>
                             <dt className="lr-b3 text-[#FFF8E3]">{st.label}</dt>
                           </div>
                         ))}
-                        <div className="col-span-2 flex items-baseline gap-2 border-t border-[#FFF8E3]/20 pt-1.5 sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-                          <span className="mr-1 hidden text-[18px] font-semibold text-[#FFF8E3]/50 sm:inline" aria-hidden="true">=</span>
+                        <div className="flex items-baseline gap-2 border-l border-[#FFF8E3]/25 pl-5">
+                          <span className="mr-1 text-[18px] font-semibold text-[#FFF8E3]/50" aria-hidden="true">=</span>
                           <dd className="text-[22px] font-bold leading-7 text-[#ECB748] tabular-nums">{now.length}</dd>
                           <dt className="lr-b3 text-[#FFF8E3]">Need you now</dt>
                         </div>
-                        <div className="hidden items-baseline gap-2 sm:ml-auto sm:flex">
-                          <dd className="text-[22px] font-bold leading-7 text-[#FFF8E3] tabular-nums">{allClients.filter(inWeek).length}</dd>
+                        <div className="ml-auto flex items-baseline gap-2">
+                          <dd className="text-[22px] font-bold leading-7 text-[#FFF8E3] tabular-nums">{weekAll}</dd>
                           <dt className="lr-b3 text-[#FFF8E3]/80">This week</dt>
                         </div>
                       </dl>
@@ -2489,7 +2522,7 @@ export default function App() {
                   <div className="mt-3 flex items-start gap-3 rounded-md border border-[#EED796] bg-[#FBF1D3] px-4 py-3">
                     <Zap className="mt-0.5 h-4 w-4 text-[#6F5208]" />
                     <div className="flex-1 text-sm text-[#5E4507]">
-                      <p className="font-semibold">Rush: {urgentAll.length} people need you now</p>
+                      <p className="font-semibold">Rush: {allClients.filter(inUrgent).length} people need you now</p>
                       <p className="text-xs text-[#6F5208]">Safety, housing and legal stakes come first. Inside each group: deadlines you can still meet today, then overdue, then the next 3 days. This week and Stable are collapsed.</p>
                     </div>
                   </div>
@@ -2565,10 +2598,11 @@ export default function App() {
                             {BAND_FILTERS.filter((t) => tierCounts[t] > 0).map((t) => (
                               <button
                                 key={t}
+                                title={`All ${tierCounts[t]} ${t === "today" ? "due today" : BAND[t].label.toLowerCase()}, including ${tierTop[t]} top priority`}
                                 onClick={() => { setTierFilter(tierFilter === t ? null : t); setRushShown(22); }}
                                 className={cx("rounded-full border px-2 py-0.5 text-[11px] font-semibold", BAND[t].chip, tierFilter === t && "ring-2 ring-offset-1 ring-[#343434]/30")}
                               >
-                                {t === "today" ? "Today" : BAND[t].label} {tierCounts[t]}
+                                {t === "today" ? "Today" : BAND[t].label} {tierCounts[t]}{tierTop[t] > 0 && <span className="font-medium opacity-80"> · {tierTop[t]} top</span>}
                               </button>
                             ))}
                           </div>
@@ -2641,7 +2675,7 @@ export default function App() {
                             {urgent.some(isTopPriority) && (
                               <p className="mb-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-semibold text-[#343434]">
                                 <ShieldAlert className="h-4 w-4" /> Top priority
-                                <span className="font-medium text-[#5A5650]">· safety, housing or legal stakes inside 3 days</span>
+                                <span className="font-medium text-[#5A5650]">· safety, housing or legal stakes inside 3 days. Survivors lead inside each time window.</span>
                               </p>
                             )}
                             <ul className="space-y-2">
