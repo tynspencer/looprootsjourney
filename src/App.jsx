@@ -56,19 +56,19 @@ import {
 /* Compiled rules for every custom-value Tailwind class in this file (brand colors, exact sizes).
    Shipped inline so the brand renders even where Tailwind can't generate arbitrary values,
    such as previews that load a fixed Tailwind stylesheet. Regenerate if classes change. */
-const BRAND_UTILITIES = String.raw`.left-\[15px\]{left:15px}.z-\[60\]{z-index:60}.ml-\[38px\]{margin-left:38px}.h-\[3px\]{height:3px}.h-\[calc\(100\%-24px\)\]{height:calc(100% - 24px)}.max-h-\[52vh\]{max-height:52vh}.w-\[232px\]{width:232px}.w-\[3px\]{width:3px}.min-w-\[15rem\]{min-width:15rem}.min-w-\[640px\]{min-width:640px}.min-w-\[720px\]{min-width:720px}.min-w-\[72px\]{min-width:72px}.max-w-\[1080px\]{max-width:1080px}.max-w-\[360px\]{max-width:360px}.max-w-\[460px\]{max-width:460px}.grid-cols-\[120px_repeat\(4\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:120px repeat(4,minmax(0,1fr))}.grid-cols-\[96px_1fr_32px\]{grid-template-columns:96px 1fr 32px}.divide-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]>:not([hidden])~:not([hidden]){border-color:rgba(52,52,52,.08)}.border-\[1\.5px\]{border-width:1.5px}.border-\[\#003E07\]{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.border-\[\#003E07\]\/20{border-color:rgba(0,62,7,.2)}.border-\[\#003E07\]\/30{border-color:rgba(0,62,7,.3)}.border-\[\#343434\]{--tw-border-opacity:1;border-color:rgb(52 52 52/var(--tw-border-opacity,1))}.border-\[\#343434\]\/15{border-color:rgba(52,52,52,.15)}.border-\[\#CFC8B6\]{--tw-border-opacity:1;border-color:rgb(207 200 182/var(--tw-border-opacity,1))}.border-\[\#F3D88E\]{--tw-border-opacity:1;border-color:rgb(243 216 142/var(--tw-border-opacity,1))}.border-\[\#F5C2C2\]{--tw-border-opacity:1;border-color:rgb(245 194 194/var(--tw-border-opacity,1))}.border-\[\#FDBA8C\]{--tw-border-opacity:1;border-color:rgb(253 186 140/var(--tw-border-opacity,1))}.border-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]{border-color:rgba(52,52,52,.08)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{border-color:rgba(52,52,52,.12)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.22\)\]{border-color:rgba(52,52,52,.22)}.bg-\[\#003E07\]{--tw-bg-opacity:1;background-color:rgb(0 62 7/var(--tw-bg-opacity,1))}.bg-\[\#003E07\]\/\[0\.04\]{background-color:rgba(0,62,7,.04)}.bg-\[\#003E07\]\/\[0\.07\]{background-color:rgba(0,62,7,.07)}.bg-\[\#003E07\]\/\[0\.08\]{background-color:rgba(0,62,7,.08)}.bg-\[\#0B5214\]{--tw-bg-opacity:1;background-color:rgb(11 82 20/var(--tw-bg-opacity,1))}.bg-\[\#343434\]{--tw-bg-opacity:1;background-color:rgb(52 52 52/var(--tw-bg-opacity,1))}.bg-\[\#343434\]\/35{background-color:rgba(52,52,52,.35)}.bg-\[\#343434\]\/45{background-color:rgba(52,52,52,.45)}.bg-\[\#8A8578\]{--tw-bg-opacity:1;background-color:rgb(138 133 120/var(--tw-bg-opacity,1))}.bg-\[\#991B1B\]{--tw-bg-opacity:1;background-color:rgb(153 27 27/var(--tw-bg-opacity,1))}.bg-\[\#C9C2B0\]{--tw-bg-opacity:1;background-color:rgb(201 194 176/var(--tw-bg-opacity,1))}.bg-\[\#E7E1D0\]{--tw-bg-opacity:1;background-color:rgb(231 225 208/var(--tw-bg-opacity,1))}.bg-\[\#EA580C\]{--tw-bg-opacity:1;background-color:rgb(234 88 12/var(--tw-bg-opacity,1))}.bg-\[\#ECB748\]{--tw-bg-opacity:1;background-color:rgb(236 183 72/var(--tw-bg-opacity,1))}.bg-\[\#ECB748\]\/35{background-color:rgba(236,183,72,.35)}.bg-\[\#ECFDF5\]{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-\[\#F0EEE8\]{--tw-bg-opacity:1;background-color:rgb(240 238 232/var(--tw-bg-opacity,1))}.bg-\[\#F3C969\]{--tw-bg-opacity:1;background-color:rgb(243 201 105/var(--tw-bg-opacity,1))}.bg-\[\#F5F3EE\]{--tw-bg-opacity:1;background-color:rgb(245 243 238/var(--tw-bg-opacity,1))}.bg-\[\#FEF2F2\]{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-\[\#FEF3C7\]{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-\[\#FFEDD5\]{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-\[\#FFFDF7\]{--tw-bg-opacity:1;background-color:rgb(255 253 247/var(--tw-bg-opacity,1))}.bg-\[rgba\(52\2c 52\2c 52\2c 0\.14\)\]{background-color:rgba(52,52,52,.14)}.pb-\[env\(safe-area-inset-bottom\)\]{padding-bottom:env(safe-area-inset-bottom)}.pl-\[60px\]{padding-left:60px}.pt-\[12vh\]{padding-top:12vh}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[28px\]{font-size:28px}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.text-\[\#003E07\]{--tw-text-opacity:1;color:rgb(0 62 7/var(--tw-text-opacity,1))}.text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}.text-\[\#5A5650\]{--tw-text-opacity:1;color:rgb(90 86 80/var(--tw-text-opacity,1))}.text-\[\#6B665C\]{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.text-\[\#78350F\]{--tw-text-opacity:1;color:rgb(120 53 15/var(--tw-text-opacity,1))}.text-\[\#7F1D1D\]{--tw-text-opacity:1;color:rgb(127 29 29/var(--tw-text-opacity,1))}.text-\[\#92400E\]{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-\[\#991B1B\]{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-\[\#9A3412\]{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-\[\#B5AE9D\]{--tw-text-opacity:1;color:rgb(181 174 157/var(--tw-text-opacity,1))}.text-\[\#C2410C\]{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-\[\#ECB748\]{--tw-text-opacity:1;color:rgb(236 183 72/var(--tw-text-opacity,1))}.text-\[\#FFF8E3\]{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.text-\[\#FFF8E3\]\/70{color:rgba(255,248,227,.7)}.text-\[\#FFF8E3\]\/75{color:rgba(255,248,227,.75)}.accent-\[\#003E07\]{accent-color:#003e07}.shadow-\[0_0_0_3px_rgba\(0\2c 62\2c 7\2c 0\.12\)\]{--tw-shadow:0 0 0 3px rgba(0,62,7,.12);--tw-shadow-colored:0 0 0 3px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(16\2c 24\2c 40\2c 0\.04\)\]{--tw-shadow:0 1px 2px rgba(16,24,40,.04);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(52\2c 52\2c 52\2c 0\.10\)\2c inset_0_-1px_0_rgba\(52\2c 52\2c 52\2c 0\.06\)\]{--tw-shadow:0 1px 2px rgba(52,52,52,.1),inset 0 -1px 0 rgba(52,52,52,.06);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color),inset 0 -1px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]{--tw-shadow:0 2px 6px rgba(0,62,7,.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\],.shadow-none{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-\[\#003E07\]{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7/var(--tw-ring-opacity,1))}.ring-\[\#343434\]\/30{--tw-ring-color:rgba(52,52,52,.3)}.ring-\[\#ECB748\]{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72/var(--tw-ring-opacity,1))}.ring-\[\#F3D88E\]{--tw-ring-opacity:1;--tw-ring-color:rgb(243 216 142/var(--tw-ring-opacity,1))}.ring-\[\#F5C2C2\]{--tw-ring-opacity:1;--tw-ring-color:rgb(245 194 194/var(--tw-ring-opacity,1))}.ring-\[\#FDBA8C\]{--tw-ring-opacity:1;--tw-ring-color:rgb(253 186 140/var(--tw-ring-opacity,1))}.ring-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{--tw-ring-color:rgba(52,52,52,.12)}.ring-offset-\[\#003E07\]{--tw-ring-offset-color:#003e07}.ring-offset-\[\#FFFDF7\]{--tw-ring-offset-color:#fffdf7}.placeholder\:text-\[\#6B665C\]::-moz-placeholder{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.placeholder\:text-\[\#6B665C\]::placeholder{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.hover\:border-\[\#003E07\]:hover{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.hover\:border-\[\#003E07\]\/40:hover{border-color:rgba(0,62,7,.4)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover{border-color:rgba(52,52,52,.12)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.28\)\]:hover{border-color:rgba(52,52,52,.28)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.4\)\]:hover{border-color:rgba(52,52,52,.4)}.hover\:bg-\[\#003E07\]\/\[0\.03\]:hover{background-color:rgba(0,62,7,.03)}.hover\:bg-\[\#0B5214\]:hover{--tw-bg-opacity:1;background-color:rgb(11 82 20/var(--tw-bg-opacity,1))}.hover\:bg-\[\#ECE9E2\]:hover{--tw-bg-opacity:1;background-color:rgb(236 233 226/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F0EEE8\]:hover{--tw-bg-opacity:1;background-color:rgb(240 238 232/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F3C969\]:hover{--tw-bg-opacity:1;background-color:rgb(243 201 105/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F3F1EC\]:hover{--tw-bg-opacity:1;background-color:rgb(243 241 236/var(--tw-bg-opacity,1))}.hover\:text-\[\#003E07\]:hover{--tw-text-opacity:1;color:rgb(0 62 7/var(--tw-text-opacity,1))}.hover\:text-\[\#343434\]:hover{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}.focus\:border-\[\#003E07\]:focus{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.focus\:ring-\[\#003E07\]\/15:focus{--tw-ring-color:rgba(0,62,7,.15)}.focus\:ring-\[\#003E07\]\/20:focus{--tw-ring-color:rgba(0,62,7,.2)}.focus-visible\:ring-\[\#003E07\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7/var(--tw-ring-opacity,1))}.focus-visible\:ring-\[\#ECB748\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72/var(--tw-ring-opacity,1))}.focus-visible\:ring-offset-\[\#003E07\]:focus-visible{--tw-ring-offset-color:#003e07}.focus-visible\:ring-offset-\[\#FFFDF7\]:focus-visible{--tw-ring-offset-color:#fffdf7}.active\:bg-\[\#002D05\]:active{--tw-bg-opacity:1;background-color:rgb(0 45 5/var(--tw-bg-opacity,1))}.enabled\:hover\:bg-\[\#003E07\]:hover:enabled{--tw-bg-opacity:1;background-color:rgb(0 62 7/var(--tw-bg-opacity,1))}.enabled\:hover\:text-\[\#FFF8E3\]:hover:enabled{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.enabled\:hover\:shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]:hover:enabled{--tw-shadow:0 2px 6px rgba(0,62,7,.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.enabled\:active\:bg-\[\#002D05\]:active:enabled{--tw-bg-opacity:1;background-color:rgb(0 45 5/var(--tw-bg-opacity,1))}.disabled\:border-\[\#CFC8B6\]:disabled{--tw-border-opacity:1;border-color:rgb(207 200 182/var(--tw-border-opacity,1))}.disabled\:bg-\[\#E7E1D0\]:disabled{--tw-bg-opacity:1;background-color:rgb(231 225 208/var(--tw-bg-opacity,1))}.disabled\:bg-\[\#ECB748\]\/35:disabled{background-color:rgba(236,183,72,.35)}.disabled\:bg-\[\#F5F3EE\]:disabled{--tw-bg-opacity:1;background-color:rgb(245 243 238/var(--tw-bg-opacity,1))}.disabled\:text-\[\#6B665C\]:disabled{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.disabled\:text-\[\#FFF8E3\]\/70:disabled{color:rgba(255,248,227,.7)}.group:hover .group-hover\:text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-\[180px_1fr_32px\]{grid-template-columns:180px 1fr 32px}.sm\:grid-cols-\[56px_minmax\(0\2c 1fr\)_280px\]{grid-template-columns:56px minmax(0,1fr) 280px}.sm\:pl-\[120px\]{padding-left:120px}}@media (min-width:768px){.md\:w-\[360px\]{width:360px}.md\:text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}}`;
+const BRAND_UTILITIES = String.raw`.left-\[15px\]{left:15px}.z-\[60\]{z-index:60}.ml-\[38px\]{margin-left:38px}.h-\[3px\]{height:3px}.h-\[calc\(100\%-24px\)\]{height:calc(100% - 24px)}.max-h-\[52vh\]{max-height:52vh}.w-\[232px\]{width:232px}.w-\[3px\]{width:3px}.min-w-\[15rem\]{min-width:15rem}.min-w-\[640px\]{min-width:640px}.min-w-\[720px\]{min-width:720px}.max-w-\[1080px\]{max-width:1080px}.max-w-\[360px\]{max-width:360px}.max-w-\[460px\]{max-width:460px}.grid-cols-\[120px_repeat\(4\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:120px repeat(4,minmax(0,1fr))}.grid-cols-\[96px_1fr_32px\]{grid-template-columns:96px 1fr 32px}.divide-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]>:not([hidden])~:not([hidden]){border-color:rgba(52,52,52,.08)}.border-\[1\.5px\]{border-width:1.5px}.border-\[\#003E07\]{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.border-\[\#003E07\]\/20{border-color:rgba(0,62,7,.2)}.border-\[\#003E07\]\/30{border-color:rgba(0,62,7,.3)}.border-\[\#343434\]{--tw-border-opacity:1;border-color:rgb(52 52 52/var(--tw-border-opacity,1))}.border-\[\#343434\]\/15{border-color:rgba(52,52,52,.15)}.border-\[\#CFC8B6\]{--tw-border-opacity:1;border-color:rgb(207 200 182/var(--tw-border-opacity,1))}.border-\[\#E9C3B8\]{--tw-border-opacity:1;border-color:rgb(233 195 184/var(--tw-border-opacity,1))}.border-\[\#EBC39F\]{--tw-border-opacity:1;border-color:rgb(235 195 159/var(--tw-border-opacity,1))}.border-\[\#EED796\]{--tw-border-opacity:1;border-color:rgb(238 215 150/var(--tw-border-opacity,1))}.border-\[\#FFF8E3\]\/20{border-color:rgba(255,248,227,.2)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]{border-color:rgba(52,52,52,.08)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{border-color:rgba(52,52,52,.12)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.22\)\]{border-color:rgba(52,52,52,.22)}.bg-\[\#003E07\]{--tw-bg-opacity:1;background-color:rgb(0 62 7/var(--tw-bg-opacity,1))}.bg-\[\#003E07\]\/\[0\.04\]{background-color:rgba(0,62,7,.04)}.bg-\[\#003E07\]\/\[0\.07\]{background-color:rgba(0,62,7,.07)}.bg-\[\#003E07\]\/\[0\.08\]{background-color:rgba(0,62,7,.08)}.bg-\[\#0B5214\]{--tw-bg-opacity:1;background-color:rgb(11 82 20/var(--tw-bg-opacity,1))}.bg-\[\#343434\]{--tw-bg-opacity:1;background-color:rgb(52 52 52/var(--tw-bg-opacity,1))}.bg-\[\#343434\]\/35{background-color:rgba(52,52,52,.35)}.bg-\[\#343434\]\/45{background-color:rgba(52,52,52,.45)}.bg-\[\#8A8578\]{--tw-bg-opacity:1;background-color:rgb(138 133 120/var(--tw-bg-opacity,1))}.bg-\[\#A33A24\]{--tw-bg-opacity:1;background-color:rgb(163 58 36/var(--tw-bg-opacity,1))}.bg-\[\#C9651F\]{--tw-bg-opacity:1;background-color:rgb(201 101 31/var(--tw-bg-opacity,1))}.bg-\[\#C9C2B0\]{--tw-bg-opacity:1;background-color:rgb(201 194 176/var(--tw-bg-opacity,1))}.bg-\[\#E7E1D0\]{--tw-bg-opacity:1;background-color:rgb(231 225 208/var(--tw-bg-opacity,1))}.bg-\[\#E8F1E6\]{--tw-bg-opacity:1;background-color:rgb(232 241 230/var(--tw-bg-opacity,1))}.bg-\[\#ECB748\]{--tw-bg-opacity:1;background-color:rgb(236 183 72/var(--tw-bg-opacity,1))}.bg-\[\#ECB748\]\/35{background-color:rgba(236,183,72,.35)}.bg-\[\#F0EEE8\]{--tw-bg-opacity:1;background-color:rgb(240 238 232/var(--tw-bg-opacity,1))}.bg-\[\#F3C969\]{--tw-bg-opacity:1;background-color:rgb(243 201 105/var(--tw-bg-opacity,1))}.bg-\[\#F5F3EE\]{--tw-bg-opacity:1;background-color:rgb(245 243 238/var(--tw-bg-opacity,1))}.bg-\[\#F8ECE7\]{--tw-bg-opacity:1;background-color:rgb(248 236 231/var(--tw-bg-opacity,1))}.bg-\[\#FAEBDD\]{--tw-bg-opacity:1;background-color:rgb(250 235 221/var(--tw-bg-opacity,1))}.bg-\[\#FBF1D3\]{--tw-bg-opacity:1;background-color:rgb(251 241 211/var(--tw-bg-opacity,1))}.bg-\[\#FFFDF7\]{--tw-bg-opacity:1;background-color:rgb(255 253 247/var(--tw-bg-opacity,1))}.bg-\[rgba\(52\2c 52\2c 52\2c 0\.14\)\]{background-color:rgba(52,52,52,.14)}.pb-\[env\(safe-area-inset-bottom\)\]{padding-bottom:env(safe-area-inset-bottom)}.pl-\[60px\]{padding-left:60px}.pt-\[12vh\]{padding-top:12vh}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.text-\[\#003E07\]{--tw-text-opacity:1;color:rgb(0 62 7/var(--tw-text-opacity,1))}.text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}.text-\[\#5A5650\]{--tw-text-opacity:1;color:rgb(90 86 80/var(--tw-text-opacity,1))}.text-\[\#5E4507\]{--tw-text-opacity:1;color:rgb(94 69 7/var(--tw-text-opacity,1))}.text-\[\#6B665C\]{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.text-\[\#6E2014\]{--tw-text-opacity:1;color:rgb(110 32 20/var(--tw-text-opacity,1))}.text-\[\#6F5208\]{--tw-text-opacity:1;color:rgb(111 82 8/var(--tw-text-opacity,1))}.text-\[\#7F3B0E\]{--tw-text-opacity:1;color:rgb(127 59 14/var(--tw-text-opacity,1))}.text-\[\#8E2A1A\]{--tw-text-opacity:1;color:rgb(142 42 26/var(--tw-text-opacity,1))}.text-\[\#A94F14\]{--tw-text-opacity:1;color:rgb(169 79 20/var(--tw-text-opacity,1))}.text-\[\#B5AE9D\]{--tw-text-opacity:1;color:rgb(181 174 157/var(--tw-text-opacity,1))}.text-\[\#ECB748\]{--tw-text-opacity:1;color:rgb(236 183 72/var(--tw-text-opacity,1))}.text-\[\#FFF8E3\]{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.text-\[\#FFF8E3\]\/50{color:rgba(255,248,227,.5)}.text-\[\#FFF8E3\]\/70{color:rgba(255,248,227,.7)}.text-\[\#FFF8E3\]\/75{color:rgba(255,248,227,.75)}.text-\[\#FFF8E3\]\/80{color:rgba(255,248,227,.8)}.decoration-\[\#8E2A1A\]\/40{text-decoration-color:rgba(142,42,26,.4)}.accent-\[\#003E07\]{accent-color:#003e07}.shadow-\[0_0_0_3px_rgba\(0\2c 62\2c 7\2c 0\.12\)\]{--tw-shadow:0 0 0 3px rgba(0,62,7,.12);--tw-shadow-colored:0 0 0 3px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(16\2c 24\2c 40\2c 0\.04\)\]{--tw-shadow:0 1px 2px rgba(16,24,40,.04);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(52\2c 52\2c 52\2c 0\.10\)\2c inset_0_-1px_0_rgba\(52\2c 52\2c 52\2c 0\.06\)\]{--tw-shadow:0 1px 2px rgba(52,52,52,.1),inset 0 -1px 0 rgba(52,52,52,.06);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color),inset 0 -1px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]{--tw-shadow:0 2px 6px rgba(0,62,7,.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\],.shadow-none{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-\[\#003E07\]{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7/var(--tw-ring-opacity,1))}.ring-\[\#343434\]\/30{--tw-ring-color:rgba(52,52,52,.3)}.ring-\[\#E9C3B8\]{--tw-ring-opacity:1;--tw-ring-color:rgb(233 195 184/var(--tw-ring-opacity,1))}.ring-\[\#EBC39F\]{--tw-ring-opacity:1;--tw-ring-color:rgb(235 195 159/var(--tw-ring-opacity,1))}.ring-\[\#ECB748\]{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72/var(--tw-ring-opacity,1))}.ring-\[\#EED796\]{--tw-ring-opacity:1;--tw-ring-color:rgb(238 215 150/var(--tw-ring-opacity,1))}.ring-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{--tw-ring-color:rgba(52,52,52,.12)}.ring-offset-\[\#003E07\]{--tw-ring-offset-color:#003e07}.ring-offset-\[\#FFFDF7\]{--tw-ring-offset-color:#fffdf7}.placeholder\:text-\[\#6B665C\]::-moz-placeholder{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.placeholder\:text-\[\#6B665C\]::placeholder{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.hover\:border-\[\#003E07\]:hover{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.hover\:border-\[\#003E07\]\/40:hover{border-color:rgba(0,62,7,.4)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover{border-color:rgba(52,52,52,.12)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.28\)\]:hover{border-color:rgba(52,52,52,.28)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.4\)\]:hover{border-color:rgba(52,52,52,.4)}.hover\:bg-\[\#003E07\]\/\[0\.03\]:hover{background-color:rgba(0,62,7,.03)}.hover\:bg-\[\#0B5214\]:hover{--tw-bg-opacity:1;background-color:rgb(11 82 20/var(--tw-bg-opacity,1))}.hover\:bg-\[\#ECE9E2\]:hover{--tw-bg-opacity:1;background-color:rgb(236 233 226/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F0EEE8\]:hover{--tw-bg-opacity:1;background-color:rgb(240 238 232/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F3C969\]:hover{--tw-bg-opacity:1;background-color:rgb(243 201 105/var(--tw-bg-opacity,1))}.hover\:bg-\[\#F3F1EC\]:hover{--tw-bg-opacity:1;background-color:rgb(243 241 236/var(--tw-bg-opacity,1))}.hover\:text-\[\#003E07\]:hover{--tw-text-opacity:1;color:rgb(0 62 7/var(--tw-text-opacity,1))}.hover\:text-\[\#343434\]:hover{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}.hover\:text-\[\#FFF8E3\]:hover{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.focus\:border-\[\#003E07\]:focus{--tw-border-opacity:1;border-color:rgb(0 62 7/var(--tw-border-opacity,1))}.focus\:ring-\[\#003E07\]\/15:focus{--tw-ring-color:rgba(0,62,7,.15)}.focus\:ring-\[\#003E07\]\/20:focus{--tw-ring-color:rgba(0,62,7,.2)}.focus-visible\:ring-\[\#003E07\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7/var(--tw-ring-opacity,1))}.focus-visible\:ring-\[\#ECB748\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72/var(--tw-ring-opacity,1))}.focus-visible\:ring-offset-\[\#003E07\]:focus-visible{--tw-ring-offset-color:#003e07}.focus-visible\:ring-offset-\[\#FFFDF7\]:focus-visible{--tw-ring-offset-color:#fffdf7}.active\:bg-\[\#002D05\]:active{--tw-bg-opacity:1;background-color:rgb(0 45 5/var(--tw-bg-opacity,1))}.enabled\:hover\:bg-\[\#003E07\]:hover:enabled{--tw-bg-opacity:1;background-color:rgb(0 62 7/var(--tw-bg-opacity,1))}.enabled\:hover\:text-\[\#FFF8E3\]:hover:enabled{--tw-text-opacity:1;color:rgb(255 248 227/var(--tw-text-opacity,1))}.enabled\:hover\:shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]:hover:enabled{--tw-shadow:0 2px 6px rgba(0,62,7,.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.enabled\:active\:bg-\[\#002D05\]:active:enabled{--tw-bg-opacity:1;background-color:rgb(0 45 5/var(--tw-bg-opacity,1))}.disabled\:border-\[\#CFC8B6\]:disabled{--tw-border-opacity:1;border-color:rgb(207 200 182/var(--tw-border-opacity,1))}.disabled\:bg-\[\#E7E1D0\]:disabled{--tw-bg-opacity:1;background-color:rgb(231 225 208/var(--tw-bg-opacity,1))}.disabled\:bg-\[\#ECB748\]\/35:disabled{background-color:rgba(236,183,72,.35)}.disabled\:bg-\[\#F5F3EE\]:disabled{--tw-bg-opacity:1;background-color:rgb(245 243 238/var(--tw-bg-opacity,1))}.disabled\:text-\[\#6B665C\]:disabled{--tw-text-opacity:1;color:rgb(107 102 92/var(--tw-text-opacity,1))}.disabled\:text-\[\#FFF8E3\]\/70:disabled{color:rgba(255,248,227,.7)}.disabled\:hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover:disabled{border-color:rgba(52,52,52,.12)}.group:hover .group-hover\:text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-\[180px_1fr_1fr\]{grid-template-columns:180px 1fr 1fr}.sm\:grid-cols-\[180px_1fr_32px\]{grid-template-columns:180px 1fr 32px}.sm\:grid-cols-\[56px_minmax\(0\2c 1fr\)_280px\]{grid-template-columns:56px minmax(0,1fr) 280px}.sm\:pl-\[120px\]{padding-left:120px}}@media (min-width:768px){.md\:w-\[360px\]{width:360px}.md\:text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52/var(--tw-text-opacity,1))}}`;
 
 const GlobalStyles = () => (
   <style>{`
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
-.font-ui{font-family:'Montserrat',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:600}
+.font-ui{font-family:'Montserrat',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:500}
 .font-display{font-family:'Playfair Display',Georgia,serif} /* LoopRoots wordmark only */
 .lr-h1{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.01em}
 .lr-h2{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:19px;line-height:26px;font-weight:700}
 .lr-h3{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:20px;font-weight:600}
-.lr-b1{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:21px;font-weight:600}
-.lr-b2{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:13px;line-height:18px;font-weight:600}
-.lr-b3{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:11px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em}
+.lr-b1{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:21px;font-weight:500}
+.lr-b2{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:13px;line-height:18px;font-weight:500}
+.lr-b3{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:12px;line-height:16px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
 @keyframes lr-slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes lr-fade{from{opacity:0}to{opacity:1}}
 @keyframes lr-pop{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
@@ -78,6 +78,10 @@ const GlobalStyles = () => (
 .lr-pop{animation:lr-pop .18s ease-out}
 .lr-rise{animation:lr-rise .22s ease-out}
 @media (prefers-reduced-motion: reduce){.lr-slide,.lr-fade,.lr-pop,.lr-rise{animation:none!important}}
+.lr-still .lr-slide,.lr-still .lr-fade,.lr-still .lr-pop,.lr-still .lr-rise{animation:none!important}
+.lr-still *{transition-duration:0s!important}
+.no-scrollbar{scrollbar-width:none;-ms-overflow-style:none}
+.no-scrollbar::-webkit-scrollbar{display:none}
 ` + BRAND_UTILITIES}</style>
 );
 
@@ -99,11 +103,11 @@ const programPillar = (program) => PILLARS.find((p) => p.programs.includes(progr
 
 /* Color = time state (one meaning per color). Order inside a color = stakes, then time. No risk scores. */
 const BAND = {
-  overdue: { rank: 0, label: "Overdue", Icon: AlertCircle, bar: "bg-[#991B1B]", box: "bg-[#991B1B] text-white", due: "text-[#991B1B]", pill: "bg-[#FEF2F2] text-[#991B1B] ring-1 ring-inset ring-[#F5C2C2]", chip: "border-[#F5C2C2] bg-[#FEF2F2] text-[#991B1B]" },
-  today: { rank: 1, label: "Within the day", Icon: Clock, bar: "bg-[#EA580C]", box: "bg-[#FFEDD5] text-[#C2410C]", due: "text-[#9A3412]", pill: "bg-[#FFEDD5] text-[#9A3412] ring-1 ring-inset ring-[#FDBA8C]", chip: "border-[#FDBA8C] bg-[#FFEDD5] text-[#9A3412]" },
-  nearing: { rank: 2, label: "Nearing", Icon: CalendarClock, bar: "bg-[#ECB748]", box: "bg-[#FEF3C7] text-[#92400E]", due: "text-[#92400E]", pill: "bg-[#FEF3C7] text-[#92400E] ring-1 ring-inset ring-[#F3D88E]", chip: "border-[#F3D88E] bg-[#FEF3C7] text-[#92400E]" },
+  overdue: { rank: 0, label: "Overdue", Icon: AlertCircle, bar: "bg-[#A33A24]", box: "bg-[#A33A24] text-white", due: "text-[#8E2A1A]", pill: "bg-[#F8ECE7] text-[#8E2A1A] ring-1 ring-inset ring-[#E9C3B8]", chip: "border-[#E9C3B8] bg-[#F8ECE7] text-[#8E2A1A]" },
+  today: { rank: 1, label: "Within the day", Icon: Clock, bar: "bg-[#C9651F]", box: "bg-[#FAEBDD] text-[#A94F14]", due: "text-[#7F3B0E]", pill: "bg-[#FAEBDD] text-[#7F3B0E] ring-1 ring-inset ring-[#EBC39F]", chip: "border-[#EBC39F] bg-[#FAEBDD] text-[#7F3B0E]" },
+  nearing: { rank: 2, label: "Nearing", Icon: CalendarClock, bar: "bg-[#ECB748]", box: "bg-[#FBF1D3] text-[#6F5208]", due: "text-[#6F5208]", pill: "bg-[#FBF1D3] text-[#6F5208] ring-1 ring-inset ring-[#EED796]", chip: "border-[#EED796] bg-[#FBF1D3] text-[#6F5208]" },
   later: { rank: 3, label: "Upcoming", Icon: CalendarDays, bar: "bg-[#C9C2B0]", box: "bg-[#F5F3EE] text-[#5A5650]", due: "text-[#5A5650]", pill: "bg-[#F5F3EE] text-[#5A5650]", chip: "" },
-  stable: { rank: 4, label: "Stable", Icon: Check, bar: "bg-[#003E07]", box: "bg-[#ECFDF5] text-[#003E07]", due: "text-[#5A5650]", pill: "text-[#5A5650]", chip: "" },
+  stable: { rank: 4, label: "Stable", Icon: Check, bar: "bg-[#003E07]", box: "bg-[#E8F1E6] text-[#003E07]", due: "text-[#5A5650]", pill: "text-[#5A5650]", chip: "" },
 };
 // sort holds hours until due: negative = overdue.
 const bandOf = (c) => (c.tier === "stable" ? "stable" : c.sort < 0 ? "overdue" : c.sort < 24 ? "today" : c.sort <= 72 ? "nearing" : "later");
@@ -116,6 +120,8 @@ const HIGH_STAKES = {
   "Protective order renewal": "Survivor safety",
   "Lease renewal": "Housing at risk",
   "Counsel unreachable": "Legal deadline",
+  "Safety plan intake": "Survivor safety",
+  "Housing placement intake": "Housing at risk",
 };
 const stakesOf = (c) => HIGH_STAKES[c.issue] || null;
 
@@ -137,11 +143,32 @@ const inUrgent = (c) => URGENT_TIERS.includes(c.tier) || isTopPriority(c);
 const inWeek = (c) => c.tier === "week" && !isTopPriority(c);
 
 const CASE_MANAGERS = [
-  { name: "R. Okoye", focus: "Housing & Shelter", load: 31 },
-  { name: "S. Lindqvist", focus: "Legal & Survivor Advocacy", load: 27 },
-  { name: "D. Harper", focus: "Wellness, Family & Youth", load: 38 },
-  { name: "M. Castillo", focus: "Transit & Mobility", load: 22 },
+  { name: "R. Okoye", focus: "Housing & Shelter", load: 31, cap: 34, freeIn: 3 },
+  { name: "S. Lindqvist", focus: "Legal & Survivor Advocacy", load: 27, cap: 32, freeIn: 1 },
+  { name: "D. Harper", focus: "Wellness, Family & Youth", load: 38, cap: 38, freeIn: 26 },
+  { name: "M. Castillo", focus: "Transit & Mobility", load: 22, cap: 35, freeIn: 0.5 },
 ];
+const fmtFree = (h) => (h < 1 ? "free now" : h < 24 ? `free in ${Math.round(h)}h` : "free tomorrow");
+
+/* Recommend who can take a case: they need room, and for anything inside the save window
+   they need to be free before the deadline. Focus match breaks ties. Every pick says why. */
+function rankCaseManagers(pillarName, hoursLeft) {
+  const window = hoursLeft == null ? Infinity : hoursLeft < 0 ? 2 : hoursLeft;
+  const scored = CASE_MANAGERS.map((m) => {
+    const room = m.cap - m.load;
+    const inTime = m.freeIn <= window;
+    const fit = m.focus === pillarName;
+    return { ...m, room, inTime, fit, score: (room > 0 ? 100 : 0) + (inTime ? 50 : 0) + (fit ? 20 : 0) + room };
+  }).sort((a, b) => b.score - a.score);
+  const best = scored[0];
+  const mostRoom = [...scored].sort((a, b) => b.room - a.room)[0];
+  return scored.map((m) => ({
+    ...m,
+    best: m.name === best.name && m.room > 0,
+    mostRoom: m.name === mostRoom.name && m.name !== best.name,
+    reason: [m.fit ? `${m.focus.split(" ")[0]} focus` : null, m.room > 0 ? `room for ${m.room}` : "at capacity", fmtFree(m.freeIn), hoursLeft != null && !m.inTime ? "not before the deadline" : null].filter(Boolean).join(" · "),
+  }));
+}
 
 const ME = { name: "J. Martin", role: "Case Manager" };
 
@@ -156,7 +183,7 @@ const SEED_ACTIVE = [
   {
     code: "CC88Q", first: "Terrence", last: "Brooks", tier: "critical", issue: "Housing lapse", due: "3d overdue", sort: -72,
     pillar: "housing", program: "Emergency Housing", programs: ["Emergency Housing", "LoopHousing", "LoopFoods"],
-    enrolled: "Jan 2026", legal: true, releaseVerified: true,
+    enrolled: "Jan 2026", legal: true, legalReason: "Lease and voucher dispute", contactPref: "Call", releaseVerified: true,
     nextStep: "Call LoopHousing about a voucher extension, then reach Terrence by phone or text.",
     support: [{ name: "Gloria Brooks", rel: "Sister", scope: ["Housing"], phone: "(404) 555-0147" }],
     timeline: [
@@ -167,7 +194,7 @@ const SEED_ACTIVE = [
   {
     code: "BX21P", first: "Marisol", last: "Rivera", tier: "high", issue: "Missed check-in", due: "2d overdue", sort: -48,
     pillar: "wellness", program: "LoopTalk", programs: ["LoopTalk", "Family Support Network", "Journey"],
-    enrolled: "Feb 2026", legal: false, releaseVerified: true,
+    enrolled: "Feb 2026", legal: false, contactPref: "Text", releaseVerified: true,
     nextStep: "Try a text first. Marisol responds faster to SMS than calls.",
     support: [
       { name: "Hector Rivera", rel: "Partner", scope: ["Check-ins", "Family visits"], phone: "(678) 555-0190" },
@@ -181,7 +208,7 @@ const SEED_ACTIVE = [
   {
     code: "AF39K", first: "Aaliyah", last: "Rae", tier: "elevated", issue: "Court date tomorrow", due: "12h left", sort: 12,
     pillar: "legal", program: "LoopLegal", programs: ["LoopLegal", "LoopRides", "Journey", "LoopTalk"],
-    enrolled: "Mar 2026", legal: true, releaseVerified: false,
+    enrolled: "Mar 2026", legal: true, legalReason: "Court case", contactPref: "Text", releaseVerified: false,
     nextStep: "Send the court reminder tonight and confirm the LoopRides pickup for 8:15 AM.",
     support: [
       { name: "Denise Rae", rel: "Mother", scope: ["Court dates", "Housing"], phone: "(404) 555-0182" },
@@ -197,7 +224,7 @@ const SEED_ACTIVE = [
   {
     code: "FL72M", first: "Darnell", last: "Okafor", tier: "elevated", issue: "Flight unconfirmed", due: "20h left", sort: 20,
     pillar: "transit", program: "Emergency Flight Assistance", programs: ["Emergency Flight Assistance", "LoopRides"],
-    enrolled: "Aug 2026", legal: false, releaseVerified: false,
+    enrolled: "Aug 2026", legal: false, contactPref: "Call", releaseVerified: false,
     nextStep: "Confirm the itinerary with the travel desk and share it with Darnell.",
     support: [{ name: "Grace Okafor", rel: "Aunt", scope: ["Travel"], phone: "(770) 555-0164" }],
     timeline: [
@@ -237,7 +264,8 @@ const SEED_ACTIVE = [
   {
     code: "SV27X", first: "Keisha", last: "Lawson", tier: "week", issue: "Protective order renewal", due: "Due in 2d", sort: 48,
     pillar: "legal", program: "Survivor Services", programs: ["Survivor Services", "LoopLegal", "Emergency Housing"],
-    enrolled: "Oct 2026", legal: true, releaseVerified: true,
+    enrolled: "Oct 2026", legal: true, legalReason: "Protective order", contactPref: "Text only", releaseVerified: true,
+    safetyNote: "Use the safe address on file. Never name the protective order in a message.",
     nextStep: "Confirm counsel has the renewal filed and that Keisha's safe address is still current.",
     support: [{ name: "Tamara Lawson", rel: "Sister", scope: ["Safety check-ins"], phone: "(404) 555-0171" }],
     timeline: [
@@ -259,9 +287,9 @@ const SEED_ACTIVE = [
 ];
 
 const SEED_INTAKES = [
-  { code: "NH62W", first: "Nathaniel", last: "Holloway", source: "Fulton County reentry referral", pillar: "housing", program: "LoopHousing", received: "Today · 7:58 AM", needs: ["Transitional housing", "ID replacement"], notes: "Released last week. Staying with a cousin through Friday and needs a placement after that." },
-  { code: "EM19J", first: "Elena", last: "Mendez", source: "Survivor Services partner referral", pillar: "legal", program: "Survivor Services", received: "Yesterday · 4:12 PM", needs: ["Protective order support", "Safe housing"], notes: "Referred by a partner advocate. Prefers text only and asked that no messages mention the referral source." },
-  { code: "QJ40R", first: "Quincy", last: "Jefferson", source: "Self-referral through the Journey app", pillar: "transit", program: "LoopRides", received: "Yesterday · 11:30 AM", needs: ["Rides to work", "Groceries"], notes: "Started a warehouse job with early shifts and has no transit before 6 AM." },
+  { code: "NH62W", first: "Nathaniel", last: "Holloway", source: "Fulton County reentry referral", pillar: "housing", program: "LoopHousing", received: "Today · 7:58 AM", stakes: "Housing at risk", needs: ["Transitional housing", "ID replacement"], notes: "Released last week. Staying with a cousin through Friday and needs a placement after that." },
+  { code: "EM19J", first: "Elena", last: "Mendez", source: "Survivor Services partner referral", pillar: "legal", program: "Survivor Services", received: "Yesterday · 4:12 PM", stakes: "Survivor safety", contactPref: "Text only", safetyNote: "Don't mention the referral source in any message.", needs: ["Protective order support", "Safe housing"], notes: "Referred by a partner advocate. Prefers text only and asked that no messages mention the referral source." },
+  { code: "QJ40R", first: "Quincy", last: "Jefferson", source: "Self-referral through the Journey app", pillar: "transit", program: "LoopRides", received: "Yesterday · 11:30 AM", contactPref: "Text", needs: ["Rides to work", "Groceries"], notes: "Started a warehouse job with early shifts and has no transit before 6 AM." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -277,8 +305,18 @@ function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-const FIRSTS = ["Andre", "Bianca", "Carlos", "Dana", "Elijah", "Fatima", "Gabriel", "Hope", "Isaiah", "Jada", "Kendrick", "Latoya", "Malik", "Nadia", "Omar", "Priya", "Quentin", "Rosa", "Shawn", "Tiana", "Victor", "Whitney", "Xavier", "Yolanda", "Zion", "Monique", "Darius", "Imani", "Tyrone", "Celeste", "Reggie", "Lena", "Jamal", "Nia", "Hector", "Kiara", "Felix", "Ebony", "Andrea", "Calvin"];
-const LASTS = ["Washington", "Hughes", "Bennett", "Morales", "Greene", "Ali", "Foster", "Barnes", "Price", "Jenkins", "Russell", "Diaz", "Hayes", "Bryant", "Alexander", "Griffin", "Patterson", "Henderson", "Reyes", "Kim", "Walker", "Turner", "Mitchell", "Freeman", "Wallace", "Ford", "Graham", "Ellis", "Sanders", "Owens", "Payne", "Holmes", "Banks", "Lowe", "Reed", "Hart", "Fields", "Gaines", "Pruitt", "Vance"];
+const FIRSTS = ["Ayana", "Bryce", "Corinne", "Desmond", "Esperanza", "Faith", "Gideon", "Harmony", "Ignacio", "Jolene", "Andre", "Bianca", "Carlos", "Dana", "Elijah", "Fatima", "Gabriel", "Hope", "Isaiah", "Jada", "Kendrick", "Latoya", "Malik", "Nadia", "Omar", "Priya", "Quentin", "Rosa", "Shawn", "Tiana", "Victor", "Whitney", "Xavier", "Yolanda", "Zion", "Monique", "Darius", "Imani", "Tyrone", "Celeste", "Reggie", "Lena", "Jamal", "Nia", "Hector", "Kiara", "Felix", "Ebony", "Andrea", "Calvin"];
+const LASTS = [
+  "Abernathy", "Acosta", "Akers", "Alvarado", "Ashby", "Baird", "Ballard", "Barrow", "Batiste", "Beasley", "Benoit", "Bishop", "Blevins", "Bolden", "Boykin",
+  "Branch", "Broussard", "Burks", "Caldwell", "Calloway", "Carmichael", "Castro", "Chavis", "Chu", "Clemons", "Cobb", "Conway", "Crenshaw", "Dalton", "Dawkins",
+  "Delgado", "Dempsey", "Dorsey", "Dupree", "Easley", "Echols", "Espinoza", "Farrow", "Felder", "Finch", "Flowers", "Fuentes", "Galloway", "Garner", "Gentry",
+  "Gilliam", "Goins", "Greer", "Guerra", "Haddad", "Hairston", "Hampton", "Harlan", "Hawley", "Hinton", "Holloman", "Hooks", "Huerta", "Ingram", "Ivey",
+  "Jacobs", "Jarrett", "Joyner", "Kearney", "Keller", "Kirkland", "Lacey", "Langston", "Latimer", "Ledbetter", "Lockhart", "Lucero", "Lyons", "Mabry", "Macias",
+  "Malone", "Marquez", "McCray", "McNeil", "Medina", "Merritt", "Molina", "Monroe", "Moseley", "Nash", "Navarro", "Nguyen-Tran", "Norwood", "Odom", "Ortega",
+  "Pace", "Pacheco", "Paige", "Parrish", "Pickett", "Poole", "Quarles", "Ragland", "Ramos", "Rankin", "Redd", "Rhodes", "Rios", "Ruffin", "Salas",
+  "Sampson", "Saucedo", "Sewell", "Shabazz", "Simms", "Singleton", "Spears", "Stokes", "Strickland", "Tate", "Thornton", "Trevino", "Truitt", "Underwood", "Valdez",
+  "Varner", "Velez", "Wade", "Whitlock", "Wilder", "Woodard", "Yancey", "Yates", "Zamora", "Zeller",
+];
 const RUSH_ISSUES = {
   housing: ["Housing lapse", "Eviction notice", "Shelter bed expiring"],
   transit: ["Ride no-show", "Flight unconfirmed"],
@@ -312,6 +350,7 @@ const ISSUE_COPY = {
 
 // Names and codes stay unique across seeded, stable and rush clients.
 const TAKEN_SHORT = new Set();
+const TAKEN_LAST = new Set();
 const TAKEN_CODES = new Set();
 const shortKey = (first, last) => `${first[0]}. ${last}`;
 
@@ -328,8 +367,9 @@ function makeGenerated(count, seed, kind) {
     do { code = Array.from({ length: 5 }, () => pick(CODE_CHARS.split(""))).join(""); } while (TAKEN_CODES.has(code));
     TAKEN_CODES.add(code);
     let first, last, tries = 0;
-    do { first = pick(FIRSTS); last = pick(LASTS); tries++; } while (TAKEN_SHORT.has(shortKey(first, last)) && tries < 400);
+    do { first = pick(FIRSTS); last = pick(LASTS); tries++; } while ((TAKEN_LAST.has(last) || TAKEN_SHORT.has(shortKey(first, last))) && tries < 2000);
     TAKEN_SHORT.add(shortKey(first, last));
+    TAKEN_LAST.add(last);
     let tier, issue, due, sort;
     if (kind === "stable") {
       const days = 8 + Math.floor(rnd() * 40);
@@ -349,13 +389,15 @@ function makeGenerated(count, seed, kind) {
     const timeline = copy
       ? [
           { ago: flaggedAgo, type: copy.type, title: copy.title, body: `${copy.body(who)} ${sort < 0 ? `Now ${due}.` : `Deadline: ${due}.`}`, author: copy.type === "legal" ? "LoopLegal" : "System" },
-          { ago: flaggedAgo + 2 * D, type: "contact", title: "Phone call · Reached", body: `Routine check-in. ${first} was on track before this flag.`, author: ME.name },
+          { ago: flaggedAgo + 2 * D, type: "contact", title: "Phone call · Reached", body: `Routine check-in. ${first} was on track before the ${issue.toLowerCase()}.`, author: ME.name },
           { ago: 90 * D, type: "system", title: "Enrolled", body: `Enrolled in ${programs.join(", ")}.`, author: "Intake" },
         ]
       : undefined;
     out.push({
       code, first, last, tier, issue, due, sort, pillar: pillar.id, program, programs,
       ...(timeline ? { timeline, nextStep: copy.next(who) } : {}),
+      legalReason: pillar.id === "housing" ? "Eviction defense" : pillar.id === "legal" ? "Court case" : "Record expungement",
+      contactPref: pick(["Text", "Call", "Text", "Email"]),
       enrolled: pick(["Nov 2025", "Jan 2026", "Mar 2026", "May 2026", "Jul 2026", "Sep 2026"]),
       legal: rnd() < 0.35, releaseVerified: rnd() < 0.6,
       support: rnd() < 0.75 ? [{ name: `${pick(FIRSTS)} ${last}`, rel: pick(["Sibling", "Parent", "Partner", "Mentor · Family Support Network", "Cousin"]), scope: [pillar.short], phone: `(404) 555-01${String(10 + Math.floor(rnd() * 89))}` }] : [],
@@ -365,7 +407,7 @@ function makeGenerated(count, seed, kind) {
   return out;
 }
 
-[...SEED_ACTIVE, ...SEED_INTAKES].forEach((c) => { TAKEN_SHORT.add(shortKey(c.first, c.last)); TAKEN_CODES.add(c.code); });
+[...SEED_ACTIVE, ...SEED_INTAKES].forEach((c) => { TAKEN_SHORT.add(shortKey(c.first, c.last)); TAKEN_LAST.add(c.last); TAKEN_CODES.add(c.code); });
 const STABLE_GENERATED = makeGenerated(41, 7, "stable");
 const RUSH_GENERATED = makeGenerated(64, 42, "rush");
 
@@ -388,15 +430,21 @@ function fmtStamp(date) {
   return `${date.toLocaleDateString([], { month: "short", day: "numeric", year: date.getFullYear() !== now.getFullYear() ? "numeric" : undefined })} · ${time}`;
 }
 
+/* Save window: a deadline you can still meet today comes before one already missed,
+   and both come before deadlines one to three days out. */
+const urgencyTier = (c) => (c.tier === "stable" ? 4 : c.sort >= 0 && c.sort < 24 ? 0 : c.sort < 0 ? 1 : c.sort <= 72 ? 2 : 3);
+
 function sortQueue(a, b) {
   const pa = isTopPriority(a) ? 0 : 1;
   const pb = isTopPriority(b) ? 0 : 1;
   if (pa !== pb) return pa - pb;
+  const t = urgencyTier(a) - urgencyTier(b);
+  if (t !== 0) return t;
   if (pa === 0) {
     const s = STAKES_RANK[stakesOf(a)] - STAKES_RANK[stakesOf(b)];
-    return s !== 0 ? s : a.sort - b.sort;
+    if (s !== 0) return s;
   }
-  return sortByUrgency(a, b);
+  return a.sort - b.sort;
 }
 
 const SORTS = [
@@ -412,7 +460,7 @@ const sortByDueNext = (a, b) => {
 const fmtAgo = (h) => (!isFinite(h) ? "No contact yet" : h < 1 ? "Contact just now" : h < 24 ? `Contact ${Math.round(h)}h ago` : `Contact ${Math.round(h / 24)}d ago`);
 
 function sortByUrgency(a, b) {
-  const r = BAND[bandOf(a)].rank - BAND[bandOf(b)].rank;
+  const r = urgencyTier(a) - urgencyTier(b);
   if (r !== 0) return r;
   const st = (stakesOf(a) ? 0 : 1) - (stakesOf(b) ? 0 : 1);
   return st !== 0 ? st : a.sort - b.sort;
@@ -428,8 +476,20 @@ function seedState(c) {
     { ago: (1 + (hashCode(c.code) % 21)) * D + (hashCode(c.code) % 9) * H, type: "contact", title: "Phone call · Reached", body: `Routine check-in. ${c.first} is on track with ${c.program}.`, author: ME.name },
     { ago: 60 * D, type: "system", title: "Enrolled", body: `Enrolled in ${c.programs.join(", ")}.`, author: "Intake" },
   ];
+  // Seeded history lands in working hours (8 AM to 6 PM), like a real caseload.
+  const now = Date.now();
+  const stamp = (e, i) => {
+    const d = new Date(now - e.ago * 60000);
+    const h = d.getHours();
+    if (h < 8 || h >= 18) {
+      const k = hashCode(c.code + i);
+      d.setHours(9 + (k % 8), (k * 7) % 60, 0, 0);
+      if (d.getTime() > now) d.setDate(d.getDate() - 1);
+    }
+    return d;
+  };
   return {
-    timeline: base.map((e) => ({ ...e, id: nextId(), ts: new Date(Date.now() - e.ago * 60000), status: "synced" })),
+    timeline: base.map((e, i) => ({ ...e, id: nextId(), ts: stamp(e, i), status: "synced" })).sort((x, y) => y.ts - x.ts),
     releaseVerified: c.releaseVerified,
     transferTo: null,
     legalReferral: false,
@@ -521,9 +581,9 @@ function Kbd({ children }) {
   return <kbd className="whitespace-nowrap rounded border border-[rgba(52,52,52,0.22)] bg-[#FFFDF7] px-1.5 py-0.5 font-ui text-[11px] font-semibold text-[#5A5650]">{children}</kbd>;
 }
 
-function SectionHeader({ title, count, open, onToggle, right }) {
+function SectionHeader({ title, count, open, onToggle, right, first }) {
   return (
-    <div className="mb-2.5 mt-8 flex items-center justify-between">
+    <div className={cx("mb-2 flex items-center justify-between", first ? "mt-4" : "mt-8")}>
       <h2 className="lr-h2 flex items-baseline gap-2 text-[#343434]">
         {title}
         {typeof count === "number" && <span className="lr-b2 text-[#5A5650]">({count})</span>}
@@ -559,7 +619,7 @@ function StakesTag({ c }) {
   const top = isTopPriority(c);
   return (
     <span
-      title={top ? "Top priority: due within 3 days" : "High stakes, ample time left"}
+      title={top ? (c.sort < 0 ? `Top priority: ${c.due}, act now` : `Top priority: ${c.due}`) : "High stakes, more than 3 days left"}
       className={cx(
         "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-semibold",
         top ? "border-[#343434] bg-[#343434] text-[#FFF8E3]" : "border-[#343434]/15 bg-white text-[#343434]"
@@ -731,7 +791,7 @@ function OneNavSwitcher({ open, onClose, ctx, onSelect, flagCounts }) {
                       <span className="block text-xs text-[#5A5650]">{it.pillar.programs.length} programs consolidated</span>
                     </span>
                     {flagCounts[it.pillar.id] > 0 && (
-                      <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-semibold text-[#92400E] ring-1 ring-[#F3D88E]">{flagCounts[it.pillar.id]} {flagCounts[it.pillar.id] === 1 ? "flag" : "flags"}</span>
+                      <span className="rounded-full bg-[#FBF1D3] px-2 py-0.5 text-[11px] font-semibold text-[#6F5208] ring-1 ring-[#EED796]">{flagCounts[it.pillar.id]} {flagCounts[it.pillar.id] === 1 ? "flag" : "flags"}</span>
                     )}
                     {current && <Check className="h-4 w-4 text-[#003E07]" />}
                   </button>
@@ -789,15 +849,16 @@ const Label = ({ children, htmlFor }) => (
 );
 const inputCls = "w-full rounded-md border border-[rgba(52,52,52,0.22)] bg-white px-3 py-2 text-sm text-[#343434] placeholder:text-[#6B665C] focus:border-[#003E07] focus:outline-none focus:ring-2 focus:ring-[#003E07]/20";
 
-function Segmented({ options, value, onChange }) {
+function Segmented({ options, value, onChange, disabled = [] }) {
   return (
     <div className="grid gap-1 rounded-lg bg-[#F5F3EE] p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0,1fr))` }}>
       {options.map((o) => (
         <button
           key={o}
           type="button"
+          disabled={disabled.includes(o)}
           onClick={() => onChange(o)}
-          className={cx("rounded-md px-2 py-1.5 text-xs font-semibold transition", value === o ? "bg-white text-[#003E07] shadow-sm" : "text-[#5A5650] hover:text-[#343434]")}
+          className={cx("rounded-md px-2 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:text-[#6B665C] disabled:line-through", value === o ? "bg-white text-[#003E07] shadow-sm" : "text-[#5A5650] hover:text-[#343434]")}
         >
           {o}
         </button>
@@ -821,6 +882,54 @@ const CHANNELS = [
   { id: "Portal", hint: "Shows up in their Journey app" },
 ];
 
+/* Message starters match what the person is dealing with. Survivor cases never name the order or the source. */
+function contactTemplates(client, name, toCircle) {
+  const n = name || client.first;
+  if (toCircle) {
+    return {
+      "General update": `Hi ${n}, this is ${ME.name} from LoopRoots with an update ${client.first} asked us to share. Do you have a few minutes today?`,
+      "Ask for help": `Hi ${n}, ${client.first} could use a hand this week. Could you reach out to them when you have a moment?`,
+    };
+  }
+  const issue = (client.issue || "").toLowerCase();
+  if (stakesOf(client) === "Survivor safety" || client.safetyNote) {
+    return {
+      "Safe check-in": `Hi ${n}, just checking in. Reply 1 if you're okay, or 2 if you'd like me to reach out.`,
+      "Set a time": `Hi ${n}, can we find a time to talk this week? Reply with a time that's safe for you.`,
+    };
+  }
+  const byPillar = {
+    housing: {
+      "Where are you staying": `Hi ${n}, checking on your housing. Can you reply with where you're staying tonight so I can help line up next steps?`,
+      "Documents needed": `Hi ${n}, to keep your housing moving I need your ID and the letter from the housing office. A photo by text works.`,
+      Appointment: `Hi ${n}, your housing appointment is coming up. Reply if a LoopRides pickup would help.`,
+    },
+    legal: {
+      "Court reminder": `Hi ${n}, your court date is coming up. Reply if you need a ride or want to go over what to bring.`,
+      "Counsel update": `Hi ${n}, your LoopLegal attorney has an update and would like to talk. What time works for you?`,
+    },
+    transit: {
+      "Ride confirmed": `Hi ${n}, your LoopRides pickup is confirmed. The driver will text when they're 10 minutes out.`,
+      "Book a ride": `Hi ${n}, what day and time do you need a ride? I'll set it up through LoopRides.`,
+    },
+    food: {
+      "Pickup ready": `Hi ${n}, your LoopFoods order is ready. Reply if you need it delivered instead.`,
+      "Hygiene kit": `Hi ${n}, a Hygiene Bank kit is set aside for you. When can you grab it?`,
+    },
+    wellness: {
+      "Session reminder": `Hi ${n}, a reminder about your LoopTalk session. Reply if you need to move it.`,
+      "Family check": `Hi ${n}, how are things at home this week? I'm here if anything comes up.`,
+    },
+    education: {
+      "Stipend update": `Hi ${n}, your stipend for this period went out. It should show in your LoopConnect Wallet within 2 business days.`,
+      "Class reminder": `Hi ${n}, your LoopAcademy class starts soon. Reply if you need a ride or a laptop.`,
+    },
+  };
+  const set = { ...(byPillar[client.pillar] || {}) };
+  if (/lapse|eviction|lease/.test(issue) && client.pillar === "housing") set["Lapse plan"] = `Hi ${n}, I saw the ${issue}. I'm working on it today. Can you call me or reply with a good time?`;
+  return { ...set, "Check-in": `Hi ${n}, checking in on how this week is going. Reply whenever you can.` };
+}
+
 function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJumpToConsent }) {
   const recipients = [
     { id: "client", name: fullName(client), rel: "Client", allowed: true },
@@ -828,7 +937,11 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
   ];
   const initial = recipients.find((r) => r.id === preset && r.allowed)?.id || "client";
   const [to, setTo] = useState(initial);
+  const [mode, setMode] = useState("Message");
   const [channel, setChannel] = useState("SMS");
+  const [logType, setLogType] = useState("Call");
+  const [outcome, setOutcome] = useState("Reached");
+  const [logNote, setLogNote] = useState("");
   const [body, setBody] = useState("");
   const [noteOn, setNoteOn] = useState(false);
   const [note, setNote] = useState("");
@@ -836,15 +949,18 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
   const [followDate, setFollowDate] = useState("");
   const toObj = recipients.find((r) => r.id === to);
   const blocked = !toObj?.allowed;
-  const valid = body.trim().length > 1 && !blocked;
+  const textOnly = toObj?.id === "client" && /text only/i.test(client.contactPref || "");
+  const blockedChannels = textOnly ? ["Email", "Portal"] : [];
+  const logging = mode === "Log";
+  const valid = logging ? !blocked && logNote.trim().length > 1 : body.trim().length > 1 && !blocked && !blockedChannels.includes(channel);
   const firstName = toObj?.id === "client" ? client.first : toObj?.name.split(" ")[0];
-  const templates = {
-    "Check-in": `Hi ${firstName}, checking in on how this week is going. Reply whenever you can.`,
-    Reminder: `Hi ${firstName}, a quick reminder about the upcoming appointment. Let me know if a ride through LoopRides would help.`,
-    "Ride confirmed": `Hi ${firstName}, the LoopRides pickup is confirmed. The driver will text when they're 10 minutes out.`,
+  const templates = contactTemplates(client, firstName, toObj?.id !== "client");
+  const followISO = followUp && followDate ? followDate : null;
+  const send = () => {
+    if (!valid) return;
+    if (logging) onSend({ log: true, to: toObj, logType, outcome, body: logNote.trim(), followUp: followISO });
+    else onSend({ to: toObj, channel, body: body.trim(), note: noteOn ? note.trim() : "", followUp: followISO });
   };
-  const send = () =>
-    valid && onSend({ to: toObj, channel, body: body.trim(), note: noteOn ? note.trim() : "", followUp: followUp && followDate ? followDate : null });
 
   return (
     <Drawer
@@ -855,14 +971,27 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
       footer={
         <>
           <Btn variant="ghost" onClick={onClose}>Cancel</Btn>
-          <Btn onClick={send} disabled={!valid}><Send className="h-4 w-4" />{offline ? "Queue and log" : "Send and log"}</Btn>
+          <Btn onClick={send} disabled={!valid}>
+            {logging ? <><PhoneCall className="h-4 w-4" />{offline ? "Save on this device" : "Save to timeline"}</> : <><Send className="h-4 w-4" />{offline ? "Queue and log" : "Send and log"}</>}
+          </Btn>
         </>
       }
     >
       {offline && <OfflineNote />}
       <div className="space-y-5">
+        {(client.safetyNote || client.contactPref) && (
+          <div className={cx("flex items-start gap-2 rounded-md border px-3 py-2.5 text-xs", client.safetyNote ? "border-[#E9C3B8] bg-[#F8ECE7] text-[#6E2014]" : "border-[rgba(52,52,52,0.12)] bg-[#F5F3EE] text-[#343434]")}>
+            {client.safetyNote ? <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> : <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-[#5A5650]" />}
+            <span>
+              <span className="font-semibold">{client.first} prefers: {client.contactPref || "Any"}.</span>
+              {client.safetyNote && <> {client.safetyNote}</>}
+            </span>
+          </div>
+        )}
+        <Segmented options={["Message", "Log a call or visit"]} value={mode === "Log" ? "Log a call or visit" : mode} onChange={(v) => setMode(v === "Message" ? "Message" : "Log")} />
+        <p className="-mt-3 text-xs text-[#5A5650]">{logging ? "Calls and visits happen outside the app. Record what happened here so the next person knows." : "Write and send from here. It's logged to the timeline automatically."}</p>
         <div>
-          <Label>To</Label>
+          <Label>{logging ? "Who you spoke with" : "To"}</Label>
           <ul className="space-y-1.5">
             {recipients.map((r) => (
               <li key={r.id}>
@@ -883,7 +1012,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
                     <span className="lr-b2 block text-[#343434]">{r.name}</span>
                     <span className="block text-xs text-[#5A5650]">{r.rel}</span>
                   </span>
-                  {!r.allowed && <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#92400E]"><Lock className="h-4 w-4" /> Release needed</span>}
+                  {!r.allowed && <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#6F5208]"><Lock className="h-4 w-4" /> Release needed</span>}
                 </button>
               </li>
             ))}
@@ -896,46 +1025,69 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
           )}
         </div>
 
-        <div>
-          <Label>Send by</Label>
-          <Segmented options={CHANNELS.map((c) => c.id)} value={channel} onChange={setChannel} />
-          <p className="mt-1.5 text-xs text-[#5A5650]">{CHANNELS.find((c) => c.id === channel).hint}. Calls and in-person visits are arranged directly between you and {client.first}.</p>
-        </div>
+        {logging ? (
+          <>
+            <div>
+              <Label>What happened</Label>
+              <Segmented options={["Call", "Visit", "Video"]} value={logType} onChange={setLogType} />
+            </div>
+            <div>
+              <Label>Outcome</Label>
+              <div className="flex flex-wrap gap-1.5">
+                {["Reached", "Left voicemail", "No answer", "Rescheduled"].map((o) => (
+                  <button key={o} type="button" onClick={() => setOutcome(o)} aria-pressed={outcome === o} className={cx("rounded-full border px-2.5 py-1 text-xs font-semibold transition", outcome === o ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434] hover:border-[#003E07]/40")}>{o}</button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <Label htmlFor="log-note">Notes</Label>
+              <textarea id="log-note" autoFocus rows={5} value={logNote} onChange={(e) => setLogNote(e.target.value)} placeholder={`What you and ${firstName || client.first} covered, and what happens next.`} className={cx(inputCls, "resize-none")} />
+            </div>
+          </>
+        ) : (
+          <>
+            <div>
+              <Label>Send by</Label>
+              <Segmented options={CHANNELS.map((c) => c.id)} value={channel} onChange={setChannel} disabled={blockedChannels} />
+              <p className="mt-1.5 text-xs text-[#5A5650]">{textOnly ? `${client.first} asked for text only, so email and portal are off.` : `${CHANNELS.find((c) => c.id === channel).hint}.`}</p>
+            </div>
 
-        <div>
-          <Label htmlFor="contact-msg">Message</Label>
-          <div className="mb-2 flex flex-wrap gap-1.5">
-            {Object.entries(templates).map(([k, v]) => (
-              <button key={k} type="button" onClick={() => setBody(v)} className="rounded-full border border-[rgba(52,52,52,0.12)] bg-white px-2.5 py-1 text-xs font-semibold text-[#343434] hover:border-[#003E07]/40 hover:bg-[#003E07]/[0.03]">{k}</button>
-            ))}
-          </div>
-          <textarea
-            id="contact-msg"
-            autoFocus
-            rows={6}
-            value={body}
-            onChange={(e) => setBody(e.target.value)}
-            onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") send(); }}
-            placeholder={`Write to ${toObj?.name || client.first}`}
-            className={cx(inputCls, "resize-none")}
-          />
-          <p className="mt-1.5 flex justify-between text-[11px] text-[#6B665C]"><span>{body.length}/480</span><span><Kbd>⌘</Kbd> <Kbd>↵</Kbd> to send</span></p>
-        </div>
+            <div>
+              <Label htmlFor="contact-msg">Message</Label>
+              <div className="mb-2 flex flex-wrap gap-1.5">
+                {Object.entries(templates).map(([k, v]) => (
+                  <button key={k} type="button" onClick={() => setBody(v)} className="rounded-full border border-[rgba(52,52,52,0.12)] bg-white px-2.5 py-1 text-xs font-semibold text-[#343434] hover:border-[#003E07]/40 hover:bg-[#003E07]/[0.03]">{k}</button>
+                ))}
+              </div>
+              <textarea
+                id="contact-msg"
+                autoFocus
+                rows={6}
+                value={body}
+                onChange={(e) => setBody(e.target.value)}
+                onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") send(); }}
+                placeholder={`Write to ${toObj?.name || client.first}`}
+                className={cx(inputCls, "resize-none")}
+              />
+              <p className="mt-1.5 flex justify-between text-[11px] text-[#6B665C]"><span>{body.length}/480</span><span className="hidden md:inline"><Kbd>⌘</Kbd> <Kbd>↵</Kbd> to send</span></p>
+            </div>
+          </>
+        )}
 
         <div className="rounded-lg border border-[rgba(52,52,52,0.12)]">
           <p className="lr-b3 border-b border-[rgba(52,52,52,0.08)] px-3 py-2 text-[#5A5650]">For the care team</p>
           <div className="space-y-3 p-3">
-            <div className="flex items-center justify-between">
+            {!logging && <div className="flex items-center justify-between">
               <span>
                 <span className="lr-b2 block text-[#343434]">Add an internal note</span>
                 <span className="block text-xs text-[#5A5650]">Saved to the timeline. Never sent to {toObj?.name || client.first}.</span>
               </span>
               <Switch checked={noteOn} onChange={setNoteOn} label="Add an internal note" />
-            </div>
-            {noteOn && (
+            </div>}
+            {!logging && noteOn && (
               <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What the next person should know." className={cx(inputCls, "resize-none")} aria-label="Internal note" />
             )}
-            <div className="flex items-center justify-between border-t border-[rgba(52,52,52,0.08)] pt-3">
+            <div className={cx("flex items-center justify-between", !logging && "border-t border-[rgba(52,52,52,0.08)] pt-3")}>
               <span className="lr-b2 text-[#343434]">Schedule a follow-up</span>
               <Switch checked={followUp} onChange={setFollowUp} label="Schedule a follow-up" />
             </div>
@@ -949,8 +1101,8 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
 
 function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
   const pillarName = PILLAR_BY_ID[client.pillar].name;
-  const ranked = [...CASE_MANAGERS].sort((a, b) => (a.focus === pillarName ? 0 : 1) - (b.focus === pillarName ? 0 : 1) || a.load - b.load);
-  const minLoad = Math.min(...CASE_MANAGERS.map((m) => m.load));
+  const hoursLeft = client.tier === "stable" ? null : client.sort;
+  const ranked = rankCaseManagers(pillarName, hoursLeft);
   const handoff = preset === "handoff";
   const [to, setTo] = useState(handoff ? ranked[0].name : null);
   const [reason, setReason] = useState(handoff ? "Needs action sooner than I can" : "Specialty fit");
@@ -971,7 +1123,7 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
       }
     >
       {offline && (
-        <div className="mb-4 flex items-start gap-2 rounded-md border border-[#F3D88E] bg-[#FEF3C7] px-3 py-2.5 text-xs text-[#92400E]">
+        <div className="mb-4 flex items-start gap-2 rounded-md border border-[#EED796] bg-[#FBF1D3] px-3 py-2.5 text-xs text-[#6F5208]">
           <WifiOff className="mt-0.5 h-4 w-4 shrink-0" />
           Transfers reassign the record, so they need a live connection. Log a contact instead and transfer once you're back online.
         </div>
@@ -979,6 +1131,9 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
       <div className="space-y-5">
         <div>
           <Label>Receiving case manager</Label>
+          <p className="-mt-1 mb-2 text-xs text-[#5A5650]">
+            {hoursLeft == null ? "Ranked by room on their caseload, then focus." : `Ranked by who has room and is free before ${client.first}'s deadline (${client.due.toLowerCase()}), then focus.`}
+          </p>
           <ul className="space-y-1.5">
             {ranked.map((m) => (
               <li key={m.name}>
@@ -989,16 +1144,16 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
                   className={cx("flex w-full items-center gap-3 rounded-md border px-3 py-2.5 text-left transition disabled:opacity-60", to === m.name ? "border-[#003E07] bg-[#003E07]/[0.04]" : "border-[rgba(52,52,52,0.12)] hover:border-[rgba(52,52,52,0.28)]")}
                 >
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F3EE] text-xs font-semibold text-[#343434]">{m.name.replace(". ", "")[0]}{m.name.split(" ")[1][0]}</span>
-                  <span className="flex-1">
-                    <span className="block text-sm font-semibold text-[#343434]">{m.name}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[#343434]">
+                      {m.name}
+                      {m.best && <span className="rounded bg-[#003E07] px-1.5 py-px text-[11px] font-semibold text-[#FFF8E3]">Best fit</span>}
+                      {m.mostRoom && <span className="rounded bg-[#003E07]/[0.07] px-1.5 py-px text-[11px] font-semibold text-[#003E07]">Most room</span>}
+                    </span>
                     <span className="block text-xs text-[#5A5650]">{m.focus}</span>
-                    {(m.focus === pillarName || m.load === minLoad) && (
-                      <span className="mt-1 inline-block rounded bg-[#003E07]/[0.07] px-1.5 py-px text-[11px] font-semibold text-[#003E07]">
-                        {m.focus === pillarName ? "Best fit for this case" : "Most capacity"}
-                      </span>
-                    )}
+                    <span className={cx("mt-0.5 block text-xs", m.room > 0 && m.inTime ? "text-[#003E07]" : "text-[#7F3B0E]")}>{m.reason}</span>
                   </span>
-                  <span className="text-xs text-[#5A5650]">{m.load} clients</span>
+                  <span className="shrink-0 text-right text-xs tabular-nums text-[#5A5650]">{m.load} of {m.cap}</span>
                 </button>
               </li>
             ))}
@@ -1046,20 +1201,22 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
     <section ref={cardRef} className={cx("rounded-lg border bg-white p-5 transition-shadow", highlight ? "border-[#003E07] shadow-[0_0_0_3px_rgba(0,62,7,0.12)]" : "border-[rgba(52,52,52,0.12)]")}>
       <div className="flex items-start justify-between">
         <div>
-          <p className="lr-b3 text-[#5A5650]">Family Support Network</p>
-          <h3 className="lr-h3 mt-0.5 text-[#343434]">Support Circle</h3>
+          <h3 className="lr-h3 text-[#343434]">Support circle</h3>
+          <p className="mt-0.5 text-xs text-[#5A5650]">People {client.first} has authorized us to update. Run through the Family Support Network program.</p>
         </div>
         <Users className="h-4 w-4 text-[#6B665C]" />
       </div>
 
-      <div className={cx("mt-4 flex items-center justify-between gap-3 rounded-md px-3 py-2.5", verified ? "bg-[#ECFDF5]" : "bg-[#FEF3C7]")}>
-        <span className="flex items-center gap-2 text-sm font-semibold text-[#343434]">
-          {verified ? <ShieldCheck className="h-4 w-4 text-[#003E07]" /> : <ShieldAlert className="h-4 w-4 text-[#92400E]" />}
-          Legal Release & Waiver Verified
-        </span>
-        <Switch checked={verified} onChange={toggle} label="Legal Release and Waiver Verified" disabled={offline || client.support.length === 0} />
-      </div>
-      {offline && <p className="mt-2 text-[11px] text-[#5A5650]">Consent changes need a live connection.</p>}
+      {client.support.length > 0 && (
+        <div className={cx("mt-4 flex items-center justify-between gap-3 rounded-md px-3 py-2.5", verified ? "bg-[#E8F1E6]" : "bg-[#FBF1D3]")}>
+          <span className="flex items-center gap-2 text-sm font-semibold text-[#343434]">
+            {verified ? <ShieldCheck className="h-4 w-4 text-[#003E07]" /> : <ShieldAlert className="h-4 w-4 text-[#6F5208]" />}
+            {verified ? "Legal release verified" : "Legal release not verified"}
+          </span>
+          <Switch checked={verified} onChange={toggle} label="Legal release verified" disabled={offline} />
+        </div>
+      )}
+      {offline && client.support.length > 0 && <p className="mt-2 text-[11px] text-[#5A5650]">Consent changes need a live connection.</p>}
 
       {confirming && !verified && (
         <div className="mt-3 rounded-md border border-[rgba(52,52,52,0.12)] p-3 lr-rise">
@@ -1075,13 +1232,16 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
       )}
 
       {!verified && !confirming && client.support.length > 0 && (
-        <p className="mt-3 text-xs leading-relaxed text-[#92400E]">
+        <p className="mt-3 text-xs leading-relaxed text-[#6F5208]">
           Updates to this circle are blocked. Verify the signed release before sharing anything about {client.first}.
         </p>
       )}
 
       {client.support.length === 0 ? (
-        <p className="mt-4 text-sm text-[#5A5650]">No authorized contacts on file.</p>
+        <div className="mt-4 rounded-md border border-dashed border-[rgba(52,52,52,0.22)] px-3 py-3 text-xs text-[#5A5650]">
+          <p className="text-sm font-semibold text-[#343434]">No one authorized yet</p>
+          <p className="mt-0.5">{client.first} can add people from the Journey app. Each person needs a signed release (Form LR-7) before we share anything.</p>
+        </div>
       ) : (
         <ul className="mt-4 divide-y divide-[rgba(52,52,52,0.08)]">
           {client.support.map((s) => (
@@ -1168,11 +1328,106 @@ function Timeline({ entries }) {
 /* ------------------------------------------------------------------ */
 
 const MODES = [
-  { id: "normal", label: "Normal Caseload", short: "Normal", desc: (n) => `A typical day, ${n.normal} urgent flags`, Icon: LayoutGrid },
-  { id: "rush", label: "High-Volume Rush", short: "Rush", desc: (n) => `${n.rush} urgent cases at once`, Icon: Zap },
-  { id: "offline", label: "Offline Sync Mode", short: "Offline", desc: () => "Saves queue on device", Icon: WifiOff },
-  { id: "empty", label: "Empty State", short: "Empty", desc: () => "New hire, nothing assigned", Icon: Inbox },
+  { id: "normal", label: "Normal caseload", short: "Normal", desc: (n) => `A typical day, ${n.normal} people need you now`, Icon: LayoutGrid },
+  { id: "rush", label: "High-volume rush", short: "Rush", desc: (n) => `${n.rush} people need you at once`, Icon: Zap },
+  { id: "offline", label: "Offline sync", short: "Offline", desc: () => "Saves queue on device", Icon: WifiOff },
+  { id: "empty", label: "Empty state", short: "Empty", desc: () => "New hire, nothing assigned", Icon: Inbox },
 ];
+
+/* Keyboard shortcuts live behind "?" so they don't push the list down */
+const SHORTCUTS = [
+  [["J", "K"], "Move down and up the list"],
+  [["Enter"], "Open the selected person"],
+  [["C"], "Contact the selected person"],
+  [["/"], "Search the caseload"],
+  [["⌘K"], "Switch pillar or program"],
+  [["Esc"], "Close or go back"],
+  [["?"], "Show or hide this list"],
+];
+function ShortcutHelp({ open, onToggle, onClose }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const h = (e) => { if (ref.current && !ref.current.contains(e.target)) onClose(); };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
+  }, [open, onClose]);
+  return (
+    <div className="relative hidden md:block" ref={ref}>
+      <button
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-label="Keyboard shortcuts"
+        title="Keyboard shortcuts (?)"
+        className="flex h-7 w-7 items-center justify-center rounded-md border border-[rgba(52,52,52,0.12)] bg-white text-xs font-bold text-[#343434] hover:border-[rgba(52,52,52,0.28)]"
+      >
+        ?
+      </button>
+      {open && (
+        <div role="dialog" aria-label="Keyboard shortcuts" className="absolute right-0 z-30 mt-1.5 w-72 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-3 shadow-xl lr-pop">
+          <p className="mb-2 text-sm font-semibold text-[#343434]">Keyboard shortcuts</p>
+          <ul className="space-y-1.5">
+            {SHORTCUTS.map(([keys, label]) => (
+              <li key={label} className="flex items-center justify-between gap-3 text-xs text-[#343434]">
+                <span>{label}</span>
+                <span className="flex gap-1">{keys.map((k) => <Kbd key={k}>{k}</Kbd>)}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2.5 border-t border-[rgba(52,52,52,0.08)] pt-2 text-[11px] text-[#5A5650]">Turn these off in Settings.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SettingsRow({ title, desc, children }) {
+  return (
+    <div className="flex flex-col gap-3 border-b border-[rgba(52,52,52,0.08)] py-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
+      <div className="max-w-md">
+        <p className="text-sm font-semibold text-[#343434]">{title}</p>
+        <p className="mt-0.5 text-xs text-[#5A5650]">{desc}</p>
+      </div>
+      <div className="shrink-0">{children}</div>
+    </div>
+  );
+}
+
+function SettingsView({ sortMode, onSort, shortcutsOn, onShortcuts, reduceMotion, onReduceMotion }) {
+  return (
+    <div className="lr-fade max-w-2xl">
+      <h1 className="lr-h1 text-[#003E07]">Settings</h1>
+      <p className="lr-b2 mt-1 text-[#5A5650]">Saved on this device. Account, notification and team settings would sit here in the full product.</p>
+      <section className="mt-5 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white px-5" aria-label="Caseload settings">
+        <SettingsRow title="Default sort" desc="How your caseload is ordered when you open it.">
+          <select
+            value={sortMode}
+            onChange={(e) => onSort(e.target.value)}
+            aria-label="Default sort"
+            className="rounded-md border border-[rgba(52,52,52,0.12)] bg-white px-2.5 py-1.5 text-sm font-semibold text-[#343434] focus:border-[#003E07] focus:outline-none focus:ring-2 focus:ring-[#003E07]/15"
+          >
+            {SORTS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+          </select>
+        </SettingsRow>
+        <SettingsRow title="Keyboard shortcuts" desc="J and K to move, C to contact, / to search, ? for the full list. ⌘K and Esc always work.">
+          <Switch checked={shortcutsOn} onChange={onShortcuts} label="Keyboard shortcuts" />
+        </SettingsRow>
+        <SettingsRow title="Reduce motion" desc="Turns off drawer slides and fades. Your device setting is respected either way.">
+          <Switch checked={reduceMotion} onChange={onReduceMotion} label="Reduce motion" />
+        </SettingsRow>
+      </section>
+      <section className="mt-4 rounded-lg border border-dashed border-[rgba(52,52,52,0.22)] bg-[#F5F3EE] px-5 py-4" aria-label="Planned settings">
+        <p className="text-sm font-semibold text-[#343434]">Coming with the full product</p>
+        <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#5A5650]">
+          <li>Notification times and quiet hours</li>
+          <li>Your pillars and caseload cap</li>
+          <li>Message signature and default templates</li>
+          <li>Out-of-office coverage</li>
+        </ul>
+      </section>
+    </div>
+  );
+}
 
 function SortMenu({ value, onChange }) {
   const [open, setOpen] = useState(false);
@@ -1301,33 +1556,38 @@ const DS_SURFACES = [
   { name: "Muted ink", hex: "#5A5650", note: "Metadata, helper text" },
 ];
 const DS_SEMANTIC = [
-  { name: "Urgent · Action needed", fg: "#92400E", bg: "#FEF3C7", use: "Alerts, release needed, nearing deadlines" },
-  { name: "Verified · Counsel covered", fg: "#003E07", bg: "#ECFDF5", use: "Legal coverage, verified releases, stable" },
-  { name: "Escalation", fg: "#991B1B", bg: "#FEF2F2", use: "Overdue, top-priority banners" },
-  { name: "Within the day", fg: "#9A3412", bg: "#FFEDD5", use: "Time band added for the triage queue" },
+  { name: "Ember · Overdue", fg: "#8E2A1A", bg: "#F8ECE7", solid: "#A33A24", use: "Overdue band, top-priority banners. A red pulled toward Slate so it sits with Pine." },
+  { name: "Copper · Within the day", fg: "#7F3B0E", bg: "#FAEBDD", solid: "#C9651F", use: "Due in under 24 hours. Warmed toward the Ivory canvas." },
+  { name: "Gold · Nearing", fg: "#6F5208", bg: "#FBF1D3", solid: "#ECB748", use: "Due in 1 to 3 days, release needed. Marigold deepened until it passes as text." },
+  { name: "Stone · Upcoming", fg: "#5A5650", bg: "#F5F3EE", solid: "#C9C2B0", use: "More than 3 days out. The canvas tint and muted ink, nothing new." },
+  { name: "Pine wash · Stable", fg: "#003E07", bg: "#E8F1E6", solid: "#003E07", use: "Stable, verified releases, counsel covered. A 9% wash of Pine." },
 ];
 const DS_PAIRS = [
   { fg: "#343434", bg: "#FFFDF7", use: "Body copy on canvas" },
   { fg: "#003E07", bg: "#FFFDF7", use: "H1 headers on canvas" },
   { fg: "#FFF8E3", bg: "#003E07", use: "Primary CTA label, anchor banners" },
-  { fg: "#ECB748", bg: "#003E07", use: "Marigold accents on Pine", large: true },
+  { fg: "#ECB748", bg: "#003E07", use: "Marigold numerals on Pine", large: true },
   { fg: "#ECB748", bg: "#343434", use: "Marigold accents on Slate", large: true },
   { fg: "#003E07", bg: "#ECB748", use: "Marigold CTA label" },
   { fg: "#5A5650", bg: "#FFFDF7", use: "Muted metadata on canvas" },
-  { fg: "#5A5650", bg: "#F5F3EE", use: "Muted text on tint chips" },
-  { fg: "#92400E", bg: "#FEF3C7", use: "Urgent status" },
-  { fg: "#003E07", bg: "#ECFDF5", use: "Verified status" },
-  { fg: "#991B1B", bg: "#FEF2F2", use: "Escalation status" },
+  { fg: "#8E2A1A", bg: "#F8ECE7", use: "Overdue chip and banner text" },
+  { fg: "#FFFFFF", bg: "#A33A24", use: "Overdue icon box" },
+  { fg: "#7F3B0E", bg: "#FAEBDD", use: "Within the day chip" },
+  { fg: "#A94F14", bg: "#FAEBDD", use: "Within the day icon (graphic, 3:1)", large: true },
+  { fg: "#6F5208", bg: "#FBF1D3", use: "Nearing chip, release needed" },
+  { fg: "#5A5650", bg: "#F5F3EE", use: "Upcoming chip, tint chips" },
+  { fg: "#003E07", bg: "#E8F1E6", use: "Stable icon, verified status" },
+  { fg: "#FFF8E3", bg: "#343434", use: "Top-priority stakes tag" },
   { fg: "#ECB748", bg: "#FFFDF7", use: "Never. Marigold text on the canvas", never: true },
   { fg: "#ECB748", bg: "#FFFFFF", use: "Never. Marigold text on white", never: true },
 ];
 const DS_TYPE = [
   { token: "H1", cls: "lr-h1 text-[#003E07]", spec: "Montserrat · 26/34 · Bold · −0.01em", use: "Page headers, client names", sample: "Aaliyah Rae" },
-  { token: "H2", cls: "lr-h2 text-[#343434]", spec: "Montserrat · 19/26 · Bold", use: "Section and drawer headers", sample: "Urgent Responses" },
-  { token: "H3", cls: "lr-h3 text-[#343434]", spec: "Montserrat · 14/20 · SemiBold", use: "Card titles, initiatives, client list names", sample: "Support Circle" },
-  { token: "B1", cls: "lr-b1 text-[#343434]", spec: "Montserrat · 14/21 · SemiBold", use: "Table rows, notes, timeline copy", sample: "Confirmed the LoopRides pickup for the hearing." },
-  { token: "B2", cls: "lr-b2 text-[#343434]", spec: "Montserrat · 13/18 · SemiBold", use: "Form inputs, metadata, drawer labels", sample: "Enrolled Mar 2026 · #AF39K" },
-  { token: "B3", cls: "lr-b3 text-[#5A5650]", spec: "Montserrat · 11/16 · Bold · Uppercase · +0.06em", use: "Eyebrows, timestamps, column headers", sample: "Today · 8:42 AM" },
+  { token: "H2", cls: "lr-h2 text-[#343434]", spec: "Montserrat · 19/26 · Bold", use: "Section and drawer headers", sample: "Needs you now" },
+  { token: "H3", cls: "lr-h3 text-[#343434]", spec: "Montserrat · 14/20 · SemiBold", use: "Card titles, names in lists", sample: "Support circle" },
+  { token: "B1", cls: "lr-b1 text-[#343434]", spec: "Montserrat · 14/21 · Medium", use: "Notes, timeline copy, drawer body", sample: "Confirmed the LoopRides pickup for the hearing." },
+  { token: "B2", cls: "lr-b2 text-[#343434]", spec: "Montserrat · 13/18 · Medium", use: "Form inputs, metadata, helper text", sample: "Enrolled Mar 2026 · #AF39K" },
+  { token: "B3", cls: "lr-b3 text-[#5A5650]", spec: "Montserrat · 12/16 · Bold · Uppercase · +0.05em", use: "Column headers and card labels. Use sparingly.", sample: "Today · 8:42 AM" },
 ];
 const DS_ICONS = [
   ["LayoutGrid", LayoutGrid], ["PhoneCall", PhoneCall], ["MessageSquare", MessageSquare], ["ArrowLeftRight", ArrowLeftRight],
@@ -1351,8 +1611,8 @@ function DesignSystemView() {
   const stateLabel = { rest: "Default", hover: "Hover", focus: "Focus", disabled: "Disabled" };
   return (
     <div className="lr-fade">
-      <p className="lr-b3 text-[#5A5650]">LoopRoots v0.2</p>
-      <h1 className="lr-h1 text-[#003E07]">Design System</h1>
+      <p className="lr-b3 text-[#5A5650]">LoopRoots v0.3</p>
+      <h1 className="lr-h1 text-[#003E07]">Design system</h1>
       <p className="lr-b1 mt-2 max-w-2xl text-[#343434]">
         The tokens, type and components behind LoopTroop CM, taken from the LoopRoots Rebrand Guide. Every screen in this prototype draws from this page. Contrast ratios below are calculated live from the hex values.
       </p>
@@ -1387,12 +1647,16 @@ function DesignSystemView() {
       </DsSection>
 
       {/* Semantic */}
-      <DsSection eyebrow="Foundations" title="Semantic status" note="Status tints are tuned to sit beside Pine and Marigold without competing. Text always uses the deep shade of its own family.">
+      <DsSection eyebrow="Foundations" title="Time colors" note="One color per time band, each derived from the brand rather than a stock palette. Every band also has its own icon and due chip, so color is never the only signal. Text uses the deep shade of its family; the solid shade is for bars and icon boxes.">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {DS_SEMANTIC.map((t) => (
-            <div key={t.name} className="flex items-center justify-between gap-3 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-3">
-              <span className="rounded-full px-3 py-1 text-xs font-semibold" style={{ color: t.fg, background: t.bg }}>{t.name}</span>
-              <span className="lr-b2 text-right text-[#5A5650]">{t.use}<br /><span className="tabular-nums">{t.fg} on {t.bg}</span></span>
+            <div key={t.name} className="flex items-stretch gap-3 overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+              <span className="w-1.5 shrink-0" style={{ background: t.solid }} aria-hidden="true" />
+              <span className="flex flex-1 flex-col gap-1.5 py-3 pr-3">
+                <span className="self-start rounded-full px-3 py-1 text-xs font-semibold" style={{ color: t.fg, background: t.bg }}>{t.name}</span>
+                <span className="lr-b2 text-[#5A5650]">{t.use}</span>
+                <span className="lr-b2 tabular-nums text-[#5A5650]">Text {t.fg} · Tint {t.bg} · Solid {t.solid}</span>
+              </span>
             </div>
           ))}
         </div>
@@ -1424,9 +1688,9 @@ function DesignSystemView() {
                     <td className="px-4 py-2.5 tabular-nums">{p.fg} on {p.bg}</td>
                     <td className="px-4 py-2.5 tabular-nums">{r.toFixed(2)}:1</td>
                     <td className="px-4 py-2.5">
-                      <span className={cx("rounded-full px-2 py-0.5 text-xs font-semibold", rt.tone === "pass" ? "bg-[#ECFDF5] text-[#003E07]" : "bg-[#FEF2F2] text-[#991B1B]")}>{rt.label}</span>
+                      <span className={cx("rounded-full px-2 py-0.5 text-xs font-semibold", rt.tone === "pass" ? "bg-[#E8F1E6] text-[#003E07]" : "bg-[#F8ECE7] text-[#8E2A1A]")}>{rt.label}</span>
                     </td>
-                    <td className={cx("px-4 py-2.5", p.never && "font-semibold text-[#991B1B]")}>{p.use}</td>
+                    <td className={cx("px-4 py-2.5", p.never && "font-semibold text-[#8E2A1A]")}>{p.use}</td>
                   </tr>
                 );
               })}
@@ -1437,7 +1701,7 @@ function DesignSystemView() {
       </DsSection>
 
       {/* Type */}
-      <DsSection eyebrow="Foundations" title="Type scale" note="Montserrat runs the whole product, SemiBold and up, so nothing reads thin on the cream canvas. Playfair Display is kept for the LoopRoots wordmark only.">
+      <DsSection eyebrow="Foundations" title="Type scale" note="Montserrat runs the whole product. Body copy is Medium so names, headers and numbers in SemiBold and Bold stand out from it, and nothing drops to Regular on the cream canvas. Playfair Display is kept for the LoopRoots wordmark only.">
         <div className="divide-y divide-[rgba(52,52,52,0.08)] rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
           {DS_TYPE.map((t) => (
             <div key={t.token} className="grid grid-cols-1 items-center gap-2 px-5 py-4 sm:grid-cols-[56px_minmax(0,1fr)_280px] sm:gap-4">
@@ -1484,7 +1748,7 @@ function DesignSystemView() {
       </DsSection>
 
       {/* Triage system */}
-      <DsSection eyebrow="Patterns" title="Triage signals" note="Each time band has its own color, icon and due chip, so nothing depends on color alone. Tags tell stakes. Safety, housing and legal cases due within 3 days pin to the top, survivors first.">
+      <DsSection eyebrow="Patterns" title="Triage signals" note="Each time band has its own color, icon and due chip, so nothing depends on color alone. Tags tell stakes. Safety, housing and legal stakes inside 3 days pin to the top, survivors first.">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
           {["overdue", "today", "nearing", "later", "stable"].map((b) => (
             <div key={b} className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
@@ -1507,6 +1771,85 @@ function DesignSystemView() {
           <span className="mx-2 h-4 w-px bg-[#C9C2B0]" />
           <span className="rounded-full border border-[#343434]/15 bg-white px-2 py-0.5 text-[11px] font-semibold text-[#343434]">Housing at risk</span>
           <span className="lr-b2 text-[#5A5650]">High stakes, ample time left</span>
+        </div>
+      </DsSection>
+
+      {/* Component specs */}
+      <DsSection eyebrow="Components" title="Case row" note="The one row every list uses. The whole row is a single button, 44px minimum height, reachable with J and K.">
+        <ul className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] p-4">
+          <CaseRow c={SEED_ACTIVE[0]} onOpen={() => {}} ctx={{ pillar: null, program: null }} />
+        </ul>
+        <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4 text-sm sm:grid-cols-2">
+          {[
+            ["Time bar", "4px, full height, solid shade of the band"],
+            ["Band icon", "28px box, 16px icon, tooltip and screen reader label"],
+            ["Name", "First initial and last name, SemiBold 14. Full name only on the profile."],
+            ["Issue", "The actual event, never a generic flag"],
+            ["Stakes tag", "Slate fill when inside 3 days, outline when there's time"],
+            ["Due chip", "Band tint with deep text. Stacks under the name below 768px."],
+          ].map(([k, v]) => (
+            <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold text-[#343434]">{k}</dt><dd className="text-[#5A5650]">{v}</dd></div>
+          ))}
+        </dl>
+      </DsSection>
+
+      <DsSection eyebrow="Components" title="Drawer and toggle">
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
+            <p className="lr-h3 text-[#343434]">Drawer</p>
+            <div className="mt-3 flex h-40 overflow-hidden rounded-md border border-[rgba(52,52,52,0.12)] bg-[#F5F3EE]" aria-hidden="true">
+              <div className="flex-1" />
+              <div className="flex w-1/2 flex-col bg-white shadow-xl">
+                <div className="border-b border-[rgba(52,52,52,0.08)] px-3 py-2"><span className="block h-2 w-16 rounded bg-[#343434]" /><span className="mt-1 block h-1.5 w-24 rounded bg-[#C9C2B0]" /></div>
+                <div className="flex-1 space-y-1.5 p-3"><span className="block h-1.5 w-full rounded bg-[#E7E1D0]" /><span className="block h-1.5 w-4/5 rounded bg-[#E7E1D0]" /><span className="block h-6 w-full rounded border border-[rgba(52,52,52,0.12)]" /></div>
+                <div className="flex justify-end gap-1.5 border-t border-[rgba(52,52,52,0.08)] px-3 py-2"><span className="h-4 w-10 rounded bg-[#F5F3EE]" /><span className="h-4 w-14 rounded bg-[#003E07]" /></div>
+              </div>
+            </div>
+            <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#343434]">
+              <li>Slides in from the right, 460px on desktop, full width on phones.</li>
+              <li>Title says the action, subtitle says who: “Contact · Terrence Brooks”.</li>
+              <li>Footer stays pinned. Cancel is ghost, the commit is primary and names what happens.</li>
+              <li>Esc closes. Focus starts in the first field and returns to the row that opened it.</li>
+            </ul>
+          </div>
+          <div className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
+            <p className="lr-h3 text-[#343434]">Toggle</p>
+            <div className="mt-3 flex flex-wrap items-center gap-6 rounded-md bg-[#FFFDF7] p-4">
+              {[["On", true, false], ["Off", false, false], ["Disabled", false, true]].map(([lbl, on, dis]) => (
+                <span key={lbl} className="flex flex-col items-center gap-1.5">
+                  <Switch checked={on} onChange={() => {}} label={`${lbl} example`} disabled={dis} />
+                  <span className="lr-b2 text-[#5A5650]">{lbl}</span>
+                </span>
+              ))}
+            </div>
+            <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#343434]">
+              <li>44 by 24 track, 20px knob. Pine when on, #8A8578 when off (3.6:1 on canvas).</li>
+              <li>The label states the current fact, so it changes with the switch: “Legal release verified” and “Legal release not verified”.</li>
+              <li>Anything with legal weight asks for an inline confirmation before it turns on.</li>
+              <li>If there's nothing to act on, hide the toggle and explain why instead of disabling it.</li>
+            </ul>
+          </div>
+        </div>
+      </DsSection>
+
+      <DsSection eyebrow="Guidelines" title="Voice and tone" note="Case managers read this between calls, often on a phone. Write like a calm coworker who knows the case.">
+        <div className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+          <div className="grid grid-cols-1 divide-y divide-[rgba(52,52,52,0.08)]">
+            {[
+              ["Say people, not cases", "3 people need you now", "3 cases flagged"],
+              ["Name the actual event", "Housing lapse, 2d overdue", "This flag needs attention"],
+              ["Sentence case, always", "Activity timeline", "Activity Timeline"],
+              ["Say what happens next", "Saved on this device. It syncs when you reconnect.", "Error: offline"],
+              ["Protect what a survivor asked us to hide", "Checking in. Reply 1 if you're okay.", "About your protective order…"],
+              ["Labels state facts", "Legal release not verified", "Legal Release & Waiver Verified (switch off)"],
+            ].map(([rule, yes, no]) => (
+              <div key={rule} className="grid grid-cols-1 gap-2 px-4 py-3 sm:grid-cols-[180px_1fr_1fr] sm:gap-4">
+                <span className="text-sm font-semibold text-[#343434]">{rule}</span>
+                <span className="flex items-start gap-1.5 text-sm text-[#003E07]"><Check className="mt-0.5 h-4 w-4 shrink-0" /> {yes}</span>
+                <span className="flex items-start gap-1.5 text-sm text-[#8E2A1A]"><X className="mt-0.5 h-4 w-4 shrink-0" /> <span className="line-through decoration-[#8E2A1A]/40">{no}</span></span>
+              </div>
+            ))}
+          </div>
         </div>
       </DsSection>
 
@@ -1562,18 +1905,29 @@ function DesignSystemView() {
   );
 }
 
+const INTAKE_WINDOW = { "Survivor safety": 24, "Housing at risk": 48, "Legal deadline": 48 };
+const intakeRisk = (it) => (it.stakes ? STAKES_RANK[it.stakes] : 9);
+
 function IntakeCard({ it, onAccept, onRoute }) {
   const [open, setOpen] = useState(false);
   const [routing, setRouting] = useState(false);
   const p = PILLAR_BY_ID[it.pillar];
-  const ranked = [...CASE_MANAGERS].sort((a, b) => (a.focus === p.name ? 0 : 1) - (b.focus === p.name ? 0 : 1) || a.load - b.load);
+  const ranked = rankCaseManagers(p.name, INTAKE_WINDOW[it.stakes] ?? null);
   return (
     <li className="rounded-md border border-[rgba(52,52,52,0.12)] bg-white">
       <div className="flex flex-wrap items-center gap-3 px-4 py-3.5 md:flex-nowrap md:gap-4">
         <Avatar c={it} />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold">{fullName(it)} <span className="ml-1 tabular-nums text-xs font-semibold text-[#5A5650]">#{it.code}</span></p>
-          <p className="text-xs text-[#5A5650]">{it.source} · {it.received}</p>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold">
+            <span data-name>{shortName(it)}</span>
+            <span className="tabular-nums text-xs font-semibold text-[#5A5650]">#{it.code}</span>
+            {it.stakes && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#343434] bg-[#343434] px-2 py-0.5 text-[11px] font-semibold text-[#FFF8E3]">
+                <ShieldAlert className="h-4 w-4 text-[#ECB748]" /> {it.stakes}
+              </span>
+            )}
+          </p>
+          <p className="text-xs text-[#5A5650]">{it.source} · {it.received}{it.contactPref ? ` · Prefers ${it.contactPref.toLowerCase()}` : ""}</p>
         </div>
         <span className="hidden items-center gap-1.5 rounded-full bg-[#F5F3EE] px-2.5 py-1 text-xs font-semibold text-[#343434] lg:inline-flex"><p.Icon className="h-4 w-4" /> {it.program}</span>
         <div className="flex w-full gap-2 md:w-auto">
@@ -1586,27 +1940,36 @@ function IntakeCard({ it, onAccept, onRoute }) {
       </div>
       {open && (
         <div className="lr-rise border-t border-[rgba(52,52,52,0.08)] px-4 py-4">
-          <p className="lr-b3 text-[#5A5650]">Referral notes</p>
+          <p className="lr-h3 text-[#343434]">{fullName(it)}</p>
+          {it.safetyNote && (
+            <p className="mt-2 flex items-start gap-2 rounded-md border border-[#E9C3B8] bg-[#F8ECE7] px-3 py-2 text-xs text-[#6E2014]">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> <span><span className="font-semibold">{it.contactPref}.</span> {it.safetyNote}</span>
+            </p>
+          )}
+          <p className="lr-b3 mt-3 text-[#5A5650]">Referral notes</p>
           <p className="lr-b1 mt-1 text-[#343434]">{it.notes}</p>
           <p className="lr-b3 mt-4 text-[#5A5650]">Asking for</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {it.needs.map((n) => <span key={n} className="rounded-full bg-[#F5F3EE] px-2.5 py-1 text-xs font-semibold text-[#343434]">{n}</span>)}
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ECFDF5] px-2.5 py-1 text-xs font-semibold text-[#003E07]"><p.Icon className="h-4 w-4" /> {p.name}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F1E6] px-2.5 py-1 text-xs font-semibold text-[#003E07]"><p.Icon className="h-4 w-4" /> {p.name}</span>
           </div>
         </div>
       )}
       {routing && (
         <div className="lr-rise border-t border-[rgba(52,52,52,0.08)] px-4 py-4">
           <p className="lr-b3 text-[#5A5650]">Route to a case manager</p>
+          <p className="mt-1 text-xs text-[#5A5650]">{INTAKE_WINDOW[it.stakes] != null ? `${it.stakes} referrals need first contact within ${INTAKE_WINDOW[it.stakes]}h, so room and availability come before focus.` : "Ranked by room on their caseload, then focus."}</p>
           <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-            {ranked.map((m, i) => (
+            {ranked.map((m) => (
               <li key={m.name}>
-                <button onClick={() => onRoute(m)} className="flex w-full items-center justify-between gap-3 rounded-md border border-[rgba(52,52,52,0.12)] px-3 py-2 text-left hover:border-[#003E07] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003E07]">
-                  <span>
+                <button onClick={() => onRoute(m)} disabled={m.room <= 0} className="flex w-full items-start justify-between gap-3 rounded-md border border-[rgba(52,52,52,0.12)] px-3 py-2 text-left hover:border-[#003E07] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003E07] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-[rgba(52,52,52,0.12)]">
+                  <span className="min-w-0">
                     <span className="block text-sm font-semibold text-[#343434]">{m.name}</span>
-                    <span className="block text-xs text-[#5A5650]">{m.focus} · {m.load} clients</span>
+                    <span className="block text-xs text-[#5A5650]">{m.focus} · {m.load} of {m.cap}</span>
+                    <span className={cx("mt-0.5 block text-xs", m.room > 0 && m.inTime ? "text-[#003E07]" : "text-[#7F3B0E]")}>{m.reason}</span>
                   </span>
-                  {i === 0 && <span className="rounded bg-[#ECFDF5] px-1.5 py-px text-[11px] font-semibold text-[#003E07]">Best fit</span>}
+                  {m.best && <span className="shrink-0 rounded bg-[#003E07] px-1.5 py-px text-[11px] font-semibold text-[#FFF8E3]">Best fit</span>}
+                  {m.mostRoom && <span className="shrink-0 rounded bg-[#E8F1E6] px-1.5 py-px text-[11px] font-semibold text-[#003E07]">Most room</span>}
                 </button>
               </li>
             ))}
@@ -1648,6 +2011,13 @@ export default function App() {
     try { window.localStorage.setItem("looptroop.sort", v); } catch { /* storage unavailable */ }
   };
   const [consentPulse, setConsentPulse] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const readPref = (k, d) => { try { const v = window.localStorage.getItem(k); return v === null ? d : v === "1"; } catch { return d; } };
+  const [shortcutsOn, setShortcutsOnRaw] = useState(() => readPref("looptroop.shortcuts", true));
+  const [reduceMotion, setReduceMotionRaw] = useState(() => readPref("looptroop.still", false));
+  const savePref = (k, v) => { try { window.localStorage.setItem(k, v ? "1" : "0"); } catch { /* storage unavailable */ } };
+  const setShortcutsOn = (v) => { setShortcutsOnRaw(v); savePref("looptroop.shortcuts", v); if (!v) setHelpOpen(false); };
+  const setReduceMotion = (v) => { setReduceMotionRaw(v); savePref("looptroop.still", v); };
 
   const scrollRef = useRef(null);
   const savedScroll = useRef(0);
@@ -1738,6 +2108,15 @@ export default function App() {
     return o;
   }, [urgentAll]);
 
+  const pillarCounts = useMemo(() => {
+    const o = { all: 0 };
+    allClients.forEach((c) => {
+      if (c.tier === "stable" || !matchesQuery(c, query)) return;
+      o.all++;
+      o[c.pillar] = (o[c.pillar] || 0) + 1;
+    });
+    return o;
+  }, [allClients, query]);
   const flagCounts = useMemo(() => {
     const o = {};
     allClients.forEach((c) => { if (c.tier !== "stable") o[c.pillar] = (o[c.pillar] || 0) + 1; });
@@ -1766,6 +2145,7 @@ export default function App() {
     });
   };
   const goView = (v) => {
+    if (v !== "caseload") setQuery("");
     setView(v);
     setSelectedCode(null);
     setDrawer(null);
@@ -1787,13 +2167,19 @@ export default function App() {
       const tag = (e.target.tagName || "").toLowerCase();
       const typing = ["input", "textarea", "select"].includes(tag) || e.target.isContentEditable;
       if (e.key === "Escape") {
-        if (switcherOpen) setSwitcherOpen(false);
+        if (helpOpen) setHelpOpen(false);
+        else if (switcherOpen) setSwitcherOpen(false);
         else if (drawer) setDrawer(null);
         else if (selectedCode && !typing) backToCaseload();
         return;
       }
-      if (typing || drawer || switcherOpen || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (typing || drawer || switcherOpen || e.metaKey || e.ctrlKey || e.altKey || !shortcutsOn) return;
       const key = e.key.toLowerCase();
+      if (e.key === "?") {
+        e.preventDefault();
+        if (view === "caseload" && !selectedCode) setHelpOpen((o) => !o);
+        return;
+      }
       if (e.key === "/") {
         e.preventDefault();
         searchRef.current?.focus();
@@ -1822,7 +2208,7 @@ export default function App() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [switcherOpen, drawer, view, selectedCode]);
+  }, [switcherOpen, drawer, view, selectedCode, shortcutsOn, helpOpen]);
 
   /* ---------- actions ---------- */
   const ctxLabel = ctx.program || (ctx.pillar ? PILLAR_BY_ID[ctx.pillar].name : "All pillars");
@@ -1855,12 +2241,15 @@ export default function App() {
     setAccepted((list) => [
       ...list,
       {
-        ...it, tier: "week", issue: "Intake assessment", due: "Due in 2d", sort: 48, programs: [it.program], enrolled: "Nov 2026",
+        ...it, tier: "week",
+        issue: it.stakes === "Survivor safety" ? "Safety plan intake" : it.stakes === "Housing at risk" ? "Housing placement intake" : "Intake assessment",
+        due: it.stakes === "Survivor safety" ? "Due in 20h" : "Due in 2d", sort: it.stakes === "Survivor safety" ? 20 : 48,
+        programs: [it.program], enrolled: "Nov 2026",
         legal: false, releaseVerified: false, support: [],
         timeline: [{ ago: 1, type: "system", title: "Accepted to caseload", body: `${it.source}. Intake assessment due within 48 hours.`, author: ME.name }],
       },
     ]);
-    toast(`${fullName(it)} added to This Week.`, "success");
+    toast(`${shortName(it)} added to ${it.stakes ? "Needs you now" : "This week"}.`, "success");
   };
 
   const jumpToConsent = () => {
@@ -1878,13 +2267,13 @@ export default function App() {
     { id: "intakes", label: "Intakes", Icon: CornerUpLeft, badge: intakes.length },
     { id: "reports", label: "Reports", Icon: BarChart3 },
     { id: "search", label: "Search", Icon: Search },
-    { id: "design", label: "Design System", Icon: Palette },
+    { id: "design", label: "Design system", Icon: Palette },
   ];
 
   const ActivePillarIcon = ctx.pillar ? PILLAR_BY_ID[ctx.pillar].Icon : LayoutGrid;
 
   return (
-    <div className="font-ui flex h-screen w-full overflow-hidden bg-[#FFFDF7] text-[#343434] antialiased">
+    <div className={cx("font-ui flex h-screen w-full overflow-hidden bg-[#FFFDF7] text-[#343434] antialiased", reduceMotion && "lr-still")}>
       <GlobalStyles />
 
       {/* ---------------- Sidebar ---------------- */}
@@ -1933,8 +2322,8 @@ export default function App() {
 
         <p className="mx-5 mb-2 text-[11px] leading-4 text-[#5A5650]">Demo data. Every client, case and phone number here is fictional.</p>
         <div className="px-3 pb-2">
-          <button onClick={() => toast("Settings aren't part of this prototype.")} className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-[#343434] hover:bg-[#F3F1EC]">
-            <Settings className="h-4 w-4 text-[#5A5650]" /> Settings
+          <button onClick={() => goView("settings")} aria-current={view === "settings" ? "page" : undefined} className={cx("flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-semibold", view === "settings" ? "bg-[#003E07] text-[#FFF8E3]" : "text-[#343434] hover:bg-[#F3F1EC]")}>
+            <Settings className={cx("h-4 w-4", view === "settings" ? "text-[#ECB748]" : "text-[#5A5650]")} /> Settings
           </button>
         </div>
         <div className="flex items-center gap-3 border-t border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] px-4 py-3">
@@ -1983,6 +2372,7 @@ export default function App() {
               </span>
             )}
             <ModeSwitcher mode={mode} onChange={changeMode} counts={modeCounts} />
+            <button onClick={() => goView("settings")} aria-label="Settings" className="rounded-md p-1.5 text-[#5A5650] hover:bg-[#F0EEE8] md:hidden"><Settings className="h-5 w-5" /></button>
             <div className="relative hidden md:block">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B665C]" />
               <input
@@ -2019,127 +2409,127 @@ export default function App() {
         )}
 
         <main ref={scrollRef} className="flex-1 overflow-y-auto">
-          <div className="mx-auto max-w-[1080px] px-4 pb-28 pt-5 md:px-8 md:pb-16 md:pt-6">
+          <div className="mx-auto max-w-[1080px] px-4 pb-28 pt-4 md:px-8 md:pb-16 md:pt-5">
             {/* ================= Caseload ================= */}
             {view === "caseload" && !selected && (
               <div className="lr-fade">
-                <div className="flex items-end justify-between">
-                  <div>
-                    <p className="lr-b3 text-[#5A5650]">Case management</p>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-baseline gap-3">
                     <h1 className="lr-h1 text-[#003E07]">Caseload</h1>
-                    <p className="lr-b2 mt-1 text-[#5A5650]">
-                      {allClients.length} active clients{ctx.pillar && ` · ${filtered.length} in ${ctxLabel}`}
-                    </p>
+                    <span className="lr-b2 text-[#5A5650]">{allClients.length} people</span>
                   </div>
-                  {mode === "rush" && (
-                    <Btn variant="secondary" className="py-1.5 text-xs" onClick={() => toast("Coverage request sent to your supervisor.", "success")}>
-                      <UserPlus className="h-4 w-4" /> Request coverage
-                    </Btn>
-                  )}
+                  <div className="flex items-center gap-2">
+                    {mode === "rush" && (
+                      <Btn variant="secondary" className="py-1.5 text-xs" onClick={() => toast("Coverage request sent to your supervisor.", "success")}>
+                        <UserPlus className="h-4 w-4" /> Request coverage
+                      </Btn>
+                    )}
+                    {allClients.length > 0 && <SortMenu value={sortMode} onChange={setSortMode} />}
+                    {shortcutsOn && <ShortcutHelp open={helpOpen} onToggle={() => setHelpOpen((o) => !o)} onClose={() => setHelpOpen(false)} />}
+                  </div>
                 </div>
 
-                {/* Dark anchor summary (Pine surface: the only place Marigold numerals appear) */}
+                {/* Dark anchor summary. Tiles split the whole caseload into parts that add up, and ignore search. */}
                 {allClients.length > 0 && (() => {
                   const hr = new Date().getHours();
                   const greet = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+                  const now = allClients.filter(inUrgent);
+                  const top = now.filter(isTopPriority);
+                  const rest = now.filter((c) => !isTopPriority(c));
+                  const od = rest.filter((c) => bandOf(c) === "overdue").length;
+                  const td = rest.filter((c) => bandOf(c) === "today").length;
+                  const soon = rest.length - od - td;
                   const stats = [
-                    { label: "Top priority", value: urgentAll.filter(isTopPriority).length },
-                    { label: "Overdue", value: filtered.filter((c) => bandOf(c) === "overdue").length },
-                    { label: "Due today", value: filtered.filter((c) => bandOf(c) === "today").length },
-                    { label: "This week", value: week.length },
+                    { label: "Top priority", value: top.length, hint: "Safety, housing or legal stakes inside 3 days" },
+                    { label: "Overdue", value: od, hint: "Not counting top priority" },
+                    { label: "Due today", value: td, hint: "Not counting top priority" },
+                    ...(soon ? [{ label: "Due soon", value: soon, hint: "Not counting top priority" }] : []),
                   ];
                   return (
-                    <section className="mt-5 flex flex-wrap items-center justify-between gap-6 rounded-lg bg-[#003E07] px-6 py-5" aria-label="Caseload summary">
-                      <div>
-                        <p className="lr-b3 text-[#FFF8E3]/75">{new Date().toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" })}</p>
-                        <p className="lr-h2 mt-1 text-[#FFF8E3]">{greet}, {ME.name}</p>
+                    <section className="mt-3 rounded-lg bg-[#003E07] px-5 py-3 text-[#FFF8E3]" aria-label="Caseload summary">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <p className="lr-h3 mr-auto">
+                          {greet}, {ME.name}
+                          <span className="lr-b2 ml-2 font-medium text-[#FFF8E3]/75">{new Date().toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" })}</span>
+                        </p>
+                        {bannerOpen && intakes.length > 0 && mode !== "rush" && (
+                          <span className="flex items-center gap-1 text-sm">
+                            <button onClick={() => goView("intakes")} className="flex items-center gap-2 rounded font-semibold hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ECB748]">
+                              <span className="rounded-full bg-[#ECB748] px-1.5 text-[11px] font-bold leading-5 text-[#343434]">{intakes.length}</span>
+                              {intakes.length} new {intakes.length === 1 ? "referral" : "referrals"} waiting on you
+                              <ArrowRight className="h-4 w-4" />
+                            </button>
+                            <button onClick={() => setBannerOpen(false)} aria-label="Dismiss" className="rounded p-1 text-[#FFF8E3]/70 hover:text-[#FFF8E3]"><X className="h-4 w-4" /></button>
+                          </span>
+                        )}
                       </div>
-                      <dl className="grid w-full grid-cols-4 gap-3 sm:flex sm:w-auto sm:gap-8">
-                        {stats.map((st) => (
-                          <div key={st.label} className="min-w-[72px]">
-                            <dd className="text-[28px] font-bold leading-8 text-[#ECB748] tabular-nums">{st.value}</dd>
-                            <dt className="lr-b3 mt-1 text-[#FFF8E3]">{st.label}</dt>
+                      <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:flex sm:flex-wrap sm:items-end sm:gap-x-5 sm:gap-y-2">
+                        {stats.map((st, i) => (
+                          <div key={st.label} title={st.hint} className="flex items-baseline gap-2">
+                            {i > 0 && <span className="hidden text-[18px] font-semibold text-[#FFF8E3]/50 sm:inline" aria-hidden="true">+</span>}
+                            <dd className="text-[22px] font-bold leading-7 text-[#ECB748] tabular-nums">{st.value}</dd>
+                            <dt className="lr-b3 text-[#FFF8E3]">{st.label}</dt>
                           </div>
                         ))}
+                        <div className="col-span-2 flex items-baseline gap-2 border-t border-[#FFF8E3]/20 pt-1.5 sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+                          <span className="mr-1 hidden text-[18px] font-semibold text-[#FFF8E3]/50 sm:inline" aria-hidden="true">=</span>
+                          <dd className="text-[22px] font-bold leading-7 text-[#ECB748] tabular-nums">{now.length}</dd>
+                          <dt className="lr-b3 text-[#FFF8E3]">Need you now</dt>
+                        </div>
+                        <div className="hidden items-baseline gap-2 sm:ml-auto sm:flex">
+                          <dd className="text-[22px] font-bold leading-7 text-[#FFF8E3] tabular-nums">{allClients.filter(inWeek).length}</dd>
+                          <dt className="lr-b3 text-[#FFF8E3]/80">This week</dt>
+                        </div>
                       </dl>
                     </section>
                   );
                 })()}
 
-                {/* Alert banner */}
-                {bannerOpen && intakes.length > 0 && mode !== "rush" && (
-                  <div className="mt-3 flex items-center gap-3 border-y border-[rgba(52,52,52,0.12)] py-2.5">
-                    <AlertTriangle className="h-4 w-4 text-[#92400E]" />
-                    <button onClick={() => goView("intakes")} className="flex-1 text-left text-sm text-[#343434] hover:underline">
-                      {intakes.length} new {intakes.length === 1 ? "case" : "cases"} awaiting your response
-                    </button>
-                    <button onClick={() => goView("intakes")} aria-label="Go to intakes" className="rounded p-1 text-[#343434] hover:bg-[#ECE9E2]"><ArrowRight className="h-4 w-4" /></button>
-                    <button onClick={() => setBannerOpen(false)} aria-label="Dismiss" className="rounded p-1 text-[#6B665C] hover:bg-[#ECE9E2] hover:text-[#343434]"><X className="h-4 w-4" /></button>
-                  </div>
-                )}
                 {mode === "rush" && (
-                  <div className="mt-3 flex items-start gap-3 rounded-md border border-[#F3D88E] bg-[#FEF3C7] px-4 py-3">
-                    <Zap className="mt-0.5 h-4 w-4 text-[#92400E]" />
-                    <div className="flex-1 text-sm text-[#78350F]">
-                      <p className="font-semibold">High-volume rush: {urgentAll.length} urgent cases</p>
-                      <p className="text-xs text-[#92400E]">Safety, housing and legal cases due within 3 days lead, survivors first. Then overdue, then due today. This Week and Stable are collapsed.</p>
+                  <div className="mt-3 flex items-start gap-3 rounded-md border border-[#EED796] bg-[#FBF1D3] px-4 py-3">
+                    <Zap className="mt-0.5 h-4 w-4 text-[#6F5208]" />
+                    <div className="flex-1 text-sm text-[#5E4507]">
+                      <p className="font-semibold">Rush: {urgentAll.length} people need you now</p>
+                      <p className="text-xs text-[#6F5208]">Safety, housing and legal stakes come first. Inside each group: deadlines you can still meet today, then overdue, then the next 3 days. This week and Stable are collapsed.</p>
                     </div>
                   </div>
                 )}
 
-                {/* Pillar filter */}
-                {mode !== "empty" && (
-                  <div className="mt-4">
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-                    <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
-                      <button
-                        onClick={() => selectContext({ pillar: null, program: null })}
-                        className={cx("shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition", !ctx.pillar ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434] hover:border-[rgba(52,52,52,0.28)]")}
-                      >
-                        All
+                {/* One filter: pillar chips and ⌘K set the same context. Counts follow the search. */}
+                {mode !== "empty" && allClients.length > 0 && (
+                  <div className="no-scrollbar -mx-4 mt-3 flex items-center gap-1.5 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+                    <button
+                      onClick={() => selectContext({ pillar: null, program: null })}
+                      className={cx("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition", !ctx.pillar ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434] hover:border-[rgba(52,52,52,0.28)]")}
+                    >
+                      All <span className={cx("text-[11px]", !ctx.pillar ? "text-[#FFF8E3]/75" : "text-[#5A5650]")}>{pillarCounts.all}</span>
+                    </button>
+                    {PILLARS.map((p) => {
+                      const on = ctx.pillar === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          onClick={() => selectContext({ pillar: on && !ctx.program ? null : p.id, program: null })}
+                          className={cx("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition", on ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434] hover:border-[rgba(52,52,52,0.28)]")}
+                        >
+                          <p.Icon className="h-4 w-4" />
+                          {p.short}
+                          <span className={cx("text-[11px]", on ? "text-[#FFF8E3]/75" : "text-[#5A5650]")}>{pillarCounts[p.id] || 0}</span>
+                        </button>
+                      );
+                    })}
+                    {ctx.program && (
+                      <button onClick={() => selectContext({ pillar: ctx.pillar, program: null })} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#003E07] bg-[#E8F1E6] px-3 py-1 text-xs font-semibold text-[#003E07]">
+                        {ctx.program} <X className="h-4 w-4" aria-label="Clear program" />
                       </button>
-                      {PILLARS.map((p) => {
-                        const on = ctx.pillar === p.id;
-                        return (
-                          <button
-                            key={p.id}
-                            onClick={() => selectContext({ pillar: on && !ctx.program ? null : p.id, program: null })}
-                            className={cx("inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition", on ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434] hover:border-[rgba(52,52,52,0.28)]")}
-                          >
-                            <p.Icon className="h-4 w-4" />
-                            {p.short}
-                            {flagCounts[p.id] > 0 && <span className={cx("text-[11px]", on ? "text-[#FFF8E3]/70" : "text-[#6B665C]")}>{flagCounts[p.id]}</span>}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    {allClients.length > 0 && <SortMenu value={sortMode} onChange={setSortMode} />}
-                    </div>
-                    {ctx.pillar && (
-                      <div className="mt-2 flex flex-wrap items-center gap-1.5 pl-1 lr-rise">
-                        <span className="lr-b3 text-[#6B665C]">Programs</span>
-                        {PILLAR_BY_ID[ctx.pillar].programs.map((pr) => (
-                          <button
-                            key={pr}
-                            onClick={() => selectContext({ pillar: ctx.pillar, program: ctx.program === pr ? null : pr })}
-                            className={cx("rounded-md border px-2 py-0.5 text-[11px] font-semibold transition", ctx.program === pr ? "border-[#003E07] bg-[#003E07]/[0.07] text-[#003E07]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#5A5650] hover:border-[rgba(52,52,52,0.28)]")}
-                          >
-                            {pr}
-                          </button>
-                        ))}
-                      </div>
                     )}
                   </div>
                 )}
-
-                {allClients.length > 0 && (
-                  <div className="mt-3 hidden flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#5A5650] md:flex" aria-label="Keyboard shortcuts">
-                    <span className="flex items-center gap-1"><Kbd>J</Kbd><Kbd>K</Kbd> move</span>
-                    <span className="flex items-center gap-1"><Kbd>↵</Kbd> open</span>
-                    <span className="flex items-center gap-1"><Kbd>C</Kbd> contact</span>
-                    <span className="flex items-center gap-1"><Kbd>/</Kbd> search</span>
-                    <span className="flex items-center gap-1"><Kbd>⌘K</Kbd> pillars</span>
-                  </div>
+                {(query || ctx.pillar) && allClients.length > 0 && (
+                  <p className="mt-2 text-xs text-[#5A5650]">
+                    Showing {filtered.length} of {allClients.length} people{query ? ` matching "${query}"` : ""}{ctx.pillar ? ` in ${ctxLabel}` : ""}.{" "}
+                    <button onClick={() => { setQuery(""); setCtx({ pillar: null, program: null }); }} className="font-semibold text-[#003E07] underline underline-offset-2">Clear filters</button>
+                  </p>
                 )}
 
                 {/* Empty states */}
@@ -2156,7 +2546,7 @@ export default function App() {
                 ) : filtered.length === 0 ? (
                   <div className="mt-12 rounded-lg border border-dashed border-[rgba(52,52,52,0.22)] bg-white px-6 py-10 text-center">
                     <Search className="mx-auto h-6 w-6 text-[#6B665C]" />
-                    <p className="mt-3 text-sm font-semibold text-[#343434]">No cases match {query ? `“${query}”` : ""}{query && ctx.pillar ? " in " : ""}{ctx.pillar ? ctxLabel : ""}</p>
+                    <p className="mt-3 text-sm font-semibold text-[#343434]">No one matches {query ? `“${query}”` : ""}{query && ctx.pillar ? " in " : ""}{ctx.pillar ? ctxLabel : ""}</p>
                     <div className="mt-4 flex justify-center gap-2">
                       {query && <Btn variant="secondary" className="py-1.5 text-xs" onClick={() => setQuery("")}>Clear search</Btn>}
                       {ctx.pillar && <Btn variant="secondary" className="py-1.5 text-xs" onClick={() => setCtx({ pillar: null, program: null })}>Show all pillars</Btn>}
@@ -2166,7 +2556,8 @@ export default function App() {
                   <>
                     {/* Urgent */}
                     <SectionHeader
-                      title="Urgent Responses"
+                      title="Needs you now"
+                      first
                       count={urgentAll.length}
                       right={
                         mode === "rush" && (
@@ -2196,7 +2587,7 @@ export default function App() {
                               <div className="mb-3 flex items-center gap-2 rounded-md border border-[#343434]/15 bg-white px-3 py-2 text-xs text-[#343434]">
                                 <ShieldAlert className="h-4 w-4 shrink-0" />
                                 <span className="flex-1">
-                                  Sorted by {sortLabel.toLowerCase()}. {urgent.filter(isTopPriority).length} top-priority cases are mixed in, not pinned.
+                                  Sorted by {sortLabel.toLowerCase()}. {urgent.filter(isTopPriority).length} top-priority people are mixed in, not pinned.
                                 </span>
                                 <button onClick={() => setSortMode("urgent")} className="font-semibold text-[#003E07] hover:underline">Back to most urgent</button>
                               </div>
@@ -2206,7 +2597,7 @@ export default function App() {
                                 {sortMode === "urgent" ? "Start here" : sortLabel}{" "}
                                 <span className="font-semibold text-[#5A5650]">· {sortMode === "urgent" ? "your next" : "first"} {Math.min(10, urgent.length)}</span>
                               </p>
-                              <p className="text-[11px] text-[#5A5650]">Refills as you close cases</p>
+                              <p className="text-[11px] text-[#5A5650]">Refills as you close out people</p>
                             </div>
                             <ul className="space-y-2">
                               {urgent.slice(0, 10).map((c, i) => (
@@ -2234,7 +2625,7 @@ export default function App() {
                               <div className="mb-2 flex items-center gap-2 rounded-md border border-[#343434]/15 bg-white px-3 py-2 text-xs text-[#343434]">
                                 <ShieldAlert className="h-4 w-4 shrink-0" />
                                 <span className="flex-1">
-                                  Sorted by {sortLabel.toLowerCase()}. {urgent.filter(isTopPriority).length} top-priority {urgent.filter(isTopPriority).length === 1 ? "case is" : "cases are"} mixed in below.
+                                  Sorted by {sortLabel.toLowerCase()}. {urgent.filter(isTopPriority).length} top-priority {urgent.filter(isTopPriority).length === 1 ? "person is" : "people are"} mixed in below.
                                 </span>
                                 <button onClick={() => setSortMode("urgent")} className="font-semibold text-[#003E07] hover:underline">Back to most urgent</button>
                               </div>
@@ -2250,7 +2641,7 @@ export default function App() {
                             {urgent.some(isTopPriority) && (
                               <p className="mb-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs font-semibold text-[#343434]">
                                 <ShieldAlert className="h-4 w-4" /> Top priority
-                                <span className="font-semibold text-[#5A5650]">· safety, housing or a legal deadline due within 3 days</span>
+                                <span className="font-medium text-[#5A5650]">· safety, housing or legal stakes inside 3 days</span>
                               </p>
                             )}
                             <ul className="space-y-2">
@@ -2259,7 +2650,7 @@ export default function App() {
                               ))}
                             </ul>
                             {urgent.some(isTopPriority) && urgent.some((c) => !isTopPriority(c)) && (
-                              <p className="mb-2 mt-5 text-xs font-semibold text-[#5A5650]">Other urgent</p>
+                              <p className="mb-2 mt-5 text-xs font-semibold text-[#5A5650]">Also needs you</p>
                             )}
                             <ul className="space-y-2">
                               {urgent.filter((c) => !isTopPriority(c)).map((c) => (
@@ -2280,7 +2671,7 @@ export default function App() {
                     )}
 
                     {/* This week */}
-                    <SectionHeader title="This Week" count={week.length} open={weekOpen} onToggle={mode === "rush" ? () => setWeekOpen((o) => !o) : undefined} />
+                    <SectionHeader title="This week" count={week.length} open={weekOpen} onToggle={mode === "rush" ? () => setWeekOpen((o) => !o) : undefined} />
                     {(weekOpen || mode !== "rush") &&
                       (week.length === 0 ? (
                         <p className="rounded-md border border-[rgba(52,52,52,0.12)] bg-white px-4 py-3 text-sm text-[#5A5650]">Nothing due this week.</p>
@@ -2291,17 +2682,13 @@ export default function App() {
                     {/* Stable */}
                     {stable.length > 0 && (
                       <>
-                        <SectionHeader title="Stable Clients" count={stable.length} open={stableOpen} onToggle={() => setStableOpen((o) => !o)} />
+                        <SectionHeader title="Stable" count={stable.length} open={stableOpen} onToggle={() => setStableOpen((o) => !o)} />
                         <ul className="space-y-2">
                           {(stableOpen ? stable : mode === "rush" ? [] : stable.slice(0, 1)).map((c) => (
                             <CaseRow key={c.code} c={c} state={store[c.code]} onOpen={openClient} ctx={ctx} />
                           ))}
                         </ul>
-                        {!stableOpen && stable.length > 1 && (
-                          <button onClick={() => setStableOpen(true)} className="mt-2 text-xs font-semibold text-[#5A5650] hover:text-[#003E07]">
-                            + {mode === "rush" ? stable.length : stable.length - 1} more on track
-                          </button>
-                        )}
+
                       </>
                     )}
                   </>
@@ -2319,9 +2706,9 @@ export default function App() {
                 <div className="lr-fade">
                   <div className="flex items-center justify-between">
                     <button onClick={backToCaseload} aria-keyshortcuts="Escape" className="inline-flex items-center gap-2 lr-b3 text-[#343434] hover:text-[#003E07]">
-                      <ArrowLeft className="h-4 w-4" /> Back to Caseload
+                      <ArrowLeft className="h-4 w-4" /> Back to caseload
                     </button>
-                    <span className="hidden items-center gap-3 text-xs text-[#5A5650] md:flex" aria-hidden="true">
+                    <span className={cx("hidden items-center gap-3 text-xs text-[#5A5650]", shortcutsOn && "md:flex")} aria-hidden="true">
                       <span className="flex items-center gap-1"><Kbd>C</Kbd> contact</span>
                       <span className="flex items-center gap-1"><Kbd>esc</Kbd> back</span>
                     </span>
@@ -2338,6 +2725,12 @@ export default function App() {
                               <span className="tabular-nums">#{c.code}</span>
                               <span className="h-4 w-px bg-[#C9C2B0]" />
                               <span>Enrolled {c.enrolled}</span>
+                              {c.contactPref && (
+                                <>
+                                  <span className="h-4 w-px bg-[#C9C2B0]" />
+                                  <span className="inline-flex items-center gap-1"><MessageSquare className="h-4 w-4 text-[#5A5650]" /> {c.contactPref}</span>
+                                </>
+                              )}
                             </p>
                           </div>
                           {c.tier !== "stable" && (
@@ -2351,6 +2744,11 @@ export default function App() {
                             </span>
                           )}
                         </div>
+                        {c.safetyNote && (
+                          <p className="mt-3 flex items-start gap-2 rounded-md border border-[#E9C3B8] bg-[#F8ECE7] px-3 py-2 text-xs text-[#6E2014]">
+                            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> <span><span className="font-semibold">Safety note.</span> {c.safetyNote}</span>
+                          </p>
+                        )}
                         <div className="mt-4 flex flex-wrap gap-2.5">
                           <Btn variant="secondary" title="Contact (C)" aria-keyshortcuts="C" onClick={() => setDrawer({ type: "contact" })}><MessageSquare className="h-4 w-4" /> Contact</Btn>
                           <Btn variant="secondary" onClick={() => setDrawer({ type: "transfer" })} disabled={!!st.transferTo}>
@@ -2363,8 +2761,8 @@ export default function App() {
                     {/* Badges */}
                     <div className="mt-6 flex flex-wrap items-center gap-2 sm:pl-[120px]">
                       {c.legal ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#003E07]/20 bg-[#ECFDF5] px-3 py-1 text-xs font-semibold text-[#003E07]">
-                          <Scale className="h-4 w-4" /> LoopLegal Counsel Assigned · Covered by Foundation
+                        <span title={`A LoopLegal attorney is assigned for ${(c.legalReason || "a legal matter").toLowerCase()}. The Foundation pays, ${c.first} doesn't.`} className="inline-flex items-center gap-1.5 rounded-full border border-[#003E07]/20 bg-[#E8F1E6] px-3 py-1 text-xs font-semibold text-[#003E07]">
+                          <Scale className="h-4 w-4" /> LoopLegal counsel · {c.legalReason || "Legal matter"} · Covered by the Foundation
                         </span>
                       ) : st.legalReferral ? (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(52,52,52,0.22)] bg-white px-3 py-1 text-xs font-semibold text-[#5A5650]">
@@ -2396,14 +2794,14 @@ export default function App() {
                   </div>
 
                   {isTopPriority(c) && !st.transferTo && (
-                    <div className="mt-4 flex flex-wrap items-center gap-3 rounded-md border border-[#F5C2C2] bg-[#FEF2F2] px-4 py-3 lg:flex-nowrap">
-                      <ShieldAlert className="h-5 w-5 shrink-0 text-[#991B1B]" />
+                    <div className="mt-4 flex flex-wrap items-center gap-3 rounded-md border border-[#E9C3B8] bg-[#F8ECE7] px-4 py-3 lg:flex-nowrap">
+                      <ShieldAlert className="h-5 w-5 shrink-0 text-[#8E2A1A]" />
                       <div className="min-w-[15rem] flex-1">
-                        <p className="text-sm font-semibold text-[#7F1D1D]">Top priority · {STAKES_CONSEQUENCE[stakes](c.first)}</p>
-                        <p className="text-xs text-[#7F1D1D]">This can't fall through. Act inside the window, or hand it to a case manager with the time and skills to move it now.</p>
+                        <p className="text-sm font-semibold text-[#6E2014]">Top priority · {STAKES_CONSEQUENCE[stakes](c.first)}</p>
+                        <p className="text-xs text-[#6E2014]">This can't fall through. Act inside the window, or hand it to a case manager with the time and skills to move it now.</p>
                       </div>
                       <Btn variant="secondary" className="w-full shrink-0 py-1.5 text-xs sm:w-auto" onClick={() => setDrawer({ type: "transfer", preset: "handoff" })} disabled={offline}>
-                        <UserPlus className="h-4 w-4" /> Find a case manager with capacity
+                        <UserPlus className="h-4 w-4" /> Find someone who can take this now
                       </Btn>
                     </div>
                   )}
@@ -2417,8 +2815,8 @@ export default function App() {
                   <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
                     <section className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-6 lg:col-span-2">
                       <div className="mb-5 flex items-center justify-between">
-                        <h2 className="lr-h3 text-[#343434]">Activity Timeline</h2>
-                        <button onClick={() => setDrawer({ type: "contact" })} className="text-xs font-semibold text-[#003E07] hover:underline">+ New contact</button>
+                        <h2 className="lr-h3 text-[#343434]">Activity timeline</h2>
+                        <button onClick={() => setDrawer({ type: "contact" })} className="text-xs font-semibold text-[#003E07] hover:underline">+ Message or log a call</button>
                       </div>
                       <Timeline entries={st.timeline} />
                     </section>
@@ -2440,7 +2838,7 @@ export default function App() {
                         onVerify={(v) => {
                           update(c, (s) => ({ ...s, releaseVerified: v }));
                           addEntry(c, v
-                            ? { type: "consent", title: "Legal release & waiver verified", body: "Form LR-7 reviewed. Support circle updates are now allowed within the listed scopes." }
+                            ? { type: "consent", title: "Legal release verified", body: "Form LR-7 reviewed. Support circle updates are now allowed within the listed scopes." }
                             : { type: "consent", title: "Release marked unverified", body: "Support circle updates are blocked until the release is verified again." });
                           toast(v ? "Release verified. Support circle unlocked." : "Support circle updates blocked.", v ? "success" : "default");
                         }}
@@ -2450,7 +2848,9 @@ export default function App() {
                         <dl className="mt-3 space-y-2">
                           <div className="flex justify-between"><dt className="text-[#5A5650]">Primary pillar</dt><dd className="font-semibold">{PILLAR_BY_ID[c.pillar].name}</dd></div>
                           <div className="flex justify-between"><dt className="text-[#5A5650]">Case manager</dt><dd className="font-semibold">{ME.name}</dd></div>
-                          <div className="flex justify-between"><dt className="text-[#5A5650]">Status</dt><dd className="font-semibold">{isTopPriority(c) ? "Top priority" : t.label}</dd></div>
+                          <div className="flex justify-between"><dt className="text-[#5A5650]">Status</dt><dd className="font-semibold">{st.transferTo ? "Transfer pending" : "Active"}</dd></div>
+                          <div className="flex justify-between gap-3"><dt className="text-[#5A5650]">Priority</dt><dd className="text-right font-semibold">{isTopPriority(c) ? `Top priority · ${stakes}` : c.tier === "stable" ? "Stable" : t.label}</dd></div>
+                          <div className="flex justify-between"><dt className="text-[#5A5650]">Contact</dt><dd className="font-semibold">{c.contactPref || "Any"}</dd></div>
                         </dl>
                       </section>
                     </div>
@@ -2462,26 +2862,25 @@ export default function App() {
             {/* ================= Intakes ================= */}
             {view === "intakes" && (
               <div className="lr-fade">
-                <p className="lr-b3 text-[#5A5650]">New referrals</p>
                 <h1 className="lr-h1 text-[#003E07]">Intakes</h1>
-                <p className="lr-b2 mt-1 text-[#5A5650]">New referrals waiting on a case manager</p>
+                <p className="lr-b2 mt-1 text-[#5A5650]">New referrals waiting on a case manager. Safety and housing risks first, then newest.</p>
                 {intakes.length === 0 ? (
                   <div className="mt-10 flex flex-col items-center text-center">
                     <CheckCircle2 className="h-8 w-8 text-[#003E07]" />
                     <p className="mt-3 text-sm font-semibold">All caught up</p>
-                    <p className="text-sm text-[#5A5650]">Accepted intakes are in This Week on your caseload.</p>
+                    <p className="text-sm text-[#5A5650]">Accepted referrals are on your caseload.</p>
                     <Btn variant="secondary" className="mt-4" onClick={() => goView("caseload")}>Go to caseload</Btn>
                   </div>
                 ) : (
                   <ul className="mt-5 space-y-2.5">
-                    {intakes.map((it) => (
+                    {[...intakes].map((it, i) => ({ it, i })).sort((a, b) => intakeRisk(a.it) - intakeRisk(b.it) || a.i - b.i).map(({ it }) => (
                       <IntakeCard
                         key={it.code}
                         it={it}
                         onAccept={() => acceptIntake(it)}
                         onRoute={(cm) => {
                           setIntakes((list) => list.filter((x) => x.code !== it.code));
-                          toast(`${fullName(it)} routed to ${cm.name}.`, "success");
+                          toast(`${shortName(it)} routed to ${cm.name}.`, "success");
                         }}
                       />
                     ))}
@@ -2504,7 +2903,7 @@ export default function App() {
                   const verifiedN = withCircle.filter((c) => getState(c).releaseVerified).length;
                   const tiles = [
                     { label: "Active clients", value: scope.length },
-                    { label: "Urgent flags", value: urgentN },
+                    { label: "Need you now", value: urgentN },
                     { label: "Due this week", value: weekN },
                     { label: "Releases verified", value: withCircle.length ? `${verifiedN}/${withCircle.length}` : "0" },
                   ];
@@ -2520,7 +2919,7 @@ export default function App() {
                         ))}
                       </div>
                       <section className="mt-6 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-6">
-                        <h2 className="text-sm font-semibold">Open flags by pillar</h2>
+                        <h2 className="text-sm font-semibold">Open items by pillar</h2>
                         <p className="text-xs text-[#5A5650]">Urgent and this-week items across the 6 Journey pillars</p>
                         <ul className="mt-5 space-y-3">
                           {PILLARS.map((p) => {
@@ -2545,6 +2944,18 @@ export default function App() {
 
             {/* ================= Design System ================= */}
             {view === "design" && <DesignSystemView />}
+
+            {/* ================= Settings ================= */}
+            {view === "settings" && (
+              <SettingsView
+                sortMode={sortMode}
+                onSort={setSortMode}
+                shortcutsOn={shortcutsOn}
+                onShortcuts={setShortcutsOn}
+                reduceMotion={reduceMotion}
+                onReduceMotion={setReduceMotion}
+              />
+            )}
 
             {/* ================= Search ================= */}
             {view === "search" && (
@@ -2613,7 +3024,14 @@ export default function App() {
           preset={drawer.preset}
           onClose={() => setDrawer(null)}
           onJumpToConsent={jumpToConsent}
-          onSend={({ to, channel, body, note, followUp }) => {
+          onSend={({ log, logType, outcome, to, channel, body, note, followUp }) => {
+            if (log) {
+              const fu2 = followUp ? `\nFollow-up set for ${new Date(followUp + "T12:00:00").toLocaleDateString([], { month: "short", day: "numeric" })}.` : "";
+              addEntry(selected, { type: "contact", title: `${logType} with ${to.name} · ${outcome}`, body: body + fu2 });
+              setDrawer(null);
+              toast(offline ? "Saved on this device. It syncs when you reconnect." : `${logType} logged to the timeline.`, offline ? "default" : "success");
+              return;
+            }
             const fu = followUp ? `\nFollow-up set for ${new Date(followUp + "T12:00:00").toLocaleDateString([], { month: "short", day: "numeric" })}.` : "";
             const internal = note ? `\n\nCare team note: ${note}` : "";
             addEntry(selected, { type: "message", title: `${channel} to ${to.name}`, body: body + internal + fu });
