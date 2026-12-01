@@ -123,13 +123,11 @@ const HIGH_STAKES = {
   "Safety plan intake": "Survivor safety",
   "Housing placement intake": "Housing at risk",
 };
-/* Stakes follow the person: a survivor with any high-stakes deadline is a survivor-safety case. */
+/* The tag names what's at stake. Who the person is (a survivor) is a separate marker, and it's what the sort reads. */
 const isSurvivor = (c) => c.program === "Survivor Services" || (c.programs || []).includes("Survivor Services") || !!c.safetyNote || c.legalReason === "Protective order";
-const stakesOf = (c) => {
-  const s = HIGH_STAKES[c.issue];
-  if (!s) return null;
-  return isSurvivor(c) ? "Survivor safety" : s;
-};
+const stakesOf = (c) => HIGH_STAKES[c.issue] || null;
+const survivorMarked = (c) => !!stakesOf(c) && isSurvivor(c) && stakesOf(c) !== "Survivor safety";
+const stakesRank = (c) => (stakesOf(c) && isSurvivor(c) ? 0 : STAKES_RANK[stakesOf(c)] ?? 9);
 
 /* Top priority rule: if this falls through, someone could be harmed, lose safety or lose housing.
    These pin to the top of the queue unless there's more than 3 days left to act.
@@ -457,7 +455,7 @@ function sortQueue(a, b) {
   const t = urgencyTier(a) - urgencyTier(b);
   if (t !== 0) return t;
   if (pa === 0) {
-    const s = STAKES_RANK[stakesOf(a)] - STAKES_RANK[stakesOf(b)];
+    const s = stakesRank(a) - stakesRank(b);
     if (s !== 0) return s;
   }
   return a.sort - b.sort;
@@ -642,6 +640,7 @@ function StakesTag({ c }) {
   if (!stakes) return null;
   const top = isTopPriority(c);
   return (
+    <>
     <span
       title={top ? (c.sort < 0 ? `Top priority: ${c.due}, act now` : `Top priority: ${c.due}`) : "High stakes, more than 3 days left"}
       className={cx(
@@ -651,6 +650,20 @@ function StakesTag({ c }) {
     >
       {top && <ShieldAlert className="h-4 w-4 text-[#ECB748]" />}
       {stakes}
+    </span>
+    {survivorMarked(c) && <SurvivorMarker />}
+    </>
+  );
+}
+
+function SurvivorMarker() {
+  return (
+    <span
+      data-survivor-marker
+      title="Survivor Services client. Survivors lead inside each time window."
+      className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#E9C3B8] bg-[#F8ECE7] px-1.5 py-0.5 text-[11px] font-semibold text-[#6E2014]"
+    >
+      <HeartHandshake className="h-4 w-4" aria-hidden="true" /> Survivor
     </span>
   );
 }
@@ -680,8 +693,8 @@ function CaseRow({ c, state, onOpen, ctx, rank, note }) {
             <DueChip c={c} className="md:hidden" />
           </span>
           <span className="hidden w-20 shrink-0 tabular-nums text-xs text-[#5A5650] md:inline">#{c.code}</span>
-          <span className="flex min-w-0 items-center gap-2 md:flex-1">
-            <span className="min-w-0 truncate text-[13px] text-[#5A5650] md:text-sm md:text-[#343434]">{c.issue}</span>
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 md:flex-1 md:flex-nowrap">
+            <span className="max-w-full shrink-0 truncate text-[13px] text-[#5A5650] md:min-w-0 md:shrink md:text-sm md:text-[#343434]">{c.issue}</span>
             <StakesTag c={c} />
           </span>
         </span>
@@ -916,7 +929,7 @@ function contactTemplates(client, name, toCircle) {
     };
   }
   const issue = (client.issue || "").toLowerCase();
-  if (stakesOf(client) === "Survivor safety" || client.safetyNote) {
+  if (stakesOf(client) === "Survivor safety" || isSurvivor(client)) {
     return {
       "Safe check-in": `Hi ${n}, just checking in. Reply 1 if you're okay, or 2 if you'd like me to reach out.`,
       "Set a time": `Hi ${n}, can we find a time to talk this week? Reply with a time that's safe for you.`,
@@ -1129,7 +1142,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
 function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
   const pillarName = PILLAR_BY_ID[client.pillar].name;
   const hoursLeft = client.tier === "stable" ? null : client.sort;
-  const ranked = rankCaseManagers(pillarName, hoursLeft, stakesOf(client));
+  const ranked = rankCaseManagers(pillarName, hoursLeft, isSurvivor(client) ? "Survivor safety" : stakesOf(client));
   const handoff = preset === "handoff";
   const [to, setTo] = useState(handoff ? ranked[0].name : null);
   const pressing = handoff || (hoursLeft != null && hoursLeft < 24);
@@ -1812,6 +1825,7 @@ function DesignSystemView() {
             ["Name", "First initial and last name, SemiBold 14. Full name only on the profile."],
             ["Issue", "The actual event, never a generic flag"],
             ["Stakes tag", "Slate fill when inside 3 days, outline when there's time"],
+            ["Survivor marker", "Sits beside the stakes tag when the person is a survivor but the deadline isn't a safety one. The sort reads it."],
             ["Due chip", "Band tint with deep text. Stacks under the name below 768px."],
           ].map(([k, v]) => (
             <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold text-[#343434]">{k}</dt><dd className="text-[#5A5650]">{v}</dd></div>
@@ -2890,7 +2904,7 @@ export default function App() {
                           <div className="flex justify-between"><dt className="text-[#5A5650]">Primary pillar</dt><dd className="font-semibold">{PILLAR_BY_ID[c.pillar].name}</dd></div>
                           <div className="flex justify-between"><dt className="text-[#5A5650]">Case manager</dt><dd className="font-semibold">{ME.name}</dd></div>
                           <div className="flex justify-between"><dt className="text-[#5A5650]">Status</dt><dd className="font-semibold">{st.transferTo ? "Transfer pending" : "Active"}</dd></div>
-                          <div className="flex justify-between gap-3"><dt className="text-[#5A5650]">Priority</dt><dd className="text-right font-semibold">{isTopPriority(c) ? `Top priority · ${stakes}` : c.tier === "stable" ? "Stable" : t.label}</dd></div>
+                          <div className="flex justify-between gap-3"><dt className="text-[#5A5650]">Priority</dt><dd className="text-right font-semibold">{isTopPriority(c) ? `Top priority · ${stakes}${survivorMarked(c) ? " · Survivor" : ""}` : c.tier === "stable" ? "Stable" : t.label}</dd></div>
                           <div className="flex justify-between"><dt className="text-[#5A5650]">Contact</dt><dd className="font-semibold">{c.contactPref || "Any"}</dd></div>
                         </dl>
                       </section>
