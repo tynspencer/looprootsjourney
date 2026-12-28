@@ -2321,11 +2321,11 @@ export default function App() {
 
   /* ---------- render helpers ---------- */
   const navItems = [
-    { id: "caseload", label: "Caseload", Icon: LayoutGrid },
+    { id: "caseload", label: "Caseload", short: "Cases", Icon: LayoutGrid },
     { id: "intakes", label: "Intakes", Icon: CornerUpLeft, badge: intakes.length },
     { id: "reports", label: "Reports", Icon: BarChart3 },
     { id: "search", label: "Search", Icon: Search },
-    { id: "design", label: "Design system", Icon: Palette },
+    { id: "design", label: "Design system", short: "System", Icon: Palette },
   ];
 
   const ActivePillarIcon = ctx.pillar ? PILLAR_BY_ID[ctx.pillar].Icon : LayoutGrid;
@@ -3072,7 +3072,7 @@ export default function App() {
                     <n.Icon className="h-5 w-5" />
                     {n.badge > 0 && <span className="absolute -right-2.5 -top-1.5 rounded-full bg-[#ECB748] px-1 text-xs font-bold leading-4 tabular-nums text-[#343434]">{n.badge}</span>}
                   </span>
-                  <span className="max-w-full truncate">{n.id === "design" ? "System" : n.label}</span>
+                  <span className="max-w-full truncate">{n.short || n.label}</span>
                 </button>
               </li>
             );
