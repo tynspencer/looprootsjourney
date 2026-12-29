@@ -26,6 +26,7 @@ import {
   MessageSquare,
   MoreHorizontal,
   Palette,
+  PencilLine,
   Image as ImageIcon,
   PhoneCall,
   RefreshCw,
@@ -159,6 +160,19 @@ const HOME_CSS = String.raw`
 .lt-tag[data-kind=stakes]{border-color:#E8E3D5;background:#E8E3D5}
 .lt-tag[data-kind=survivor]{border-color:#E3B9AD;color:#7F2A17}
 .lt-tag[data-kind=state]{font-weight:500}
+
+/* Drafts: the line under the Contact boxes, and the one toast with a button */
+.lt-draft{display:flex;height:44px;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-8px}
+.lt-draft-on{display:inline-flex;align-items:center;gap:8px;color:#4C4A45;font-size:15px;line-height:21px;font-weight:500}
+.lt-draft-on svg{width:16px;height:16px;flex-shrink:0;color:#5E5C57}
+.lt-discard{display:inline-flex;height:44px;align-items:center;margin-right:-10px;padding:0 10px;border-radius:8px;color:#343434;font-size:15px;line-height:21px;font-weight:600}
+button.lt-discard:hover{background:#F4F1E7}
+button.lt-discard:active{background:#ECE8DB}
+.lt-toast-btn{display:inline-flex;flex-shrink:0;height:44px;align-items:center;margin:-12px -10px -12px 0;padding:0 10px;border-radius:8px;color:#ECB748;font-size:15px;line-height:21px;font-weight:600}
+.lt-toast-btn:hover{color:#FFF8E3}
+.lt-toast-btn:focus{outline:none}
+.lt-toast-btn:focus-visible{outline:2px solid #ECB748;outline-offset:-4px}
+
 .lt-more{display:flex;align-items:center;gap:14px;margin-top:14px}
 .lt-left{color:#5E5C57;font-size:15px;line-height:21px;font-weight:500;font-variant-numeric:tabular-nums}
 .lt-next{display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px}
@@ -823,6 +837,14 @@ function sortByUrgency(a, b) {
 }
 
 let uid = 0;
+/* A draft is unfinished writing in the Contact panel. It lives in the in-memory store beside the
+   person's timeline, never in localStorage, the URL or the page title. It isn't a contact until it's sent or saved. */
+const LOG_START = { logType: "Call", outcome: "Reached" };
+const isDraft = (d) =>
+  !!(d.logNote.trim() || d.body.trim() || d.note.trim()) ||
+  (d.mode === "Log" && (d.logType !== LOG_START.logType || d.outcome !== LOG_START.outcome));
+const draftWord = (d) => (d.mode === "Log" ? "note" : "message");
+
 const nextId = () => `e${Date.now().toString(36)}${(uid++).toString(36)}`;
 
 const hashCode = (str) => [...str].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
@@ -982,13 +1004,22 @@ function SurvivorMarker() {
   );
 }
 
+function DraftTag({ draft }) {
+  const what = `Unfinished ${draftWord(draft)}`;
+  return (
+    <span className="lt-tag" data-kind="state" data-icon data-draft-tag title={what}>
+      <PencilLine aria-hidden="true" /> Draft<span className="sr-only">, {what}</span>
+    </span>
+  );
+}
+
 /* The one row every list uses. The whole row is a single button. */
 function CaseRow({ c, state, onOpen, note }) {
   const band = bandOf(c);
   const t = BAND[band];
   const BandIcon = t.Icon;
   const pending = state?.timeline.some((e) => e.status === "pending");
-  const hasTags = !!stakesOf(c) || !!state?.transferTo || pending;
+  const hasTags = !!stakesOf(c) || !!state?.transferTo || pending || !!state?.draft;
   return (
     <li>
       <button type="button" onClick={() => onOpen(c.code)} data-case-row={c.code} className="lt-row">
@@ -1004,6 +1035,7 @@ function CaseRow({ c, state, onOpen, note }) {
               <StakesTag c={c} />
               {state?.transferTo && <span className="lt-tag" data-kind="state">Transfer pending</span>}
               {pending && <span className="lt-tag" data-kind="state" data-icon><CloudOff aria-hidden="true" /> Queued</span>}
+              {state?.draft && <DraftTag draft={state.draft} />}
             </span>
           )}
         </span>
@@ -1499,25 +1531,50 @@ function contactTemplates(client, name, toCircle) {
   return { ...set, "Check-in": `Hi ${n}, checking in on how this week is going. Reply whenever you can.` };
 }
 
-function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJumpToConsent }) {
+function DraftLine({ on, onDiscard }) {
+  return (
+    <div className="lt-draft">
+      <span aria-live="polite">{on && <span className="lt-draft-on"><PencilLine aria-hidden="true" /> Draft saved</span>}</span>
+      {on && <button type="button" className="lt-discard lt-ring" onClick={onDiscard}>Discard</button>}
+    </div>
+  );
+}
+
+function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJumpToConsent, onDraft, onDiscard }) {
+  const saved = useRef(state.draft).current; // the draft this panel opened with, if there was one
   const recipients = [
     { id: "client", name: fullName(client), rel: "Client", allowed: true },
     ...client.support.map((s) => ({ id: s.name, name: s.name, rel: s.rel, allowed: state.releaseVerified })),
   ];
   const initial = recipients.find((r) => r.id === preset && r.allowed)?.id || "client";
-  const [to, setTo] = useState(initial);
+  const [to, setTo] = useState(saved?.to ?? initial); // a draft keeps its person, even if the release was taken back
   const pref = (client.contactPref || "").toLowerCase();
   const prefersCall = /call/.test(pref) && !/text/.test(pref);
-  const [mode, setMode] = useState(prefersCall && preset == null ? "Log" : "Message");
-  const [channel, setChannel] = useState(/email/.test(pref) ? "Email" : /portal/.test(pref) ? "Portal" : "SMS");
-  const [logType, setLogType] = useState("Call");
-  const [outcome, setOutcome] = useState("Reached");
-  const [logNote, setLogNote] = useState("");
-  const [body, setBody] = useState("");
-  const [noteOn, setNoteOn] = useState(false);
-  const [note, setNote] = useState("");
-  const [followUp, setFollowUp] = useState(false);
-  const [followDate, setFollowDate] = useState("");
+  const [mode, setMode] = useState(saved?.mode ?? (prefersCall && preset == null ? "Log" : "Message"));
+  const [channel, setChannel] = useState(saved?.channel ?? (/email/.test(pref) ? "Email" : /portal/.test(pref) ? "Portal" : "SMS"));
+  const [logType, setLogType] = useState(saved?.logType ?? LOG_START.logType);
+  const [outcome, setOutcome] = useState(saved?.outcome ?? LOG_START.outcome);
+  const [logNote, setLogNote] = useState(saved?.logNote ?? "");
+  const [body, setBody] = useState(saved?.body ?? "");
+  const [noteOn, setNoteOn] = useState(saved?.noteOn ?? false);
+  const [note, setNote] = useState(saved?.note ?? "");
+  const [followUp, setFollowUp] = useState(saved?.followUp ?? false);
+  const [followDate, setFollowDate] = useState(saved?.followDate ?? "");
+  const fields = { to, mode, channel, logType, outcome, logNote, body, noteOn, note, followUp, followDate };
+  const drafted = isDraft(fields);
+  /* Saves on every change, before the next click or key can close the panel. */
+  useLayoutEffect(() => { onDraft(drafted ? fields : null); }, Object.values(fields)); // eslint-disable-line react-hooks/exhaustive-deps
+  /* An opened draft starts with the cursor at the end of what was written. */
+  useEffect(() => {
+    if (!saved) return;
+    const main = saved.mode === "Log" ? "log-note" : "contact-msg";
+    const inNote = saved.mode === "Message" && saved.noteOn && saved.note.trim() && !saved.body.trim();
+    const el = document.getElementById(inNote ? "contact-note" : main);
+    if (!el) return;
+    el.focus();
+    el.setSelectionRange(el.value.length, el.value.length);
+    el.scrollTop = el.scrollHeight;
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const toObj = recipients.find((r) => r.id === to);
   const blocked = !toObj?.allowed;
   const textOnly = toObj?.id === "client" && /text only/i.test(client.contactPref || "");
@@ -1541,7 +1598,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
       onClose={onClose}
       footer={
         <>
-          <Btn variant="ghost" onClick={onClose}>Cancel</Btn>
+          <Btn variant="ghost" onClick={onClose}>Close</Btn>
           <Btn onClick={send} disabled={!valid}>
             {logging ? <><PhoneCall className="h-4 w-4" />{offline ? "Save on this device" : "Save to timeline"}</> : <><Send className="h-4 w-4" />{offline ? "Queue and log" : "Send and log"}</>}
           </Btn>
@@ -1613,7 +1670,8 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
             </div>
             <div>
               <Label htmlFor="log-note">Notes</Label>
-              <textarea id="log-note" autoFocus rows={5} value={logNote} onChange={(e) => setLogNote(e.target.value)} placeholder={`What you and ${firstName || client.first} covered, and what happens next…`} className={cx(inputCls, "resize-none")} />
+              <textarea id="log-note" autoFocus rows={5} value={logNote} onChange={(e) => setLogNote(e.target.value)} placeholder={`What you and ${firstName || client.first} covered, and what happens next…`} className={cx(inputCls, "block resize-none")} />
+              <DraftLine on={drafted} onDiscard={onDiscard} />
             </div>
           </>
         ) : (
@@ -1642,6 +1700,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
                 className={cx(inputCls, "resize-none")}
               />
               <p className="mt-1.5 flex justify-between text-xs text-[#6B665C]"><span>{body.length}/480</span><span className="hidden md:inline"><Kbd>⌘</Kbd> <Kbd>↵</Kbd> to send</span></p>
+              <DraftLine on={drafted} onDiscard={onDiscard} />
             </div>
           </>
         )}
@@ -1657,7 +1716,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
               <Switch checked={noteOn} onChange={setNoteOn} label="Add an internal note" />
             </div>}
             {!logging && noteOn && (
-              <textarea rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What the next person should know…" className={cx(inputCls, "resize-none")} aria-label="Internal note" />
+              <textarea id="contact-note" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What the next person should know…" className={cx(inputCls, "resize-none")} aria-label="Internal note" />
             )}
             <div className={cx("flex items-center justify-between", !logging && "border-t border-[rgba(52,52,52,0.08)] pt-3")}>
               <span className="lr-b2 text-[#343434]">Schedule a follow-up</span>
@@ -2371,6 +2430,9 @@ function DesignSystemView() {
           <span className="mx-2 h-4 w-px bg-[#C9C2B0]" />
           <span className="lt-tag">Housing at risk</span>
           <span className="lr-b2 text-[#5A5650]">High stakes, more than 3 days left</span>
+          <span className="mx-2 h-4 w-px bg-[#C9C2B0]" />
+          <span className="lt-tag" data-kind="state" data-icon><PencilLine aria-hidden="true" /> Draft</span>
+          <span className="lr-b2 text-[#5A5650]">A note or message that isn’t finished</span>
         </div>
       </DsSection>
 
@@ -2385,6 +2447,7 @@ function DesignSystemView() {
             ["Issue", "The actual event, Regular 15. #4C4A45 on phones, #343434 elsewhere."],
             ["Stakes tag", "#E8E3D5 fill with the shield when inside 3 days, outline with no icon when there’s time. 13px, 8px corners."],
             ["Survivor tag", "Sits beside the stakes tag when the person is a survivor but the deadline isn’t a safety one. The sort reads it."],
+            ["State tags", "Transfer pending, Queued and Draft, in that order after the others. White, Medium 13, 1px border."],
             ["Time", "Plain text at the right edge. Bold when overdue, SemiBold otherwise."],
             ["Card", "White, 16px corners, 1px lines between rows, no line above the first."],
           ].map(([k, v]) => (
@@ -2441,8 +2504,19 @@ function DesignSystemView() {
             <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#343434]">
               <li>Slides in from the right, 460px on desktop, full width on phones.</li>
               <li>Title says the action and the subtitle says who, for example “Contact” above “Terrence Brooks - #CC88Q”.</li>
-              <li>Footer stays pinned. Cancel is ghost, the commit is primary and names what happens.</li>
+              <li>Footer stays pinned. Cancel is ghost, the commit is primary and names what happens. Contact says Close, because unfinished writing is kept.</li>
               <li>Esc closes. Focus starts in the first field you need to type in, skipping choices that come preselected, and returns to the row that opened it.</li>
+            </ul>
+            <p className="lr-h3 mt-5 text-[#343434]">Draft line</p>
+            <div className="mt-3 rounded-md bg-[#FFFDF7] px-3" aria-hidden="true">
+              <div className="lt-draft" style={{ marginBottom: 0 }}>
+                <span className="lt-draft-on"><PencilLine /> Draft saved</span>
+                <span className="lt-discard">Discard</span>
+              </div>
+            </div>
+            <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#343434]">
+              <li>44px tall under the Notes or Message box. The space is always there, so nothing jumps.</li>
+              <li>Discard closes the panel and shows a toast with Undo for 8 seconds. It waits while the pointer or focus is on it.</li>
             </ul>
           </div>
           <div className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
@@ -2653,6 +2727,34 @@ function routeUrl(r) {
   return str ? `?${str}` : window.location.pathname;
 }
 
+/* A toast with a button stays 8 seconds and waits while the pointer or focus is on it. */
+const TOAST_ACTION_MS = 8000;
+function Toast({ t, onDone }) {
+  const [over, setOver] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const left = useRef(TOAST_ACTION_MS);
+  const held = over || focused;
+  useEffect(() => {
+    if (!t.action || held) return;
+    const from = Date.now();
+    const timer = setTimeout(() => onDone(t.id), left.current);
+    return () => { clearTimeout(timer); left.current = Math.max(1000, left.current - (Date.now() - from)); };
+  }, [t, held, onDone]);
+  return (
+    <div
+      className="pointer-events-auto flex items-start gap-2.5 rounded-lg bg-[#003E07] px-4 py-3 text-sm text-[#FFF8E3] shadow-xl lr-rise"
+      onPointerEnter={() => setOver(true)}
+      onPointerLeave={() => setOver(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+    >
+      {t.tone === "success" ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ECB748]" /> : <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ECB748]" />}
+      <span className="flex-1">{t.msg}</span>
+      {t.action && <button type="button" className="lt-toast-btn" onClick={() => { t.action.run(); onDone(t.id); }}>{t.action.label}</button>}
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /*  App                                                                */
 /* ------------------------------------------------------------------ */
@@ -2722,11 +2824,13 @@ export default function App() {
     });
   }, []);
 
-  const toast = useCallback((msg, tone = "default") => {
+  const dropToast = useCallback((id) => setToasts((t) => t.filter((x) => x.id !== id)), []);
+  /* action is optional: { label, run }. A toast with a button times itself, see Toast. */
+  const toast = useCallback((msg, tone = "default", action) => {
     const id = nextId();
-    setToasts((t) => [...t, { id, msg, tone }]);
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3800);
-  }, []);
+    setToasts((t) => [...t, { id, msg, tone, action }]);
+    if (!action) setTimeout(() => dropToast(id), 3800);
+  }, [dropToast]);
 
   const addEntry = useCallback(
     (c, entry) => {
@@ -2735,6 +2839,30 @@ export default function App() {
     },
     [offline, update]
   );
+
+  /* ---------- drafts ---------- */
+  const [undoN, setUndoN] = useState(0); // reloads an open Contact panel when Undo brings a draft back
+  const focusContact = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!document.querySelector('[role="dialog"]')) document.querySelector("[data-contact-button]")?.focus();
+  }));
+  const saveDraft = (c, draft) => {
+    if (!draft && !getState(c).draft) return;
+    update(c, (s) => ({ ...s, draft }));
+    /* One draft per person, so a new one takes the place of the one Undo was holding. */
+    if (draft) setToasts((t) => (t.some((x) => x.action?.code === c.code) ? t.filter((x) => x.action?.code !== c.code) : t));
+  };
+  const discardDraft = (c) => {
+    const draft = getState(c).draft;
+    if (!draft) return;
+    update(c, (s) => ({ ...s, draft: null }));
+    setDrawer(null);
+    toast("Draft discarded.", "default", {
+      label: "Undo",
+      code: c.code,
+      run: () => { update(c, (s) => ({ ...s, draft })); setUndoN((n) => n + 1); focusContact(); },
+    });
+    focusContact();
+  };
 
   /* ---------- lists ---------- */
   const matchesQuery = (c, q) => {
@@ -3252,7 +3380,9 @@ export default function App() {
                           </p>
                         )}
                         <div className="mt-4 flex flex-wrap gap-2.5">
-                          <Btn variant="secondary" title="Contact (C)" aria-keyshortcuts="C" onClick={() => setDrawer({ type: "contact" })}><MessageSquare className="h-4 w-4" /> Contact</Btn>
+                          <Btn variant="secondary" data-contact-button title={st.draft ? `Finish ${draftWord(st.draft)} (C)` : "Contact (C)"} aria-keyshortcuts="C" onClick={() => setDrawer({ type: "contact" })}>
+                            {st.draft ? <><PencilLine className="h-4 w-4" /> Finish {draftWord(st.draft)}</> : <><MessageSquare className="h-4 w-4" /> Contact</>}
+                          </Btn>
                           <Btn variant="secondary" onClick={() => setDrawer({ type: "transfer" })} disabled={!!st.transferTo}>
                             <ArrowLeftRight className="h-4 w-4" /> {st.transferTo ? "Transfer requested" : "Transfer"}
                           </Btn>
@@ -3502,14 +3632,17 @@ export default function App() {
 
       {selected && drawer?.type === "contact" && (
         <ContactDrawer
-          key={drawer.preset || "contact"}
+          key={`${drawer.preset || "contact"}-${undoN}`}
           client={selected}
           state={getState(selected)}
           offline={offline}
           preset={drawer.preset}
           onClose={() => setDrawer(null)}
           onJumpToConsent={jumpToConsent}
+          onDraft={(d) => saveDraft(selected, d)}
+          onDiscard={() => discardDraft(selected)}
           onSend={({ log, logType, outcome, to, channel, body, note, followUp }) => {
+            saveDraft(selected, null);
             if (log) {
               const fu2 = followUp ? `\nFollow-up set for ${new Date(followUp + "T12:00:00").toLocaleDateString([], { month: "short", day: "numeric" })}.` : "";
               addEntry(selected, { type: "contact", title: `${logType} with ${to.name}: ${outcome}`, body: body + fu2 });
@@ -3546,12 +3679,7 @@ export default function App() {
 
       {/* Toasts */}
       <div className="pointer-events-none fixed bottom-24 left-4 right-4 z-[60] flex flex-col gap-2 md:bottom-5 md:left-auto md:right-5 md:w-[360px]" aria-live="polite">
-        {toasts.map((t) => (
-          <div key={t.id} className="pointer-events-auto flex items-start gap-2.5 rounded-lg bg-[#003E07] px-4 py-3 text-sm text-[#FFF8E3] shadow-xl lr-rise">
-            {t.tone === "success" ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ECB748]" /> : <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ECB748]" />}
-            <span className="flex-1">{t.msg}</span>
-          </div>
-        ))}
+        {toasts.map((t) => <Toast key={t.id} t={t} onDone={dropToast} />)}
       </div>
     </div>
   );
