@@ -1849,7 +1849,7 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
           <h3 className="lr-h3 text-[#343434]">Support circle</h3>
           <p className="mt-0.5 text-sm text-[#5A5650]">People {client.first} has authorized us to update. Managed through Family Support Network.</p>
         </div>
-        <Users className="h-4 w-4 text-[#6B665C]" />
+        <Users className="h-4 w-4 shrink-0 text-[#6B665C]" />
       </div>
 
       {client.support.length > 0 && (
