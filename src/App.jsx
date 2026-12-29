@@ -3576,7 +3576,7 @@ export default function App() {
                           <Scale className="h-4 w-4" /> No counsel assigned&nbsp;- Refer to LoopLegal
                         </button>
                       )}
-                      <span className="mx-1 hidden h-4 w-px bg-[#C9C2B0] sm:block" aria-hidden="true" />
+                      <span className="mx-1 hidden h-4 w-px bg-[#C9C2B0] lg:block" aria-hidden="true" />
                       {c.programs.map((pr) => {
                         const p = programPillar(pr);
                         const inCtx = filter.program ? filter.program === pr : !!filter.area && p?.id === filter.area;
