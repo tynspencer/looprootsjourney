@@ -500,29 +500,37 @@ const HIGH_STAKES = {
   "Housing lapse": "Housing at risk",
   "Eviction notice": "Housing at risk",
   "Shelter bed expiring": "Housing at risk",
-  "Court date tomorrow": "Legal deadline",
-  "Protective order hearing": "Survivor safety",
-  "Protective order renewal": "Survivor safety",
+  "Court date tomorrow": "Court date at risk",
+  "Protective order hearing": "Safety at risk",
+  "Protective order renewal": "Safety at risk",
   "Lease renewal": "Housing at risk",
-  "Counsel unreachable": "Legal deadline",
-  "Safety plan intake": "Survivor safety",
+  "Counsel unreachable": "Court date at risk",
+  "Safety plan intake": "Safety at risk",
   "Housing placement intake": "Housing at risk",
 };
 /* The tag names what's at stake. Who the person is (a survivor) is a separate marker, and it's what the sort reads. */
 const isSurvivor = (c) => c.program === "Survivor Services" || (c.programs || []).includes("Survivor Services") || !!c.safetyNote || c.legalReason === "Protective order";
 const stakesOf = (c) => HIGH_STAKES[c.issue] || null;
-const survivorMarked = (c) => !!stakesOf(c) && isSurvivor(c) && stakesOf(c) !== "Survivor safety";
+const survivorMarked = (c) => !!stakesOf(c) && isSurvivor(c) && stakesOf(c) !== "Safety at risk";
 const stakesRank = (c) => (stakesOf(c) && isSurvivor(c) ? 0 : STAKES_RANK[stakesOf(c)] ?? 9);
 
 /* Top priority rule: if this falls through, someone could be harmed, lose safety or lose housing.
    These pin to the top of the queue unless there's more than 3 days left to act.
-   Survivor safety leads, then housing and legal, then time. */
+   Safety leads, then housing and legal, then time. */
 const PRIORITY_WINDOW_H = 72;
-const STAKES_RANK = { "Survivor safety": 0, "Housing at risk": 1, "Legal deadline": 1 };
-const STAKES_CONSEQUENCE = {
-  "Survivor safety": (n) => `${n}’s safety is at risk`,
-  "Housing at risk": (n) => `${n} could lose housing`,
-  "Legal deadline": (n) => `${n} could face a warrant or violation`,
+const STAKES_RANK = { "Safety at risk": 0, "Housing at risk": 1, "Court date at risk": 1 };
+/* The reason behind a risk. It shows once, on the person's page. Lists show only the risk itself. */
+const RISK_REASON = {
+  "Housing lapse": "Housing voucher lapsed",
+  "Eviction notice": "Eviction notice received",
+  "Shelter bed expiring": "Shelter bed expiring",
+  "Lease renewal": "Lease up for renewal",
+  "Court date tomorrow": "Hearing is tomorrow",
+  "Counsel unreachable": "Counsel can’t reach them",
+  "Protective order hearing": "Protective order hearing coming up",
+  "Protective order renewal": "Protective order up for renewal",
+  "Safety plan intake": "Safety plan due",
+  "Housing placement intake": "Placement needed",
 };
 const isTopPriority = (c) => c.tier !== "stable" && !!stakesOf(c) && c.sort <= PRIORITY_WINDOW_H;
 const URGENT_TIERS = ["critical", "high", "elevated"]; // section membership, not color
@@ -554,7 +562,7 @@ function rankingNote(hoursLeft, who) {
 }
 
 function rankCaseManagers(pillarName, hoursLeft, stakes = null) {
-  const survivor = stakes === "Survivor safety";
+  const survivor = stakes === "Safety at risk";
   const window = hoursLeft == null ? Infinity : hoursLeft < 0 ? 2 : hoursLeft;
   const scored = CASE_MANAGERS.map((m) => {
     const room = m.cap - m.load;
@@ -691,7 +699,7 @@ const SEED_ACTIVE = [
 
 const SEED_INTAKES = [
   { code: "NH62W", first: "Nathaniel", last: "Holloway", source: "Fulton County reentry referral", pillar: "housing", program: "LoopHousing", received: "Today, 7:58 AM", stakes: "Housing at risk", needs: ["Transitional housing", "ID replacement"], notes: "Released last week. Staying with a cousin through Friday and needs a placement after that." },
-  { code: "EM19J", first: "Elena", last: "Mendez", source: "Survivor Services partner referral", pillar: "legal", program: "Survivor Services", received: "Yesterday, 4:12 PM", stakes: "Survivor safety", contactPref: "Text only", safetyNote: "Don’t mention the referral source in any message.", needs: ["Protective order support", "Safe housing"], notes: "Referred by a partner advocate. Prefers text only and asked that no messages mention the referral source." },
+  { code: "EM19J", first: "Elena", last: "Mendez", source: "Survivor Services partner referral", pillar: "legal", program: "Survivor Services", received: "Yesterday, 4:12 PM", stakes: "Safety at risk", contactPref: "Text only", safetyNote: "Don’t mention the referral source in any message.", needs: ["Protective order support", "Safe housing"], notes: "Referred by a partner advocate." },
   { code: "QJ40R", first: "Quincy", last: "Jefferson", source: "Self-referral through the Journey app", pillar: "transit", program: "LoopRides", received: "Yesterday, 11:30 AM", contactPref: "Text", needs: ["Rides to work", "Groceries"], notes: "Started a warehouse job with early shifts and has no transit before 6 AM." },
 ];
 
@@ -1048,7 +1056,7 @@ function RiskBox({ title, time, note, children }) {
       <div className="lt-risk-head"><ShieldAlert aria-hidden="true" /><h2>{title}</h2>{time && <span>{time}</span>}</div>
       <div className="lt-risk-body">
         {children}
-        {note && <p><b>{note[0]}.</b> {note[1]}</p>}
+        {note && <p>{note}</p>}
       </div>
     </section>
   );
@@ -1079,7 +1087,7 @@ function CaseRow({ c, state, onOpen, note }) {
         </span>
         <span data-name className="lt-name">{shortName(c)}</span>
         <span className="lt-mid">
-          <span className="lt-issue">{c.issue}</span>
+          {!stakesOf(c) && <span className="lt-issue">{c.issue}</span>}
           {hasTags && (
             <span className="lt-tags">
               <StakesTag c={c} />
@@ -1543,7 +1551,7 @@ function contactTemplates(client, name, toCircle) {
     };
   }
   const issue = (client.issue || "").toLowerCase();
-  if (stakesOf(client) === "Survivor safety" || isSurvivor(client)) {
+  if (stakesOf(client) === "Safety at risk" || isSurvivor(client)) {
     return {
       "Safe check-in": `Hi ${n}, just checking in. Reply 1 if you’re okay, or 2 if you’d like me to reach out.`,
       "Set a time": `Hi ${n}, can we find a time to talk this week? Reply with a time that’s safe for you.`,
@@ -1675,9 +1683,8 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
           <div className={cx("flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm", client.safetyNote ? "border-[#E9C3B8] bg-[#F8ECE7] text-[#6E2014]" : "border-[rgba(52,52,52,0.12)] bg-[#F5F3EE] text-[#343434]")}>
             {client.safetyNote ? <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> : <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-[#4A4742]" />}
             <span>
-              <span className="font-semibold">{client.first} prefers: {client.contactPref || "Any"}.</span>
-              {prefersCall && !client.safetyNote && <> Call first, then log how it went here.</>}
-              {client.safetyNote && <> {client.safetyNote}</>}
+              <span className="block font-semibold">{prefersCall && !client.safetyNote ? `Call ${client.first} first, then log how it went here.` : `${client.first} prefers ${(client.contactPref || "any contact").toLowerCase()}.`}</span>
+              {client.safetyNote}
             </span>
           </div>
         )}
@@ -1797,7 +1804,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
 function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
   const pillarName = PILLAR_BY_ID[client.pillar].name;
   const hoursLeft = client.tier === "stable" ? null : client.sort;
-  const ranked = rankCaseManagers(pillarName, hoursLeft, isSurvivor(client) ? "Survivor safety" : stakesOf(client));
+  const ranked = rankCaseManagers(pillarName, hoursLeft, isSurvivor(client) ? "Safety at risk" : stakesOf(client));
   const handoff = preset === "handoff";
   const [to, setTo] = useState(handoff ? ranked[0].name : null);
   const pressing = handoff || (hoursLeft != null && hoursLeft < 24);
@@ -2505,8 +2512,8 @@ function DesignSystemView() {
             ["Status tile", "36px, 19px icon, 10px corners. 30px with a 17px icon and 9px corners on desktop. Its status word is a tooltip and screen reader text."],
             ["Tile colors", "Overdue white on #A23923. Today #A3440F on #F9EADC. Soon #6B4E00 on #FAF0D2."],
             ["Name", "First initial and last name, Bold 16, or 15 on desktop. Full name only on the person’s page."],
-            ["Issue", "The actual event, 550 at 15px. #3F3D39 on phones, #343434 elsewhere."],
-            ["Risk tag", "#8F2A17 on #FADFD8 with the shield, Bold 14, 8px corners. The only red tag. People at risk stay at the top of the list in every sort."],
+            ["Issue", "The actual event, for anyone who isn’t at risk. 550 at 15px. #3F3D39 on phones, #343434 elsewhere."],
+            ["Risk tag", "One phrase that takes the place of the issue: Safety, Housing or Court date at risk. #8F2A17 on #FADFD8 with the shield, Bold 14, 8px corners. The only red tag. People at risk stay at the top of the list in every sort."],
             ["Survivor tag", "Sits beside the risk tag when the person is a survivor but the deadline isn’t a safety one. The sort reads it."],
             ["State tags", "Transfer pending, Queued and Draft, in that order after the others. White, 600 at 14px, 1px border."],
             ["Time", "Plain text at the right edge. Bold when overdue, 650 otherwise."],
@@ -2517,9 +2524,9 @@ function DesignSystemView() {
         </dl>
       </DsSection>
 
-      <DsSection eyebrow="Components" title="Risk box" note="One per page, right under the person’s name. The risk, the time left, what could happen and any safety note all go here, and nowhere else on the page.">
+      <DsSection eyebrow="Components" title="Risk box" note="One per page, right under the person’s name. The risk, the time left, the reason in one phrase and any safety note all go here, and nowhere else on the page.">
         <div style={{ maxWidth: 480 }}>
-          <RiskBox title="Housing at risk" time="3d overdue"><p><b>Terrence could lose housing.</b> Housing lapse.</p></RiskBox>
+          <RiskBox title="Housing at risk" time="3d overdue"><p><b>Housing voucher lapsed</b></p></RiskBox>
         </div>
       </DsSection>
 
@@ -2611,7 +2618,8 @@ function DesignSystemView() {
           <div className="grid grid-cols-1 divide-y divide-[rgba(52,52,52,0.08)]">
             {[
               ["Say people, not cases", "3 people are urgent", "3 cases flagged"],
-              ["Name the actual event", "Housing lapse, 2d overdue", "This flag needs attention"],
+              ["Say a risk once, in one phrase", "Housing at risk", "Housing at risk. Housing lapse."],
+              ["Name the actual event", "Missed check-in, 2d overdue", "This flag needs attention"],
               ["Sentence case, always", "Activity timeline", "Activity Timeline"],
               ["Say what happens next", "Saved on this device. It syncs when you reconnect.", "Error: offline"],
               ["Protect what a survivor asked us to hide", "Checking in. Reply 1 if you’re okay.", "About your protective order…"],
@@ -2681,7 +2689,7 @@ function DesignSystemView() {
   );
 }
 
-const INTAKE_WINDOW = { "Survivor safety": 24, "Housing at risk": 48, "Legal deadline": 48 };
+const INTAKE_WINDOW = { "Safety at risk": 24, "Housing at risk": 48, "Court date at risk": 48 };
 const intakeRisk = (it) => (it.stakes ? STAKES_RANK[it.stakes] : 9);
 
 /* Case managers who can take an intake, best fit first. One press routes it. */
@@ -2708,7 +2716,7 @@ function ManagerPicks({ ranked, onRoute, className }) {
 const byIntakeRisk = (list) => list.map((it, i) => ({ it, i })).sort((a, b) => intakeRisk(a.it) - intakeRisk(b.it) || a.i - b.i).map(({ it }) => it);
 const intakeRanked = (it) => rankCaseManagers(PILLAR_BY_ID[it.pillar].name, INTAKE_WINDOW[it.stakes] ?? null, it.stakes);
 
-/* Phones: who, what they need first, and when it came in. The rest waits on the person's own page. */
+/* Phones: who, the risk or the first thing they need, and when it came in. The rest waits on the person's own page. */
 function IntakeList({ list, onOpen }) {
   const groups = [["At risk", list.filter((x) => x.stakes), true], ["Everyone else", list.filter((x) => !x.stakes), false]].filter((g) => g[1].length);
   return groups.map(([title, people, risk]) => (
@@ -2721,7 +2729,7 @@ function IntakeList({ list, onOpen }) {
               <span className="lt-face" aria-hidden="true">{initials(it)}</span>
               <span data-name className="lt-name">{shortName(it)}</span>
               <span className="lt-mid">
-                <span className="lt-issue">{it.needs[0]}</span>
+                {!it.stakes && <span className="lt-issue">{it.needs[0]}</span>}
                 {it.stakes && <span className="lt-tags"><span className="lt-tag" data-kind="risk" data-icon><ShieldAlert aria-hidden="true" /> {it.stakes}</span></span>}
               </span>
               <span className="lt-time">{it.received.split(",")[0]}</span>
@@ -2749,8 +2757,8 @@ function IntakePage({ it, onBack, onAccept, onRoute }) {
         </div>
       </div>
       {(it.stakes || it.safetyNote) && (
-        <RiskBox title={it.stakes || "Safety note"} note={it.safetyNote ? [it.contactPref || "Safety note", it.safetyNote] : null}>
-          {it.stakes && <p><b>{STAKES_CONSEQUENCE[it.stakes](it.first)}.</b> Reach out within {hours}&nbsp;hours.</p>}
+        <RiskBox title={it.stakes || "Safety note"} note={it.safetyNote}>
+          {it.stakes && <p><b>Reach out {/text only/i.test(it.contactPref || "") ? "by text only " : ""}within {hours}&nbsp;hours</b></p>}
         </RiskBox>
       )}
       <section className="lt-sec"><h2>Needs</h2><ul>{it.needs.map((n) => <li key={n}>{n}</li>)}</ul></section>
@@ -2811,7 +2819,7 @@ function IntakeCard({ it, onAccept, onRoute }) {
           <p className="lr-h3 text-[#343434]">{fullName(it)}</p>
           {it.safetyNote && (
             <p className="mt-2 flex items-start gap-2 rounded-md border border-[#E9C3B8] bg-[#F8ECE7] px-3 py-2 text-sm text-[#6E2014]">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> <span><span className="font-semibold">{it.contactPref}.</span> {it.safetyNote}</span>
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> <span>{it.safetyNote}</span>
             </p>
           )}
           <p className="lr-b3 mt-3 text-[#4A4742]">Referral notes</p>
@@ -2826,7 +2834,7 @@ function IntakeCard({ it, onAccept, onRoute }) {
       {routing && (
         <div className="lr-rise border-t border-[rgba(52,52,52,0.08)] px-4 py-4">
           <p className="lr-b3 text-[#4A4742]">Route to a case manager</p>
-          <p className="mt-1 text-sm text-[#4A4742]">{INTAKE_WINDOW[it.stakes] != null && <>{it.stakes} referrals need first contact within {INTAKE_WINDOW[it.stakes]}h. </>}{rankingNote(INTAKE_WINDOW[it.stakes] ?? null, it.first)}</p>
+          <p className="mt-1 text-sm text-[#4A4742]">{INTAKE_WINDOW[it.stakes] != null && <>First contact is due within {INTAKE_WINDOW[it.stakes]}&nbsp;hours. </>}{rankingNote(INTAKE_WINDOW[it.stakes] ?? null, it.first)}</p>
           <ManagerPicks ranked={ranked} onRoute={onRoute} className="mt-2 sm:grid-cols-2" />
         </div>
       )}
@@ -3016,7 +3024,7 @@ export default function App() {
   const matchesQuery = (c, q) => {
     const s = q.trim().toLowerCase();
     if (!s) return true;
-    return `${c.first} ${c.last} ${c.code} ${c.issue} ${c.programs.join(" ")}`.toLowerCase().includes(s);
+    return `${c.first} ${c.last} ${c.code} ${c.issue} ${stakesOf(c) || ""} ${c.programs.join(" ")}`.toLowerCase().includes(s);
   };
   const lastContactH = useCallback(
     (c) => {
@@ -3233,8 +3241,8 @@ export default function App() {
       ...list,
       {
         ...it, tier: "week",
-        issue: it.stakes === "Survivor safety" ? "Safety plan intake" : it.stakes === "Housing at risk" ? "Housing placement intake" : "Intake assessment",
-        due: it.stakes === "Survivor safety" ? "20h left" : "2d left", sort: it.stakes === "Survivor safety" ? 20 : 48,
+        issue: it.stakes === "Safety at risk" ? "Safety plan intake" : it.stakes === "Housing at risk" ? "Housing placement intake" : "Intake assessment",
+        due: it.stakes === "Safety at risk" ? "20h left" : "2d left", sort: it.stakes === "Safety at risk" ? 20 : 48,
         programs: [it.program], enrolled: "Nov 2026",
         legal: false, releaseVerified: false, support: [],
         timeline: [{ ago: 1, type: "system", title: "Accepted to caseload", body: `${it.source}. Intake assessment due within 48 hours.`, author: ME.name }],
@@ -3477,7 +3485,7 @@ export default function App() {
                           <li key={c.code}>
                             <button type="button" className="lt-up lt-ring" data-up-next={c.code} onClick={() => openClient(c.code)}>
                               <span><span className="lt-up-name">{shortName(c)}</span><span className="lt-up-time">{c.due}</span></span>
-                              <span className="lt-up-issue">{c.issue}</span>
+                              <span className="lt-up-issue">{stakesOf(c) || c.issue}</span>
                             </button>
                           </li>
                         ))}
@@ -3542,8 +3550,8 @@ export default function App() {
                       {/* Every risk about this person lives in this one box, right under the name. */}
                       {((stakes && c.tier !== "stable") || c.safetyNote) && (
                         <div className="mt-5">
-                          <RiskBox title={stakes || "Safety note"} time={stakes ? c.due : null} note={c.safetyNote ? ["Safety note", c.safetyNote] : null}>
-                            {stakes && <p><b>{STAKES_CONSEQUENCE[stakes](c.first)}.</b> {c.issue}.</p>}
+                          <RiskBox title={stakes || "Safety note"} time={stakes ? c.due : null} note={c.safetyNote}>
+                            {stakes && <p><b>{RISK_REASON[c.issue]}</b></p>}
                             {survivorMarked(c) && <SurvivorMarker />}
                           </RiskBox>
                         </div>
