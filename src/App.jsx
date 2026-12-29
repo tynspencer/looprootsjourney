@@ -163,6 +163,7 @@ const HOME_CSS = String.raw`
 
 /* Drafts: the line under the Contact boxes, and the one toast with a button */
 .lt-draft{display:flex;height:44px;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-8px}
+.lt-draft>span:first-child{display:flex}
 .lt-draft-on{display:inline-flex;align-items:center;gap:8px;color:#4C4A45;font-size:15px;line-height:21px;font-weight:500}
 .lt-draft-on svg{width:16px;height:16px;flex-shrink:0;color:#5E5C57}
 .lt-discard{display:inline-flex;height:44px;align-items:center;margin-right:-10px;padding:0 10px;border-radius:8px;color:#343434;font-size:15px;line-height:21px;font-weight:600}
@@ -1584,10 +1585,11 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
     el.scrollTop = el.scrollHeight;
     showWhole(el);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
-  /* The first words of a new draft bring "Draft saved" into view too. */
+  /* The first words typed bring "Draft saved" into view too. */
+  const typed = !!(mode === "Log" ? logNote : body).trim();
   useEffect(() => {
     if (drafted && document.activeElement?.tagName === "TEXTAREA") showWhole(document.activeElement);
-  }, [drafted]);
+  }, [drafted, typed]);
   const toObj = recipients.find((r) => r.id === to);
   const blocked = !toObj?.allowed;
   const textOnly = toObj?.id === "client" && /text only/i.test(client.contactPref || "");
