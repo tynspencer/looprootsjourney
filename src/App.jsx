@@ -422,6 +422,7 @@ button.lt-discard:active{background:#ECE8DB}
 .lt-up-name{color:#343434;font-weight:650}
 .lt-up-time{color:#4F4D48;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lt-up-issue{color:#3F3D39;font-weight:550}
+.lt-up-issue[data-risk]{color:#8F2A17;font-weight:700}
 }
 
 /* Touch screens have no hover, so a tapped row or tab shouldn't stay tinted */
@@ -2758,7 +2759,7 @@ function IntakePage({ it, onBack, onAccept, onRoute }) {
       </div>
       {(it.stakes || it.safetyNote) && (
         <RiskBox title={it.stakes || "Safety note"} note={it.safetyNote}>
-          {it.stakes && <p><b>Reach out {/text only/i.test(it.contactPref || "") ? "by text only " : ""}within {hours}&nbsp;hours</b></p>}
+          {it.stakes && <p><b>Reach out {/text only/i.test(it.contactPref || "") ? "by text " : ""}within {hours}&nbsp;hours</b></p>}
         </RiskBox>
       )}
       <section className="lt-sec"><h2>Needs</h2><ul>{it.needs.map((n) => <li key={n}>{n}</li>)}</ul></section>
@@ -3049,7 +3050,7 @@ export default function App() {
   );
   const counts = useMemo(() => ({ urgent: byTab.urgent.length, week: byTab.week.length, stable: byTab.stable.length }), [byTab]);
   const filtered = useMemo(() => byTab[tab].filter((c) => matchesFilter(c, filter)), [byTab, tab, filter]);
-  const upNext = useMemo(() => [...byTab.week].sort((a, b) => a.sort - b.sort || (stakesOf(a) ? 0 : 1) - (stakesOf(b) ? 0 : 1)).slice(0, 5), [byTab]);
+  const upNext = useMemo(() => [...byTab.week].sort(riskFirst((a, b) => a.sort - b.sort)).slice(0, 5), [byTab]);
   const rowNote = (c) => (sortMode === "contact" && c.tier !== "stable" ? fmtAgo(lastContactH(c)) : undefined);
   const flagCounts = useMemo(() => {
     const o = {};
@@ -3485,7 +3486,7 @@ export default function App() {
                           <li key={c.code}>
                             <button type="button" className="lt-up lt-ring" data-up-next={c.code} onClick={() => openClient(c.code)}>
                               <span><span className="lt-up-name">{shortName(c)}</span><span className="lt-up-time">{c.due}</span></span>
-                              <span className="lt-up-issue">{stakesOf(c) || c.issue}</span>
+                              <span className="lt-up-issue" data-risk={stakesOf(c) ? "" : undefined}>{stakesOf(c) || c.issue}</span>
                             </button>
                           </li>
                         ))}
