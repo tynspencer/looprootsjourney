@@ -1438,7 +1438,7 @@ function Drawer({ title, subtitle, icon: Icon, onClose, children, footer }) {
           </div>
           <button onClick={onClose} aria-label="Close" className="rounded p-1 text-[#6B665C] hover:bg-[#F0EEE8] hover:text-[#343434]"><X className="h-5 w-5" /></button>
         </header>
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div data-panel-body className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
         <footer className="flex items-center justify-end gap-2 border-t border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] px-6 py-4">{footer}</footer>
       </aside>
     </div>
@@ -1531,6 +1531,14 @@ function contactTemplates(client, name, toCircle) {
   return { ...set, "Check-in": `Hi ${n}, checking in on how this week is going. Reply whenever you can.` };
 }
 
+/* Scrolls the Contact panel just enough to show the whole box and the line under it. */
+function showWhole(box) {
+  const panel = box.closest("[data-panel-body]");
+  if (!panel) return;
+  const gap = box.parentElement.getBoundingClientRect().bottom + 12 - panel.getBoundingClientRect().bottom;
+  if (gap > 0) panel.scrollTop += gap;
+}
+
 function DraftLine({ on, onDiscard }) {
   return (
     <div className="lt-draft">
@@ -1574,7 +1582,12 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
     el.focus();
     el.setSelectionRange(el.value.length, el.value.length);
     el.scrollTop = el.scrollHeight;
+    showWhole(el);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  /* The first words of a new draft bring "Draft saved" into view too. */
+  useEffect(() => {
+    if (drafted && document.activeElement?.tagName === "TEXTAREA") showWhole(document.activeElement);
+  }, [drafted]);
   const toObj = recipients.find((r) => r.id === to);
   const blocked = !toObj?.allowed;
   const textOnly = toObj?.id === "client" && /text only/i.test(client.contactPref || "");
