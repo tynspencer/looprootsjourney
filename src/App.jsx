@@ -2749,8 +2749,8 @@ function IntakePage({ it, onBack, onAccept, onRoute }) {
         </div>
       </div>
       {(it.stakes || it.safetyNote) && (
-        <RiskBox title={it.stakes || "Safety note"} time={hours ? `${hours}h to reach out` : null} note={it.safetyNote ? [it.contactPref || "Safety note", it.safetyNote] : null}>
-          {it.stakes && <p><b>{STAKES_CONSEQUENCE[it.stakes](it.first)}.</b></p>}
+        <RiskBox title={it.stakes || "Safety note"} note={it.safetyNote ? [it.contactPref || "Safety note", it.safetyNote] : null}>
+          {it.stakes && <p><b>{STAKES_CONSEQUENCE[it.stakes](it.first)}.</b> Reach out within {hours}&nbsp;hours.</p>}
         </RiskBox>
       )}
       <section className="lt-sec"><h2>Needs</h2><ul>{it.needs.map((n) => <li key={n}>{n}</li>)}</ul></section>
@@ -3562,7 +3562,7 @@ export default function App() {
                     <div className="mt-6 flex flex-wrap items-center gap-2 sm:pl-[120px]">
                       {c.legal ? (
                         <span title={`A LoopLegal attorney is assigned for ${(c.legalReason || "a legal matter").toLowerCase()}. The Foundation pays, ${c.first} doesn’t.`} className="inline-flex items-center gap-1.5 rounded-[14px] border border-[#003E07]/20 bg-[#E8F1E6] px-3 py-1 text-xs font-semibold text-[#003E07]">
-                          <Scale className="h-4 w-4" /> LoopLegal counsel&nbsp;- {c.legalReason || "Legal matter"}&nbsp;- Covered by the Foundation
+                          <Scale className="h-4 w-4 shrink-0" /> LoopLegal counsel&nbsp;- {c.legalReason || "Legal matter"}&nbsp;- Covered by the Foundation
                         </span>
                       ) : st.legalReferral ? (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(52,52,52,0.22)] bg-white px-3 py-1 text-xs font-semibold text-[#4A4742]">
