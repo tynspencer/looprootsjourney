@@ -1,9 +1,9 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "looprootsjourney.vercel.app" }],
-      "destination": "https://porchlight-cm.vercel.app/:path*",
+      "destination": "https://porchlight-cm.vercel.app/$1",
       "permanent": false
     }
   ]
