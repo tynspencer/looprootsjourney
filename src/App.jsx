@@ -1100,7 +1100,12 @@ function CaseTop({ children }) {
     check();
     const ro = new ResizeObserver(check);
     ro.observe(el.parentElement);
-    return () => ro.disconnect();
+    // Text is first measured in a fallback font; check again once the real fonts arrive.
+    const fonts = document.fonts;
+    let live = true;
+    fonts?.ready.then(() => live && check());
+    fonts?.addEventListener?.("loadingdone", check);
+    return () => { live = false; ro.disconnect(); fonts?.removeEventListener?.("loadingdone", check); };
   });
   return <div ref={ref} className="lt-case-top mt-5" data-wide={wide || undefined}>{children}</div>;
 }
