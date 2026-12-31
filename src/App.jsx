@@ -439,7 +439,7 @@ const GlobalStyles = () => (
   <style>{`
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&family=Playfair+Display:wght@600;700&display=swap');
 .font-ui{font-family:'Montserrat',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:550}
-.font-display{font-family:'Playfair Display',Georgia,serif} /* LoopRoots wordmark only */
+.font-display{font-family:'Playfair Display',Georgia,serif} /* wordmark only */
 .lr-h1{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.01em}
 .lr-h2{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:19px;line-height:26px;font-weight:700}
 .lr-h3{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:22px;font-weight:650}
@@ -470,16 +470,16 @@ h1,h2,h3,.lr-h1,.lr-h2,.lr-h3{text-wrap:balance}p,li{text-wrap:pretty}
 );
 
 /* ------------------------------------------------------------------ */
-/*  LoopRoots Journey taxonomy: 16 programs in 6 areas (pillar in code)*/
+/*  Program taxonomy: 16 programs in 6 areas (pillar in code)*/
 /* ------------------------------------------------------------------ */
 
 const PILLARS = [
-  { id: "housing", name: "Housing & Shelter", short: "Housing", Icon: Home, programs: ["LoopHousing", "LoopHome", "Emergency Housing"] },
-  { id: "transit", name: "Transit & Mobility", short: "Transit", Icon: Bus, programs: ["LoopRides", "Emergency Flight Assistance"] },
-  { id: "food", name: "Food & Essentials", short: "Food", Icon: ShoppingBasket, programs: ["LoopFoods", "Hygiene Bank"] },
-  { id: "legal", name: "Legal & Survivor Advocacy", short: "Legal", Icon: Scale, programs: ["LoopLegal", "Survivor Services"] },
-  { id: "wellness", name: "Wellness, Family & Youth", short: "Wellness", Icon: HeartHandshake, programs: ["LoopTalk", "Family Support Network", "Youth Services", "Tickets for Kids"] },
-  { id: "education", name: "Education & Stipends", short: "Education", Icon: GraduationCap, programs: ["LoopAcademy", "LoopConnect Wallet", "Journey"] },
+  { id: "housing", name: "Housing & Shelter", short: "Housing", Icon: Home, programs: ["Housing Support", "Home Setup", "Emergency Housing"] },
+  { id: "transit", name: "Transit & Mobility", short: "Transit", Icon: Bus, programs: ["Rides", "Emergency Flight Assistance"] },
+  { id: "food", name: "Food & Essentials", short: "Food", Icon: ShoppingBasket, programs: ["Food Pantry", "Hygiene Bank"] },
+  { id: "legal", name: "Legal & Survivor Advocacy", short: "Legal", Icon: Scale, programs: ["Legal Aid", "Survivor Services"] },
+  { id: "wellness", name: "Wellness, Family & Youth", short: "Wellness", Icon: HeartHandshake, programs: ["Peer Support", "Family Support Network", "Youth Services", "Tickets for Kids"] },
+  { id: "education", name: "Education & Stipends", short: "Education", Icon: GraduationCap, programs: ["Job Training", "Stipend Wallet", "Reentry Plan"] },
 ];
 const PILLAR_BY_ID = Object.fromEntries(PILLARS.map((p) => [p.id, p]));
 const AREA_ORDER = ["housing", "transit", "legal", "wellness", "food", "education"];
@@ -594,9 +594,9 @@ const D = 24 * H;
 const SEED_ACTIVE = [
   {
     code: "CC88Q", first: "Terrence", last: "Brooks", tier: "critical", issue: "Housing lapse", due: "3d overdue", sort: -72,
-    pillar: "housing", program: "Emergency Housing", programs: ["Emergency Housing", "LoopHousing", "LoopFoods"],
+    pillar: "housing", program: "Emergency Housing", programs: ["Emergency Housing", "Housing Support", "Food Pantry"],
     enrolled: "Jan 2026", legal: true, legalReason: "Lease and voucher dispute", contactPref: "Call", releaseVerified: true,
-    nextStep: "Call LoopHousing about a voucher extension, then reach Terrence by phone or text.",
+    nextStep: "Call Housing Support about a voucher extension, then reach Terrence by phone or text.",
     support: [{ name: "Gloria Brooks", rel: "Sister", scope: ["Housing"], phone: "(404) 555-0147" }],
     timeline: [
       { ago: 50 * H, type: "contact", title: "Phone call: No answer", body: "Left a voicemail about the voucher renewal paperwork.", author: ME.name },
@@ -605,7 +605,7 @@ const SEED_ACTIVE = [
   },
   {
     code: "BX21P", first: "Marisol", last: "Rivera", tier: "high", issue: "Missed check-in", due: "2d overdue", sort: -48,
-    pillar: "wellness", program: "LoopTalk", programs: ["LoopTalk", "Family Support Network", "Journey"],
+    pillar: "wellness", program: "Peer Support", programs: ["Peer Support", "Family Support Network", "Reentry Plan"],
     enrolled: "Feb 2026", legal: false, contactPref: "Text", releaseVerified: true,
     nextStep: "Try a text first. Marisol responds faster to SMS than calls.",
     support: [
@@ -613,29 +613,29 @@ const SEED_ACTIVE = [
       { name: "Ana Rivera", rel: "Daughter (adult)", scope: ["Family visits"], phone: "(678) 555-0133" },
     ],
     timeline: [
-      { ago: 2 * D, type: "system", title: "Weekly LoopTalk check-in missed", body: "No session logged for the scheduled Monday check-in.", author: "System" },
+      { ago: 2 * D, type: "system", title: "Weekly Peer Support check-in missed", body: "No session logged for the scheduled Monday check-in.", author: "System" },
       { ago: 9 * D, type: "contact", title: "Video: Reached", body: "Good session. Marisol started a new shift schedule and wants evening check-ins.", author: ME.name },
     ],
   },
   {
     code: "AF39K", first: "Aaliyah", last: "Rae", tier: "elevated", issue: "Court date tomorrow", due: "12h left", sort: 12,
-    pillar: "legal", program: "LoopLegal", programs: ["LoopLegal", "LoopRides", "Journey", "LoopTalk"],
+    pillar: "legal", program: "Legal Aid", programs: ["Legal Aid", "Rides", "Reentry Plan", "Peer Support"],
     enrolled: "Mar 2026", legal: true, legalReason: "Court case", contactPref: "Text", releaseVerified: false,
-    nextStep: "Send the court reminder tonight and confirm the LoopRides pickup for 8:15 AM.",
+    nextStep: "Send the court reminder tonight and confirm the Rides pickup for 8:15 AM.",
     support: [
       { name: "Denise Rae", rel: "Mother", scope: ["Court dates", "Housing"], phone: "(404) 555-0182" },
       { name: "Marcus Bell", rel: "Mentor, Family Support Network", scope: ["Check-ins"], phone: "(470) 555-0119" },
     ],
     timeline: [
-      { ago: 18 * H, type: "legal", title: "LoopLegal confirmed hearing", body: "Counsel (A. Whitmore) will meet Aaliyah at the courthouse 30 minutes before the hearing.", author: "LoopLegal" },
-      { ago: 26 * H, type: "contact", title: "Phone call: Reached", body: "Confirmed the LoopRides pickup for the hearing. Aaliyah asked for a reminder text the night before.", author: ME.name },
-      { ago: 4 * D, type: "message", title: "SMS to Aaliyah Rae", body: "Your November stipend has loaded in Journey.", author: ME.name },
-      { ago: 240 * D, type: "system", title: "Enrolled", body: "Enrolled in LoopLegal, LoopRides, Journey and LoopTalk.", author: "Intake" },
+      { ago: 18 * H, type: "legal", title: "Legal Aid confirmed hearing", body: "Counsel (A. Whitmore) will meet Aaliyah at the courthouse 30 minutes before the hearing.", author: "Legal Aid" },
+      { ago: 26 * H, type: "contact", title: "Phone call: Reached", body: "Confirmed the Rides pickup for the hearing. Aaliyah asked for a reminder text the night before.", author: ME.name },
+      { ago: 4 * D, type: "message", title: "SMS to Aaliyah Rae", body: "Your November stipend has loaded in the client app.", author: ME.name },
+      { ago: 240 * D, type: "system", title: "Enrolled", body: "Enrolled in Legal Aid, Rides, Reentry Plan and Peer Support.", author: "Intake" },
     ],
   },
   {
     code: "FL72M", first: "Darnell", last: "Okafor", tier: "elevated", issue: "Flight unconfirmed", due: "20h left", sort: 20,
-    pillar: "transit", program: "Emergency Flight Assistance", programs: ["Emergency Flight Assistance", "LoopRides"],
+    pillar: "transit", program: "Emergency Flight Assistance", programs: ["Emergency Flight Assistance", "Rides"],
     enrolled: "Aug 2026", legal: false, contactPref: "Call", releaseVerified: false,
     nextStep: "Confirm the itinerary with the travel desk and share it with Darnell.",
     support: [{ name: "Grace Okafor", rel: "Aunt", scope: ["Travel"], phone: "(770) 555-0164" }],
@@ -644,18 +644,18 @@ const SEED_ACTIVE = [
     ],
   },
   {
-    code: "GT55H", first: "Jasmine", last: "Ortiz", tier: "week", issue: "Journey stipend reload", due: "3d left", sort: 72,
-    pillar: "education", program: "Journey", programs: ["Journey", "LoopAcademy"], enrolled: "Apr 2026", legal: false, releaseVerified: true,
+    code: "GT55H", first: "Jasmine", last: "Ortiz", tier: "week", issue: "Stipend reload", due: "3d left", sort: 72,
+    pillar: "education", program: "Reentry Plan", programs: ["Reentry Plan", "Job Training"], enrolled: "Apr 2026", legal: false, releaseVerified: true,
     support: [{ name: "Luis Ortiz", rel: "Brother", scope: ["Stipends"], phone: "(404) 555-0108" }],
   },
   {
     code: "DD10R", first: "Kevin", last: "Adams", tier: "week", issue: "Benefits renewal", due: "4d left", sort: 96,
-    pillar: "education", program: "LoopConnect Wallet", programs: ["LoopConnect Wallet", "LoopFoods"], enrolled: "May 2026", legal: false, releaseVerified: true,
+    pillar: "education", program: "Stipend Wallet", programs: ["Stipend Wallet", "Food Pantry"], enrolled: "May 2026", legal: false, releaseVerified: true,
     support: [{ name: "Tanya Adams", rel: "Spouse", scope: ["Benefits"], phone: "(678) 555-0151" }],
   },
   {
     code: "RW08T", first: "Ray", last: "Whitfield", tier: "week", issue: "Ride to job interview", due: "2d left", sort: 48,
-    pillar: "transit", program: "LoopRides", programs: ["LoopRides", "LoopAcademy"], enrolled: "Jun 2026", legal: false, releaseVerified: true,
+    pillar: "transit", program: "Rides", programs: ["Rides", "Job Training"], enrolled: "Jun 2026", legal: false, releaseVerified: true,
     support: [],
   },
   {
@@ -665,43 +665,43 @@ const SEED_ACTIVE = [
   },
   {
     code: "EE44S", first: "Linh", last: "Nguyen", tier: "week", issue: "Plan review due", due: "6d left", sort: 144,
-    pillar: "wellness", program: "Family Support Network", programs: ["Family Support Network", "LoopTalk"], enrolled: "Mar 2026", legal: false, releaseVerified: false,
+    pillar: "wellness", program: "Family Support Network", programs: ["Family Support Network", "Peer Support"], enrolled: "Mar 2026", legal: false, releaseVerified: false,
     support: [{ name: "Bao Nguyen", rel: "Mother", scope: ["Plan reviews"], phone: "(404) 555-0126" }],
   },
   {
     code: "HY17D", first: "Danielle", last: "Simmons", tier: "week", issue: "Hygiene kit pickup", due: "1d left", sort: 24,
-    pillar: "food", program: "Hygiene Bank", programs: ["Hygiene Bank", "LoopFoods"], enrolled: "Sep 2026", legal: false, releaseVerified: true,
+    pillar: "food", program: "Hygiene Bank", programs: ["Hygiene Bank", "Food Pantry"], enrolled: "Sep 2026", legal: false, releaseVerified: true,
     support: [],
   },
   {
     code: "SV27X", first: "Keisha", last: "Lawson", tier: "week", issue: "Protective order renewal", due: "2d left", sort: 48,
-    pillar: "legal", program: "Survivor Services", programs: ["Survivor Services", "LoopLegal", "Emergency Housing"],
+    pillar: "legal", program: "Survivor Services", programs: ["Survivor Services", "Legal Aid", "Emergency Housing"],
     enrolled: "Oct 2026", legal: true, legalReason: "Protective order", contactPref: "Text only", releaseVerified: true,
     safetyNote: "Use the safe address on file. Never name the protective order in a message.",
     nextStep: "Confirm counsel has the renewal filed and that Keisha’s safe address is still current.",
     support: [{ name: "Tamara Lawson", rel: "Sister", scope: ["Safety check-ins"], phone: "(404) 555-0171" }],
     timeline: [
-      { ago: 20 * H, type: "legal", title: "Renewal hearing scheduled", body: "Temporary protective order expires in 2 days. Counsel is preparing the renewal.", author: "LoopLegal" },
+      { ago: 20 * H, type: "legal", title: "Renewal hearing scheduled", body: "Temporary protective order expires in 2 days. Counsel is preparing the renewal.", author: "Legal Aid" },
       { ago: 6 * D, type: "contact", title: "In person: Reached", body: "Safety plan reviewed. Keisha prefers contact by text only.", author: ME.name },
     ],
   },
   {
     code: "HR52P", first: "Andre", last: "Hughes", tier: "week", issue: "Lease renewal", due: "5d left", sort: 120,
-    pillar: "housing", program: "LoopHousing", programs: ["LoopHousing", "LoopFoods"], enrolled: "Jun 2026", legal: false, releaseVerified: true,
+    pillar: "housing", program: "Housing Support", programs: ["Housing Support", "Food Pantry"], enrolled: "Jun 2026", legal: false, releaseVerified: true,
     nextStep: "Gather pay stubs for the landlord before Monday.",
     support: [],
   },
   {
     code: "9T2VS", first: "Brian", last: "Samwell", tier: "stable", issue: "On track", due: "1w ago", sort: 7 * 24,
-    pillar: "housing", program: "LoopHome", programs: ["LoopHome", "LoopAcademy"], enrolled: "Dec 2025", legal: false, releaseVerified: true,
+    pillar: "housing", program: "Home Setup", programs: ["Home Setup", "Job Training"], enrolled: "Dec 2025", legal: false, releaseVerified: true,
     support: [{ name: "Carla Samwell", rel: "Wife", scope: ["Housing"], phone: "(770) 555-0102" }],
   },
 ];
 
 const SEED_INTAKES = [
-  { code: "NH62W", first: "Nathaniel", last: "Holloway", source: "Fulton County reentry referral", pillar: "housing", program: "LoopHousing", received: "Today, 7:58 AM", stakes: "Housing at risk", needs: ["Transitional housing", "ID replacement"], notes: "Released last week. Staying with a cousin through Friday and needs a placement after that." },
+  { code: "NH62W", first: "Nathaniel", last: "Holloway", source: "Fulton County reentry referral", pillar: "housing", program: "Housing Support", received: "Today, 7:58 AM", stakes: "Housing at risk", needs: ["Transitional housing", "ID replacement"], notes: "Released last week. Staying with a cousin through Friday and needs a placement after that." },
   { code: "EM19J", first: "Elena", last: "Mendez", source: "Survivor Services partner referral", pillar: "legal", program: "Survivor Services", received: "Yesterday, 4:12 PM", stakes: "Safety at risk", contactPref: "Text only", safetyNote: "Don’t mention the referral source in any message.", needs: ["Protective order support", "Safe housing"], notes: "Referred by a partner advocate." },
-  { code: "QJ40R", first: "Quincy", last: "Jefferson", source: "Self-referral through the Journey app", pillar: "transit", program: "LoopRides", received: "Yesterday, 11:30 AM", contactPref: "Text", needs: ["Rides to work", "Groceries"], notes: "Started a warehouse job with early shifts and has no transit before 6 AM." },
+  { code: "QJ40R", first: "Quincy", last: "Jefferson", source: "Self-referral through the client app", pillar: "transit", program: "Rides", received: "Yesterday, 11:30 AM", contactPref: "Text", needs: ["Rides to work", "Groceries"], notes: "Started a warehouse job with early shifts and has no transit before 6 AM." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -735,29 +735,29 @@ const RUSH_ISSUES = {
   food: ["Pantry pickup missed", "Urgent hygiene request"],
   legal: ["Court date tomorrow", "Protective order hearing", "Counsel unreachable"],
   wellness: ["Missed check-in", "Family visit conflict", "Youth enrollment lapsed"],
-  education: ["Stipend payment failed", "Journey stipend frozen", "Attendance drop"],
+  education: ["Stipend payment failed", "Stipend frozen", "Attendance drop"],
 };
 const FUTURE_ISSUES = new Set(["Court date tomorrow", "Protective order hearing", "Flight unconfirmed", "Shelter bed expiring"]);
 const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789";
 
 /* Each generated flag gets a timeline event and a next step that match it. */
 const ISSUE_COPY = {
-  "Housing lapse": { type: "system", title: "Housing voucher lapsed", body: (c) => `${c.first}’s voucher reached its end date without a renewal on file.`, next: (c) => `Call LoopHousing about an extension and reach ${c.first} today.` },
-  "Eviction notice": { type: "system", title: "Eviction notice received", body: (c) => `${c.first}’s landlord served an eviction notice.`, next: (c) => `Book a LoopLegal eviction defense consult and confirm ${c.first}’s rental assistance status.` },
+  "Housing lapse": { type: "system", title: "Housing voucher lapsed", body: (c) => `${c.first}’s voucher reached its end date without a renewal on file.`, next: (c) => `Call Housing Support about an extension and reach ${c.first} today.` },
+  "Eviction notice": { type: "system", title: "Eviction notice received", body: (c) => `${c.first}’s landlord served an eviction notice.`, next: (c) => `Book a Legal Aid eviction defense consult and confirm ${c.first}’s rental assistance status.` },
   "Shelter bed expiring": { type: "system", title: "Shelter bed expiring", body: (c) => `${c.first}’s shelter stay is ending and no placement is lined up.`, next: () => "Ask the shelter for an extension and line up Emergency Housing as a backup." },
-  "Ride no-show": { type: "system", title: "LoopRides pickup missed", body: (c) => `The driver arrived but ${c.first} wasn’t at the pickup point.`, next: (c) => `Reschedule the ride and confirm the pickup spot with ${c.first} by text.` },
+  "Ride no-show": { type: "system", title: "Rides pickup missed", body: (c) => `The driver arrived but ${c.first} wasn’t at the pickup point.`, next: (c) => `Reschedule the ride and confirm the pickup spot with ${c.first} by text.` },
   "Flight unconfirmed": { type: "system", title: "Flight request pending", body: () => "The travel desk hasn’t confirmed the itinerary yet.", next: (c) => `Confirm the itinerary with the travel desk and share it with ${c.first}.` },
-  "Pantry pickup missed": { type: "system", title: "LoopFoods pickup missed", body: (c) => `${c.first}’s scheduled pantry box wasn’t collected.`, next: () => "Offer delivery or a new pickup window." },
+  "Pantry pickup missed": { type: "system", title: "Food Pantry pickup missed", body: (c) => `${c.first}’s scheduled pantry box wasn’t collected.`, next: () => "Offer delivery or a new pickup window." },
   "Urgent hygiene request": { type: "system", title: "Hygiene Bank request", body: (c) => `${c.first} asked for an urgent hygiene kit.`, next: (c) => `Confirm the nearest pickup site and hours with ${c.first}.` },
-  "Court date tomorrow": { type: "legal", title: "Hearing scheduled", body: () => "LoopLegal confirmed the court date.", next: (c) => `Send ${c.first} a reminder tonight and confirm a LoopRides pickup.` },
+  "Court date tomorrow": { type: "legal", title: "Hearing scheduled", body: () => "Legal Aid confirmed the court date.", next: (c) => `Send ${c.first} a reminder tonight and confirm a Rides pickup.` },
   "Protective order hearing": { type: "legal", title: "Protective order hearing set", body: () => "Counsel is preparing the filing.", next: (c) => `Confirm counsel has the filing ready and that ${c.first}’s safe address is current.` },
-  "Counsel unreachable": { type: "legal", title: "Counsel couldn’t reach client", body: (c) => `LoopLegal tried ${c.first} twice with no answer.`, next: (c) => `Get a current number from ${c.first} and pass it to counsel.` },
-  "Missed check-in": { type: "system", title: "Weekly check-in missed", body: () => "No LoopTalk session was logged for the scheduled check-in.", next: (c) => `Text ${c.first} first, then call if there’s no reply by end of day.` },
+  "Counsel unreachable": { type: "legal", title: "Counsel couldn’t reach client", body: (c) => `Legal Aid tried ${c.first} twice with no answer.`, next: (c) => `Get a current number from ${c.first} and pass it to counsel.` },
+  "Missed check-in": { type: "system", title: "Weekly check-in missed", body: () => "No Peer Support session was logged for the scheduled check-in.", next: (c) => `Text ${c.first} first, then call if there’s no reply by end of day.` },
   "Family visit conflict": { type: "system", title: "Family visit conflict", body: (c) => `${c.first}’s visit time overlaps with a work shift.`, next: () => "Find a new visit time with the Family Support Network." },
   "Youth enrollment lapsed": { type: "system", title: "Youth Services enrollment lapsed", body: () => "The re-enrollment form wasn’t received.", next: (c) => `Send the re-enrollment form and offer to fill it out with ${c.first}.` },
-  "Stipend payment failed": { type: "system", title: "Stipend payment failed", body: () => "The LoopConnect Wallet transfer was declined.", next: (c) => `Check account details with ${c.first} and resend the stipend.` },
-  "Journey stipend frozen": { type: "system", title: "Journey stipend frozen", body: () => "The stipend paused after a verification flag.", next: (c) => `Clear the verification flag and confirm ${c.first}’s stipend reloads.` },
-  "Attendance drop": { type: "system", title: "LoopAcademy attendance dropped", body: (c) => `${c.first} missed three sessions in two weeks.`, next: (c) => `Ask ${c.first} about schedule or transport conflicts.` },
+  "Stipend payment failed": { type: "system", title: "Stipend payment failed", body: () => "The Stipend Wallet transfer was declined.", next: (c) => `Check account details with ${c.first} and resend the stipend.` },
+  "Stipend frozen": { type: "system", title: "Stipend frozen", body: () => "The stipend paused after a verification flag.", next: (c) => `Clear the verification flag and confirm ${c.first}’s stipend reloads.` },
+  "Attendance drop": { type: "system", title: "Job Training attendance dropped", body: (c) => `${c.first} missed three sessions in two weeks.`, next: (c) => `Ask ${c.first} about schedule or transport conflicts.` },
 };
 
 // Names and codes stay unique across seeded, stable and rush clients.
@@ -801,7 +801,7 @@ function makeGenerated(count, seed, kind) {
     const dueDay = new Date(Date.now() + sort * 3600000).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
     const timeline = copy
       ? [
-          { ago: flaggedAgo, type: copy.type, title: copy.title, body: `${copy.body(who)} ${sort < 0 ? "The deadline passed with no action logged." : `Due ${dueDay}.`}`, author: copy.type === "legal" ? "LoopLegal" : "System" },
+          { ago: flaggedAgo, type: copy.type, title: copy.title, body: `${copy.body(who)} ${sort < 0 ? "The deadline passed with no action logged." : `Due ${dueDay}.`}`, author: copy.type === "legal" ? "Legal Aid" : "System" },
           { ago: flaggedAgo + 2 * D, type: "contact", title: "Phone call: Reached", body: `Routine check-in. ${first} said things were steady and had no open requests.`, author: ME.name },
           { ago: 90 * D, type: "system", title: "Enrolled", body: `Enrolled in ${programs.join(", ")}.`, author: "Intake" },
         ]
@@ -1430,7 +1430,7 @@ function FilterPanel({ tab, list, value, onApply, onClose }) {
             value={q}
             onChange={(e) => type(e.target.value)}
             onKeyDown={onSearchKey}
-            placeholder="Search programs, like LoopRides…"
+            placeholder="Search programs, like Rides…"
           />
         </div>
         <div id="lt-plist" ref={plistRef} role="listbox" aria-label="Programs" className="lt-plist">
@@ -1539,7 +1539,7 @@ function OfflineNote() {
 const CHANNELS = [
   { id: "SMS", hint: "Text message to their phone" },
   { id: "Email", hint: "Sent to the email on file" },
-  { id: "Portal", hint: "Shows up in their Journey app" },
+  { id: "Portal", hint: "Shows up in their client app" },
 ];
 
 /* Message starters match what the person is dealing with. Survivor cases never name the order or the source. */
@@ -1547,7 +1547,7 @@ function contactTemplates(client, name, toCircle) {
   const n = name || client.first;
   if (toCircle) {
     return {
-      "General update": `Hi ${n}, this is ${ME.name} from LoopRoots with an update ${client.first} asked us to share. Do you have a few minutes today?`,
+      "General update": `Hi ${n}, this is ${ME.name} from the reentry program with an update ${client.first} asked us to share. Do you have a few minutes today?`,
       "Ask for help": `Hi ${n}, ${client.first} could use a hand this week. Could you reach out to them when you have a moment?`,
     };
   }
@@ -1562,27 +1562,27 @@ function contactTemplates(client, name, toCircle) {
     housing: {
       "Where are you staying": `Hi ${n}, checking on your housing. Can you reply with where you’re staying tonight so I can help line up next steps?`,
       "Documents needed": `Hi ${n}, to keep your housing moving I need your ID and the letter from the housing office. A photo by text works.`,
-      Appointment: `Hi ${n}, your housing appointment is coming up. Reply if a LoopRides pickup would help.`,
+      Appointment: `Hi ${n}, your housing appointment is coming up. Reply if a Rides pickup would help.`,
     },
     legal: {
       "Court reminder": `Hi ${n}, your court date is coming up. Reply if you need a ride or want to go over what to bring.`,
-      "Counsel update": `Hi ${n}, your LoopLegal attorney has an update and would like to talk. What time works for you?`,
+      "Counsel update": `Hi ${n}, your Legal Aid attorney has an update and would like to talk. What time works for you?`,
     },
     transit: {
-      "Ride confirmed": `Hi ${n}, your LoopRides pickup is confirmed. The driver will text when they’re 10 minutes out.`,
-      "Book a ride": `Hi ${n}, what day and time do you need a ride? I’ll set it up through LoopRides.`,
+      "Ride confirmed": `Hi ${n}, your Rides pickup is confirmed. The driver will text when they’re 10 minutes out.`,
+      "Book a ride": `Hi ${n}, what day and time do you need a ride? I’ll set it up through Rides.`,
     },
     food: {
-      "Pickup ready": `Hi ${n}, your LoopFoods order is ready. Reply if you need it delivered instead.`,
+      "Pickup ready": `Hi ${n}, your Food Pantry order is ready. Reply if you need it delivered instead.`,
       "Hygiene kit": `Hi ${n}, a Hygiene Bank kit is set aside for you. When can you grab it?`,
     },
     wellness: {
-      "Session reminder": `Hi ${n}, a reminder about your LoopTalk session. Reply if you need to move it.`,
+      "Session reminder": `Hi ${n}, a reminder about your Peer Support session. Reply if you need to move it.`,
       "Family check": `Hi ${n}, how are things at home this week? I’m here if anything comes up.`,
     },
     education: {
-      "Stipend update": `Hi ${n}, your stipend for this period went out. It should show in your LoopConnect Wallet within 2 business days.`,
-      "Class reminder": `Hi ${n}, your LoopAcademy class starts soon. Reply if you need a ride or a laptop.`,
+      "Stipend update": `Hi ${n}, your stipend for this period went out. It should show in your Stipend Wallet within 2 business days.`,
+      "Class reminder": `Hi ${n}, your Job Training class starts soon. Reply if you need a ride or a laptop.`,
     },
   };
   const set = { ...(byPillar[client.pillar] || {}) };
@@ -1924,7 +1924,7 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
         <div className="mt-3 rounded-md border border-[rgba(52,52,52,0.12)] p-3 lr-rise">
           <label className="flex items-start gap-2 text-sm text-[#343434]">
             <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#003E07]" />
-            I reviewed the signed release and waiver on file (Form LR-7, signed by {client.first}) and it covers the scopes listed below.
+            I reviewed the signed release and waiver on file (Form R-7, signed by {client.first}) and it covers the scopes listed below.
           </label>
           <div className="mt-3 flex justify-end gap-2">
             <Btn variant="ghost" className="px-2.5 py-1.5" onClick={() => setConfirming(false)}>Cancel</Btn>
@@ -1942,7 +1942,7 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
       {client.support.length === 0 ? (
         <div className="mt-4 rounded-md border border-dashed border-[rgba(52,52,52,0.22)] px-3 py-3 text-sm text-[#4A4742]">
           <p className="text-sm font-semibold text-[#343434]">No one authorized yet</p>
-          <p className="mt-0.5">{client.first} can add people from the Journey app. Each person needs a signed release (Form LR-7) before we share anything.</p>
+          <p className="mt-0.5">{client.first} can add people from the client app. Each person needs a signed release (Form R-7) before we share anything.</p>
         </div>
       ) : (
         <ul className="mt-4 divide-y divide-[rgba(52,52,52,0.08)]">
@@ -2305,7 +2305,7 @@ const DS_TYPE = [
   { token: "H1", cls: "lr-h1 text-[#003E07]", spec: "Montserrat, 26/34, Bold, −0.01em", use: "Page headers, client names", sample: "Aaliyah Rae" },
   { token: "H2", cls: "lr-h2 text-[#343434]", spec: "Montserrat, 19/26, Bold", use: "Section and drawer headers", sample: "Activity timeline" },
   { token: "H3", cls: "lr-h3 text-[#343434]", spec: "Montserrat, 16/22, 650", use: "Card titles, names in lists", sample: "Support circle" },
-  { token: "B1", cls: "lr-b1 text-[#343434]", spec: "Montserrat, 16/23, 550", use: "Notes, timeline copy, drawer body", sample: "Confirmed the LoopRides pickup for the hearing." },
+  { token: "B1", cls: "lr-b1 text-[#343434]", spec: "Montserrat, 16/23, 550", use: "Notes, timeline copy, drawer body", sample: "Confirmed the Rides pickup for the hearing." },
   { token: "B2", cls: "lr-b2 text-[#343434]", spec: "Montserrat, 15/21, 550", use: "Metadata, helper text, descriptions. The smallest size for anything you read.", sample: "Enrolled Mar 2026, #AF39K" },
   { token: "B3", cls: "lr-b3 text-[#4A4742]", spec: "Montserrat, 13/18, Bold, Uppercase, +0.05em", use: "Column headers and card labels. Use sparingly. Other small labels are 14px.", sample: "Today, 8:42 AM" },
 ];
@@ -2340,10 +2340,10 @@ function DesignSystemView() {
   const stateLabel = { rest: "Default", hover: "Hover", focus: "Focus", disabled: "Disabled" };
   return (
     <div className="lr-fade">
-      <p className="lr-b3 text-[#4A4742]">LoopRoots v0.3</p>
+      <p className="lr-b3 text-[#4A4742]">Design system v0.3</p>
       <h1 className="lr-h1 text-[#003E07]">Design system</h1>
       <p className="lr-b1 mt-2 max-w-2xl text-[#343434]">
-        The tokens, type and components behind LoopTroop, taken from the LoopRoots Rebrand Guide. Every screen in LoopTroop draws from this page. Contrast ratios below are calculated live from the hex values.
+        The tokens, type and components behind Porchlight. Every screen draws from this page. Contrast ratios below are calculated live from the hex values.
       </p>
 
       {/* Brand colors */}
@@ -2430,7 +2430,7 @@ function DesignSystemView() {
       </DsSection>
 
       {/* Type */}
-      <DsSection eyebrow="Foundations" title="Type scale" note="Montserrat runs the whole product. Bold is for page titles, overdue times and counts. Names and risk tags are Bold too. Strong text and buttons are 650. Controls you can press, like closed tabs, are 600. Everything else is 550, because Montserrat looks thin below that. Playfair Display is kept for the LoopRoots wordmark only.">
+      <DsSection eyebrow="Foundations" title="Type scale" note="Montserrat runs the whole product. Bold is for page titles, overdue times and counts. Names and risk tags are Bold too. Strong text and buttons are 650. Controls you can press, like closed tabs, are 600. Everything else is 550, because Montserrat looks thin below that. Playfair Display is kept for the wordmark only.">
         <div className="divide-y divide-[rgba(52,52,52,0.08)] rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
           {DS_TYPE.map((t) => (
             <div key={t.token} className="grid grid-cols-1 items-center gap-2 px-5 py-4 sm:grid-cols-[56px_minmax(0,1fr)_280px] sm:gap-4">
@@ -2929,21 +2929,21 @@ export default function App() {
   const [toasts, setToasts] = useState([]);
   const [shownN, setShownN] = useState(FIRST_SHOWN);
   const [sortMode, setSortModeRaw] = useState(() => {
-    try { const v = window.localStorage.getItem("looptroop.sort"); return SORTS.some((x) => x.id === v) ? v : "urgent"; } catch { return "urgent"; }
+    try { const v = window.localStorage.getItem("porchlight.sort"); return SORTS.some((x) => x.id === v) ? v : "urgent"; } catch { return "urgent"; }
   });
   const setSortMode = (v) => {
     setSortModeRaw(v);
     setShownN(FIRST_SHOWN);
-    try { window.localStorage.setItem("looptroop.sort", v); } catch { /* storage unavailable */ }
+    try { window.localStorage.setItem("porchlight.sort", v); } catch { /* storage unavailable */ }
   };
   const [consentPulse, setConsentPulse] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const readPref = (k, d) => { try { const v = window.localStorage.getItem(k); return v === null ? d : v === "1"; } catch { return d; } };
-  const [shortcutsOn, setShortcutsOnRaw] = useState(() => readPref("looptroop.shortcuts", true));
-  const [reduceMotion, setReduceMotionRaw] = useState(() => readPref("looptroop.still", false));
+  const [shortcutsOn, setShortcutsOnRaw] = useState(() => readPref("porchlight.shortcuts", true));
+  const [reduceMotion, setReduceMotionRaw] = useState(() => readPref("porchlight.still", false));
   const savePref = (k, v) => { try { window.localStorage.setItem(k, v ? "1" : "0"); } catch { /* storage unavailable */ } };
-  const setShortcutsOn = (v) => { setShortcutsOnRaw(v); savePref("looptroop.shortcuts", v); if (!v) setHelpOpen(false); };
-  const setReduceMotion = (v) => { setReduceMotionRaw(v); savePref("looptroop.still", v); };
+  const setShortcutsOn = (v) => { setShortcutsOnRaw(v); savePref("porchlight.shortcuts", v); if (!v) setHelpOpen(false); };
+  const setReduceMotion = (v) => { setReduceMotionRaw(v); savePref("porchlight.still", v); };
 
   const scrollRef = useRef(null);
   const seedCache = useRef({});
@@ -3272,7 +3272,7 @@ export default function App() {
      so a shared screen or browser history doesn't expose who is on the caseload. */
   useEffect(() => {
     const screen = view === "caseload" && selected ? `Case #${selected.code}` : view === "intakes" && openedIntake ? `Intake #${openedIntake.code}` : VIEW_TITLES[view] || "Caseload";
-    document.title = `LoopTroop - ${screen} - LoopRoots`;
+    document.title = `Porchlight - ${screen}`;
   }, [view, selected, openedIntake]);
 
   /* ---------- render helpers ---------- */
@@ -3324,10 +3324,10 @@ export default function App() {
 
       {/* ---------------- Tablet rail and desktop sidebar ---------------- */}
       <aside className="lt-side">
-        <a {...linkTo("caseload")} className="lt-mark lt-ring" aria-label="LoopRoots, go to Caseload" translate="no">
-          <span className="lt-side-short">LR</span><span className="lt-side-full">LoopRoots</span>
+        <a {...linkTo("caseload")} className="lt-mark lt-ring" aria-label="Porchlight, go to Caseload" translate="no">
+          <span className="lt-side-short">P</span><span className="lt-side-full">Porchlight</span>
         </a>
-        <span className="lt-side-sub lt-side-full" translate="no">LoopTroop</span>
+        <span className="lt-side-sub lt-side-full" translate="no">Demo</span>
         <nav className="lt-side-nav" aria-label="Primary">
           {navItems.map((n) => (
             <a key={n.id} {...linkTo(n.id)} data-nav={n.id} data-tip={n.label} aria-label={navName(n)} aria-current={view === n.id ? "page" : undefined} className="lt-ring lt-tip">
@@ -3346,7 +3346,7 @@ export default function App() {
       {/* ---------------- Main ---------------- */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="lt-top">
-          <a {...linkTo("caseload")} className="lt-mark lt-ring" aria-label="LoopRoots, go to Caseload" translate="no">LoopRoots</a>
+          <a {...linkTo("caseload")} className="lt-mark lt-ring" aria-label="Porchlight, go to Caseload" translate="no">Porchlight</a>
           <div className="lt-top-right">
             {demo("top")}
             {account("top")}
@@ -3570,19 +3570,19 @@ export default function App() {
                     {/* Badges */}
                     <div className="mt-6 flex flex-wrap items-center gap-2 sm:pl-[120px]">
                       {c.legal ? (
-                        <span title={`A LoopLegal attorney is assigned for ${(c.legalReason || "a legal matter").toLowerCase()}. The Foundation pays, ${c.first} doesn’t.`} className="inline-flex items-center gap-1.5 rounded-[14px] border border-[#003E07]/20 bg-[#E8F1E6] px-3 py-1 text-xs font-semibold text-[#003E07]">
-                          <Scale className="h-4 w-4 shrink-0" /> LoopLegal counsel&nbsp;- {c.legalReason || "Legal matter"}&nbsp;- Covered by the Foundation
+                        <span title={`A Legal Aid attorney is assigned for ${(c.legalReason || "a legal matter").toLowerCase()}. The program pays, ${c.first} doesn’t.`} className="inline-flex items-center gap-1.5 rounded-[14px] border border-[#003E07]/20 bg-[#E8F1E6] px-3 py-1 text-xs font-semibold text-[#003E07]">
+                          <Scale className="h-4 w-4 shrink-0" /> Legal Aid counsel&nbsp;- {c.legalReason || "Legal matter"}&nbsp;- Covered by the program
                         </span>
                       ) : st.legalReferral ? (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(52,52,52,0.22)] bg-white px-3 py-1 text-xs font-semibold text-[#4A4742]">
-                          <Clock className="h-4 w-4" /> LoopLegal referral pending
+                          <Clock className="h-4 w-4" /> Legal Aid referral pending
                         </span>
                       ) : (
                         <button
-                          onClick={() => { update(c, (s) => ({ ...s, legalReferral: true })); addEntry(c, { type: "legal", title: "Referred to LoopLegal", body: "Referral sent for a counsel intake. Covered by Foundation if accepted." }); toast("Referral sent to LoopLegal.", "success"); }}
+                          onClick={() => { update(c, (s) => ({ ...s, legalReferral: true })); addEntry(c, { type: "legal", title: "Referred to Legal Aid", body: "Referral sent for a counsel intake. Covered by the program if accepted." }); toast("Referral sent to Legal Aid.", "success"); }}
                           className="inline-flex items-center gap-1.5 rounded-[14px] border border-dashed border-[rgba(52,52,52,0.22)] bg-white px-3 py-1 text-xs font-semibold text-[#4A4742] hover:border-[#003E07]/40 hover:text-[#003E07]"
                         >
-                          <Scale className="h-4 w-4" /> No counsel assigned&nbsp;- Refer to LoopLegal
+                          <Scale className="h-4 w-4" /> No counsel assigned&nbsp;- Refer to Legal Aid
                         </button>
                       )}
                       <span className="mx-1 hidden h-4 w-px bg-[#C9C2B0] lg:block" aria-hidden="true" />
@@ -3634,7 +3634,7 @@ export default function App() {
                         onVerify={(v) => {
                           update(c, (s) => ({ ...s, releaseVerified: v }));
                           addEntry(c, v
-                            ? { type: "consent", title: "Legal release verified", body: "Form LR-7 reviewed. Support circle updates are now allowed within the listed scopes." }
+                            ? { type: "consent", title: "Legal release verified", body: "Form R-7 reviewed. Support circle updates are now allowed within the listed scopes." }
                             : { type: "consent", title: "Release marked unverified", body: "Support circle updates are blocked until the release is verified again." });
                           toast(v ? "Release verified. Support circle unlocked." : "Support circle updates blocked.", v ? "success" : "default");
                         }}
@@ -3712,7 +3712,7 @@ export default function App() {
                       </div>
                       <section className="mt-6 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-6">
                         <h2 className="lr-h3 text-[#343434]">Open items by area</h2>
-                        <p className="text-sm text-[#4A4742]">Urgent and This week, across the 6 Journey areas</p>
+                        <p className="text-sm text-[#4A4742]">Urgent and This week, across the 6 program areas</p>
                         <ul className="mt-5 space-y-3">
                           {PILLARS.map((p) => {
                             const n = flagCounts[p.id] || 0;
