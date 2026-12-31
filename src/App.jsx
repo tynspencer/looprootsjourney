@@ -332,7 +332,7 @@ button.lt-discard:active{background:var(--c-e5e4ee)}
 .lt-tip:hover::after,.lt-tip:focus-visible::after{opacity:1;visibility:visible;transition:opacity .15s ease-out .4s,visibility 0s linear .4s}
 .lt-tip:focus-visible::after{transition-delay:0s}
 .lt-tip[aria-expanded=true]::after{opacity:0;visibility:hidden}
-.lt-home{padding:24px 28px 40px}
+.lt-home{padding:24px 32px 40px}
 .lt-title{margin-bottom:18px}
 .lt-h1{font-size:30px;line-height:38px}
 .lt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-bottom:12px}
@@ -946,7 +946,7 @@ function seedState(c) {
 /* ------------------------------------------------------------------ */
 
 function Avatar({ c, size = "md" }) {
-  const s = size === "xl" ? "h-14 w-14 text-lg sm:h-24 sm:w-24 sm:text-2xl" : size === "sm" ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm";
+  const s = size === "xl" ? "h-14 w-14 text-lg sm:h-16 sm:w-16 sm:text-xl" : size === "sm" ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm";
   return (
     <span className={cx("inline-flex shrink-0 items-center justify-center rounded-full bg-[color:var(--night)] font-semibold", "text-[color:var(--c-fff7e8)]", s)}>
       {initials(c)}
@@ -1980,7 +1980,7 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
                 <div className="min-w-0">
                   <p className="truncate text-sm font-semibold text-[color:var(--ink)]">{s.name}</p>
                   <p className="text-xs text-[color:var(--c-40404b)]">{s.rel}</p>
-                  <p className="mt-1 tabular-nums text-sm text-[color:var(--c-40404b)]">{verified ? s.phone : `(•••) •••-${s.phone.slice(-4)}`}</p>
+                  <p className="mt-1 whitespace-nowrap tabular-nums text-sm text-[color:var(--c-40404b)]">{verified ? s.phone : `(•••) •••-${s.phone.slice(-4)}`}</p>
                 </div>
                 <button
                   onClick={() => verified && onShare(s.name)}
@@ -3557,7 +3557,7 @@ export default function App() {
                   </div>
 
                   <div className="mt-4 border-y border-[color:rgba(var(--ch-ink-c),0.12)] py-6">
-                    <div className="flex items-center gap-4 sm:gap-6">
+                    <div className="flex items-center gap-4">
                       <Avatar c={c} size="xl" />
                       <div className="flex min-w-0 flex-1 flex-col items-start justify-between gap-3 lg:flex-row lg:items-center lg:gap-4">
                         <div className="min-w-0">
@@ -3577,7 +3577,7 @@ export default function App() {
                         {c.tier !== "stable" && !stakes && <span className="hidden lg:block">{issueLine}</span>}
                       </div>
                     </div>
-                    <div className="sm:pl-[120px]">
+                    <div>
                       {c.tier !== "stable" && !stakes && <div className="mt-4 lg:hidden">{issueLine}</div>}
                       {/* Every risk about this person lives in this one box, right under the name. */}
                       {((stakes && c.tier !== "stable") || c.safetyNote) ? (
@@ -3601,7 +3601,7 @@ export default function App() {
                     </div>
 
                     {/* Badges */}
-                    <div className="mt-6 flex flex-wrap items-center gap-2 sm:pl-[120px]">
+                    <div className="mt-6 flex flex-wrap items-center gap-2">
                       {c.legal ? (
                         <span title={`A Legal Aid attorney is assigned for ${(c.legalReason || "a legal matter").toLowerCase()}. The program pays, ${c.first} doesn’t.`} className="inline-flex items-center gap-1.5 rounded-[14px] border border-[color:color-mix(in_srgb,var(--night)_20.0%,transparent)] bg-[color:var(--c-e9ebf6)] px-3 py-1 text-xs font-semibold text-[color:var(--night)]">
                           <Scale className="h-4 w-4 shrink-0" /> Legal Aid counsel&nbsp;- {c.legalReason || "Legal matter"}&nbsp;- Covered by the program
@@ -3618,7 +3618,7 @@ export default function App() {
                           <Scale className="h-4 w-4" /> No counsel assigned&nbsp;- Refer to Legal Aid
                         </button>
                       )}
-                      <span className="mx-1 hidden h-4 w-px bg-[color:var(--c-c3c2d1)] lg:block" aria-hidden="true" />
+                      <span className="basis-full" aria-hidden="true" />
                       {c.programs.map((pr) => {
                         const p = programPillar(pr);
                         const inCtx = filter.program ? filter.program === pr : !!filter.area && p?.id === filter.area;
