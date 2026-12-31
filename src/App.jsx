@@ -173,6 +173,7 @@ const HOME_CSS = String.raw`
 .lt-next-step-h{font-size:14px;line-height:20px;font-weight:700}
 .lt-next-step[data-alone]{padding:14px 16px;border:1px solid rgba(var(--ch-ink-c),.12);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;line-height:22px}
 :root .lt-main-act{box-shadow:inset 0 0 0 1.5px var(--night)}
+@media (max-width:374.98px){.lt-time[data-band=stable]{white-space:normal;max-width:104px}.lt-row:has(.lt-time[data-band=stable]){grid-template-areas:"tile name time" "tile mid time"}}
 @media (min-width:1024px){.lt-case-top{width:calc((100% * 2 - 24px) / 3)}.lt-case-top[data-wide]{width:100%}}
 @media (prefers-color-scheme:dark){:root .lt-main-act{box-shadow:none}}
 
@@ -1130,7 +1131,7 @@ const lastActivity = (c, state) => {
   const ts = state?.timeline?.[0]?.ts;
   const h = ts ? (Date.now() - ts.getTime()) / 3600000 : c.sort;
   const d = Math.floor(h / 24);
-  return `Last activity ${h < 1 ? "just now" : h < 24 ? `${Math.round(h)}h ago` : d < 7 ? `${d}d ago` : `${Math.floor(d / 7)}w ago`}`;
+  return h < 1 ? "just now" : h < 24 ? `${Math.round(h)}h ago` : d < 7 ? `${d}d ago` : `${Math.floor(d / 7)}w ago`;
 };
 
 /* The one row every list uses. The whole row is a single button. */
@@ -1160,7 +1161,7 @@ function CaseRow({ c, state, onOpen, note }) {
           )}
         </span>
         <span className={cx("lt-time", t.time)} data-band={band}>
-          {band === "stable" ? lastActivity(c, state) : c.due}
+          {band === "stable" ? <>Last activity <span className="whitespace-nowrap">{lastActivity(c, state)}</span></> : c.due}
           {note && <span className="lt-ago">{note}</span>}
         </span>
       </button>
