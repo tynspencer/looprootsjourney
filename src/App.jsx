@@ -168,6 +168,12 @@ const HOME_CSS = String.raw`
 .lt-risk-head span{flex-shrink:0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lt-risk-body{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:14px 16px 16px;font-size:15px;line-height:22px}
 .lt-risk-body b{font-weight:700}
+.lt-next-step{align-self:stretch;display:flex;flex-direction:column;gap:2px}
+.lt-risk .lt-next-step{margin-top:2px;padding-top:12px;border-top:1px solid var(--c-de9c8d)}
+.lt-next-step-h{font-size:14px;line-height:20px;font-weight:700}
+.lt-next-step[data-alone]{padding:14px 16px;border:1px solid rgba(var(--ch-ink-c),.12);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;line-height:22px}
+:root .lt-main-act{box-shadow:inset 0 0 0 1.5px var(--night)}
+@media (prefers-color-scheme:dark){:root .lt-main-act{box-shadow:none}}
 
 /* Intakes on phones: a short list, then one page per person */
 .lt-in{margin:0 0 12px;color:var(--ink);font-size:16px;line-height:22px;font-weight:700}
@@ -904,7 +910,7 @@ const hashCode = (str) => [...str].reduce((h, ch) => (h * 31 + ch.charCodeAt(0))
 
 function seedState(c) {
   const base = c.timeline || [
-    { ago: (1 + (hashCode(c.code) % 21)) * D + (hashCode(c.code) % 9) * H, type: "contact", title: "Phone call: Reached", body: `Routine check-in. ${c.first} is on track with ${c.program}.`, author: ME.name },
+    { ago: c.tier === "stable" ? c.sort * H : (1 + (hashCode(c.code) % 21)) * D + (hashCode(c.code) % 9) * H, type: "contact", title: "Phone call: Reached", body: `Routine check-in. ${c.first} is on track with ${c.program}.`, author: ME.name },
     { ago: 60 * D, type: "system", title: "Enrolled", body: `Enrolled in ${c.programs.join(", ")}.`, author: "Intake" },
   ];
   // Seeded history lands in working hours (8 AM to 6 PM), like a real caseload.
@@ -1058,16 +1064,23 @@ function SurvivorMarker() {
 }
 
 /* Everything about a person's risk, in one red box under their name. Used on the person's page and on an intake. */
-function RiskBox({ title, time, note, children }) {
+function RiskBox({ title, time, note, next, children }) {
   return (
     <section className="lt-risk" data-risk-box aria-label="Risk">
       <div className="lt-risk-head"><ShieldAlert aria-hidden="true" /><h2>{title}</h2>{time && <span>{time}</span>}</div>
       <div className="lt-risk-body">
         {children}
         {note && <p>{note}</p>}
+        {next && <NextStep text={next} />}
       </div>
     </section>
   );
+}
+
+/* What to do next. Inside the risk box when there is a risk, on its own in the same spot when there isn't. */
+function NextStep({ text, alone }) {
+  const body = <><h3 className="lt-next-step-h">Next step</h3><p>{text}</p></>;
+  return alone ? <section className="lt-next-step" data-alone aria-label="Next step">{body}</section> : <div className="lt-next-step">{body}</div>;
 }
 
 function DraftTag({ draft }) {
@@ -1078,6 +1091,14 @@ function DraftTag({ draft }) {
     </span>
   );
 }
+
+/* Stable rows say when anything was last logged for the person: a call, a message, a note. */
+const lastActivity = (c, state) => {
+  const ts = state?.timeline?.[0]?.ts;
+  const h = ts ? (Date.now() - ts.getTime()) / 3600000 : c.sort;
+  const d = Math.floor(h / 24);
+  return `Last activity ${h < 1 ? "just now" : h < 24 ? `${Math.round(h)}h ago` : d < 7 ? `${d}d ago` : `${Math.floor(d / 7)}w ago`}`;
+};
 
 /* The one row every list uses. The whole row is a single button. */
 function CaseRow({ c, state, onOpen, note }) {
@@ -1106,7 +1127,7 @@ function CaseRow({ c, state, onOpen, note }) {
           )}
         </span>
         <span className={cx("lt-time", t.time)} data-band={band}>
-          {c.due}
+          {band === "stable" ? lastActivity(c, state) : c.due}
           {note && <span className="lt-ago">{note}</span>}
         </span>
       </button>
@@ -2497,7 +2518,7 @@ function DesignSystemView() {
                   {BAND[b].label}
                 </p>
                 <p className={cx("mt-2 text-sm tabular-nums", b === "overdue" ? "font-bold" : "font-semibold", BAND[b].time)}>
-                  {{ overdue: "2d overdue", today: "12h left", nearing: "2d left", later: "5d left", stable: "1w ago" }[b]}
+                  {{ overdue: "2d overdue", today: "12h left", nearing: "2d left", later: "5d left", stable: "Last activity 1w ago" }[b]}
                 </p>
               </div>
             </div>
@@ -2535,7 +2556,7 @@ function DesignSystemView() {
         </dl>
       </DsSection>
 
-      <DsSection eyebrow="Components" title="Risk box" note="One per page, right under the person’s name. The risk, the time left, the reason in one phrase and any safety note all go here, and nowhere else on the page.">
+      <DsSection eyebrow="Components" title="Risk box" note="One per page, right under the person’s name. The risk, the time left, the reason in one phrase, any safety note and the next step all go here, and nowhere else on the page. With no risk, the next step sits in the same spot on its own.">
         <div style={{ maxWidth: 480 }}>
           <RiskBox title="Housing at risk" time="3d overdue"><p><b>Housing voucher lapsed</b></p></RiskBox>
         </div>
@@ -3559,17 +3580,19 @@ export default function App() {
                     <div className="sm:pl-[120px]">
                       {c.tier !== "stable" && !stakes && <div className="mt-4 lg:hidden">{issueLine}</div>}
                       {/* Every risk about this person lives in this one box, right under the name. */}
-                      {((stakes && c.tier !== "stable") || c.safetyNote) && (
+                      {((stakes && c.tier !== "stable") || c.safetyNote) ? (
                         <div className="mt-5">
-                          <RiskBox title={stakes || "Safety note"} time={stakes ? c.due : null} note={c.safetyNote}>
+                          <RiskBox title={stakes || "Safety note"} time={stakes ? c.due : null} note={c.safetyNote} next={c.nextStep}>
                             {stakes && <p><b>{RISK_REASON[c.issue]}</b></p>}
                             {survivorMarked(c) && <SurvivorMarker />}
                           </RiskBox>
                         </div>
+                      ) : c.nextStep && (
+                        <div className="mt-5"><NextStep text={c.nextStep} alone /></div>
                       )}
                       <div className="mt-5 flex flex-wrap gap-2.5">
-                        <Btn variant="secondary" className="min-h-[44px]" data-contact-button title={st.draft ? `Finish ${draftWord(st.draft)} (C)` : "Contact (C)"} aria-keyshortcuts="C" onClick={() => setDrawer({ type: "contact" })}>
-                          {st.draft ? <><PencilLine className="h-4 w-4" /> Finish {draftWord(st.draft)}</> : <><MessageSquare className="h-4 w-4" /> Contact</>}
+                        <Btn variant="primary" className="lt-main-act min-h-[44px]" data-contact-button title={st.draft ? `Finish ${draftWord(st.draft)} (C)` : `Contact ${c.first} (C)`} aria-keyshortcuts="C" onClick={() => setDrawer({ type: "contact" })}>
+                          {st.draft ? <><PencilLine className="h-4 w-4" /> Finish {draftWord(st.draft)}</> : <><MessageSquare className="h-4 w-4" /> Contact {c.first}</>}
                         </Btn>
                         <Btn variant="secondary" className="min-h-[44px]" onClick={() => setDrawer({ type: "transfer", preset: isTopPriority(c) ? "handoff" : undefined })} disabled={!!st.transferTo}>
                           <ArrowLeftRight className="h-4 w-4" /> {st.transferTo ? "Transfer requested" : "Transfer"}
@@ -3628,12 +3651,6 @@ export default function App() {
                     </section>
 
                     <div className="space-y-6">
-                      {c.nextStep && (
-                        <section className="rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] p-5">
-                          <p className="lr-b3 text-[color:var(--c-40404b)]">Next step</p>
-                          <p className="mt-1.5 text-sm text-[color:var(--ink)]">{c.nextStep}</p>
-                        </section>
-                      )}
                       <SupportCircleCard
                         client={c}
                         state={st}
