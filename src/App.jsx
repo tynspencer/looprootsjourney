@@ -46,45 +46,45 @@ import {
 } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
-/*  Brand tokens (LoopRoots Rebrand Guide v.01)                        */
-/*  Pine #003E07 · Slate #343434 · Ivory #FFF8E3 · Marigold #ECB748      */
+/*  Porchlight colors. Light and dark values live in the theme block    */
+/*  in GlobalStyles: amber, night, ink, page, card and the pairs.      */
 /* ------------------------------------------------------------------ */
 
 /* Compiled rules for every custom-value Tailwind class in this file (brand colors, exact sizes).
    Shipped inline so the brand renders even where Tailwind can't generate arbitrary values,
    such as previews that load a fixed Tailwind stylesheet. Regenerate if classes change. */
-const BRAND_UTILITIES = String.raw`.left-\[15px\]{left:15px}.z-\[60\]{z-index:60}.h-\[calc\(100\%-24px\)\]{height:calc(100% - 24px)}.min-h-\[44px\]{min-height:44px}.min-w-\[15rem\]{min-width:15rem}.min-w-\[640px\]{min-width:640px}.min-w-\[720px\]{min-width:720px}.max-w-\[1080px\]{max-width:1080px}.max-w-\[460px\]{max-width:460px}.grid-cols-\[120px_repeat\(4\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:120px repeat(4,minmax(0,1fr))}.grid-cols-\[96px_1fr_32px\]{grid-template-columns:96px 1fr 32px}.divide-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\] > :not([hidden]) ~ :not([hidden]){border-color:rgba(52,52,52,0.08)}.rounded-\[14px\]{border-radius:14px}.border-\[1\.5px\]{border-width:1.5px}.border-\[\#003E07\]{--tw-border-opacity:1;border-color:rgb(0 62 7 / var(--tw-border-opacity, 1))}.border-\[\#003E07\]\/20{border-color:rgb(0 62 7 / 0.2)}.border-\[\#343434\]{--tw-border-opacity:1;border-color:rgb(52 52 52 / var(--tw-border-opacity, 1))}.border-\[\#CFC8B6\]{--tw-border-opacity:1;border-color:rgb(207 200 182 / var(--tw-border-opacity, 1))}.border-\[\#E9C3B8\]{--tw-border-opacity:1;border-color:rgb(233 195 184 / var(--tw-border-opacity, 1))}.border-\[\#EBC39F\]{--tw-border-opacity:1;border-color:rgb(235 195 159 / var(--tw-border-opacity, 1))}.border-\[\#EED796\]{--tw-border-opacity:1;border-color:rgb(238 215 150 / var(--tw-border-opacity, 1))}.border-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]{border-color:rgba(52,52,52,0.08)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{border-color:rgba(52,52,52,0.12)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.22\)\]{border-color:rgba(52,52,52,0.22)}.bg-\[\#003E07\]{--tw-bg-opacity:1;background-color:rgb(0 62 7 / var(--tw-bg-opacity, 1))}.bg-\[\#003E07\]\/\[0\.04\]{background-color:rgb(0 62 7 / 0.04)}.bg-\[\#003E07\]\/\[0\.07\]{background-color:rgb(0 62 7 / 0.07)}.bg-\[\#003E07\]\/\[0\.08\]{background-color:rgb(0 62 7 / 0.08)}.bg-\[\#0B5214\]{--tw-bg-opacity:1;background-color:rgb(11 82 20 / var(--tw-bg-opacity, 1))}.bg-\[\#343434\]{--tw-bg-opacity:1;background-color:rgb(52 52 52 / var(--tw-bg-opacity, 1))}.bg-\[\#343434\]\/35{background-color:rgb(52 52 52 / 0.35)}.bg-\[\#8A8578\]{--tw-bg-opacity:1;background-color:rgb(138 133 120 / var(--tw-bg-opacity, 1))}.bg-\[\#A23923\]{--tw-bg-opacity:1;background-color:rgb(162 57 35 / var(--tw-bg-opacity, 1))}.bg-\[\#A33A24\]{--tw-bg-opacity:1;background-color:rgb(163 58 36 / var(--tw-bg-opacity, 1))}.bg-\[\#C9651F\]{--tw-bg-opacity:1;background-color:rgb(201 101 31 / var(--tw-bg-opacity, 1))}.bg-\[\#C9C2B0\]{--tw-bg-opacity:1;background-color:rgb(201 194 176 / var(--tw-bg-opacity, 1))}.bg-\[\#E7E1D0\]{--tw-bg-opacity:1;background-color:rgb(231 225 208 / var(--tw-bg-opacity, 1))}.bg-\[\#E8F1E6\]{--tw-bg-opacity:1;background-color:rgb(232 241 230 / var(--tw-bg-opacity, 1))}.bg-\[\#ECB748\]{--tw-bg-opacity:1;background-color:rgb(236 183 72 / var(--tw-bg-opacity, 1))}.bg-\[\#ECB748\]\/35{background-color:rgb(236 183 72 / 0.35)}.bg-\[\#F0EEE8\]{--tw-bg-opacity:1;background-color:rgb(240 238 232 / var(--tw-bg-opacity, 1))}.bg-\[\#F3C969\]{--tw-bg-opacity:1;background-color:rgb(243 201 105 / var(--tw-bg-opacity, 1))}.bg-\[\#F5F3EE\]{--tw-bg-opacity:1;background-color:rgb(245 243 238 / var(--tw-bg-opacity, 1))}.bg-\[\#F8ECE7\]{--tw-bg-opacity:1;background-color:rgb(248 236 231 / var(--tw-bg-opacity, 1))}.bg-\[\#F9EADC\]{--tw-bg-opacity:1;background-color:rgb(249 234 220 / var(--tw-bg-opacity, 1))}.bg-\[\#FAEBDD\]{--tw-bg-opacity:1;background-color:rgb(250 235 221 / var(--tw-bg-opacity, 1))}.bg-\[\#FAF0D2\]{--tw-bg-opacity:1;background-color:rgb(250 240 210 / var(--tw-bg-opacity, 1))}.bg-\[\#FBF1D3\]{--tw-bg-opacity:1;background-color:rgb(251 241 211 / var(--tw-bg-opacity, 1))}.bg-\[\#FFFDF7\]{--tw-bg-opacity:1;background-color:rgb(255 253 247 / var(--tw-bg-opacity, 1))}.bg-\[rgba\(52\2c 52\2c 52\2c 0\.14\)\]{background-color:rgba(52,52,52,0.14)}.py-\[5px\]{padding-top:5px;padding-bottom:5px}.text-\[22px\]{font-size:22px}.text-\[\#003E07\]{--tw-text-opacity:1;color:rgb(0 62 7 / var(--tw-text-opacity, 1))}.text-\[\#343434\]{--tw-text-opacity:1;color:rgb(52 52 52 / var(--tw-text-opacity, 1))}.text-\[\#4A4742\]{--tw-text-opacity:1;color:rgb(74 71 66 / var(--tw-text-opacity, 1))}.text-\[\#4F4D48\]{--tw-text-opacity:1;color:rgb(79 77 72 / var(--tw-text-opacity, 1))}.text-\[\#6B4E00\]{--tw-text-opacity:1;color:rgb(107 78 0 / var(--tw-text-opacity, 1))}.text-\[\#5C574E\]{--tw-text-opacity:1;color:rgb(92 87 78 / var(--tw-text-opacity, 1))}.text-\[\#6E2014\]{--tw-text-opacity:1;color:rgb(110 32 20 / var(--tw-text-opacity, 1))}.text-\[\#6F5208\]{--tw-text-opacity:1;color:rgb(111 82 8 / var(--tw-text-opacity, 1))}.text-\[\#7F3B0E\]{--tw-text-opacity:1;color:rgb(127 59 14 / var(--tw-text-opacity, 1))}.text-\[\#8E2A1A\]{--tw-text-opacity:1;color:rgb(142 42 26 / var(--tw-text-opacity, 1))}.text-\[\#8F2A17\]{--tw-text-opacity:1;color:rgb(143 42 23 / var(--tw-text-opacity, 1))}.text-\[\#A3440F\]{--tw-text-opacity:1;color:rgb(163 68 15 / var(--tw-text-opacity, 1))}.text-\[\#A94F14\]{--tw-text-opacity:1;color:rgb(169 79 20 / var(--tw-text-opacity, 1))}.text-\[\#ECB748\]{--tw-text-opacity:1;color:rgb(236 183 72 / var(--tw-text-opacity, 1))}.text-\[\#FFF8E3\]{--tw-text-opacity:1;color:rgb(255 248 227 / var(--tw-text-opacity, 1))}.text-\[\#FFF8E3\]\/70{color:rgb(255 248 227 / 0.7)}.text-\[\#FFF8E3\]\/75{color:rgb(255 248 227 / 0.75)}.decoration-\[\#8E2A1A\]\/40{text-decoration-color:rgb(142 42 26 / 0.4)}.accent-\[\#003E07\]{accent-color:#003E07}.shadow-\[0_0_0_3px_rgba\(0\2c 62\2c 7\2c 0\.12\)\]{--tw-shadow:0 0 0 3px rgba(0,62,7,0.12);--tw-shadow-colored:0 0 0 3px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(52\2c 52\2c 52\2c 0\.10\)\2c inset_0_-1px_0_rgba\(52\2c 52\2c 52\2c 0\.06\)\]{--tw-shadow:0 1px 2px rgba(52,52,52,0.10),inset 0 -1px 0 rgba(52,52,52,0.06);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color), inset 0 -1px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]{--tw-shadow:0 2px 6px rgba(0,62,7,0.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-\[\#003E07\]{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7 / var(--tw-ring-opacity, 1))}.ring-\[\#E9C3B8\]{--tw-ring-opacity:1;--tw-ring-color:rgb(233 195 184 / var(--tw-ring-opacity, 1))}.ring-\[\#EBC39F\]{--tw-ring-opacity:1;--tw-ring-color:rgb(235 195 159 / var(--tw-ring-opacity, 1))}.ring-\[\#ECB748\]{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72 / var(--tw-ring-opacity, 1))}.ring-\[\#EED796\]{--tw-ring-opacity:1;--tw-ring-color:rgb(238 215 150 / var(--tw-ring-opacity, 1))}.ring-offset-\[\#003E07\]{--tw-ring-offset-color:#003E07}.ring-offset-\[\#FFFDF7\]{--tw-ring-offset-color:#FFFDF7}.placeholder\:text-\[\#5C574E\]::placeholder{--tw-text-opacity:1;color:rgb(92 87 78 / var(--tw-text-opacity, 1))}.hover\:border-\[\#003E07\]:hover{--tw-border-opacity:1;border-color:rgb(0 62 7 / var(--tw-border-opacity, 1))}.hover\:border-\[\#003E07\]\/40:hover{border-color:rgb(0 62 7 / 0.4)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover{border-color:rgba(52,52,52,0.12)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.28\)\]:hover{border-color:rgba(52,52,52,0.28)}.hover\:bg-\[\#003E07\]\/\[0\.03\]:hover{background-color:rgb(0 62 7 / 0.03)}.hover\:bg-\[\#0B5214\]:hover{--tw-bg-opacity:1;background-color:rgb(11 82 20 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F0EEE8\]:hover{--tw-bg-opacity:1;background-color:rgb(240 238 232 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F3C969\]:hover{--tw-bg-opacity:1;background-color:rgb(243 201 105 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F3F1EC\]:hover{--tw-bg-opacity:1;background-color:rgb(243 241 236 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#003E07\]:hover{--tw-text-opacity:1;color:rgb(0 62 7 / var(--tw-text-opacity, 1))}.hover\:text-\[\#343434\]:hover{--tw-text-opacity:1;color:rgb(52 52 52 / var(--tw-text-opacity, 1))}.focus\:border-\[\#003E07\]:focus{--tw-border-opacity:1;border-color:rgb(0 62 7 / var(--tw-border-opacity, 1))}.focus\:ring-\[\#003E07\]\/15:focus{--tw-ring-color:rgb(0 62 7 / 0.15)}.focus\:ring-\[\#003E07\]\/20:focus{--tw-ring-color:rgb(0 62 7 / 0.2)}.focus-visible\:ring-\[\#003E07\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(0 62 7 / var(--tw-ring-opacity, 1))}.focus-visible\:ring-\[\#ECB748\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(236 183 72 / var(--tw-ring-opacity, 1))}.focus-visible\:ring-offset-\[\#003E07\]:focus-visible{--tw-ring-offset-color:#003E07}.focus-visible\:ring-offset-\[\#FFFDF7\]:focus-visible{--tw-ring-offset-color:#FFFDF7}.active\:bg-\[\#002D05\]:active{--tw-bg-opacity:1;background-color:rgb(0 45 5 / var(--tw-bg-opacity, 1))}.enabled\:hover\:bg-\[\#003E07\]:hover:enabled{--tw-bg-opacity:1;background-color:rgb(0 62 7 / var(--tw-bg-opacity, 1))}.enabled\:hover\:text-\[\#FFF8E3\]:hover:enabled{--tw-text-opacity:1;color:rgb(255 248 227 / var(--tw-text-opacity, 1))}.enabled\:hover\:shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]:hover:enabled{--tw-shadow:0 2px 6px rgba(0,62,7,0.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.enabled\:active\:bg-\[\#002D05\]:active:enabled{--tw-bg-opacity:1;background-color:rgb(0 45 5 / var(--tw-bg-opacity, 1))}.disabled\:border-\[\#CFC8B6\]:disabled{--tw-border-opacity:1;border-color:rgb(207 200 182 / var(--tw-border-opacity, 1))}.disabled\:bg-\[\#E7E1D0\]:disabled{--tw-bg-opacity:1;background-color:rgb(231 225 208 / var(--tw-bg-opacity, 1))}.disabled\:bg-\[\#ECB748\]\/35:disabled{background-color:rgb(236 183 72 / 0.35)}.disabled\:bg-\[\#F5F3EE\]:disabled{--tw-bg-opacity:1;background-color:rgb(245 243 238 / var(--tw-bg-opacity, 1))}.disabled\:text-\[\#5C574E\]:disabled{--tw-text-opacity:1;color:rgb(92 87 78 / var(--tw-text-opacity, 1))}.disabled\:text-\[\#FFF8E3\]\/70:disabled{color:rgb(255 248 227 / 0.7)}.disabled\:hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover:disabled{border-color:rgba(52,52,52,0.12)}@media (min-width:640px){.sm\:grid-cols-\[180px_1fr_1fr\]{grid-template-columns:180px 1fr 1fr}.sm\:grid-cols-\[180px_1fr_32px\]{grid-template-columns:180px 1fr 32px}.sm\:grid-cols-\[56px_minmax\(0\2c 1fr\)_280px\]{grid-template-columns:56px minmax(0,1fr) 280px}.sm\:pl-\[120px\]{padding-left:120px}}@media (min-width:768px){.md\:w-\[360px\]{width:360px}}@media (min-width:1024px){.lg\:min-h-\[32px\]{min-height:32px}}`;
+const BRAND_UTILITIES = String.raw`.left-\[15px\]{left:15px}.z-\[60\]{z-index:60}.h-\[calc\(100\%-24px\)\]{height:calc(100% - 24px)}.min-h-\[44px\]{min-height:44px}.min-w-\[15rem\]{min-width:15rem}.min-w-\[640px\]{min-width:640px}.min-w-\[720px\]{min-width:720px}.max-w-\[1080px\]{max-width:1080px}.max-w-\[460px\]{max-width:460px}.grid-cols-\[120px_repeat\(4\2c minmax\(0\2c 1fr\)\)\]{grid-template-columns:120px repeat(4,minmax(0,1fr))}.grid-cols-\[96px_1fr_32px\]{grid-template-columns:96px 1fr 32px}.divide-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\] > :not([hidden]) ~ :not([hidden]){border-color:rgba(36,36,44,0.08)}.rounded-\[14px\]{border-radius:14px}.border-\[1\.5px\]{border-width:1.5px}.border-\[\#1F2756\]{--tw-border-opacity:1;border-color:rgb(31 39 86 / var(--tw-border-opacity, 1))}.border-\[\#1F2756\]\/20{border-color:rgb(31 39 86 / 0.2)}.border-\[\#24242C\]{--tw-border-opacity:1;border-color:rgb(36 36 44 / var(--tw-border-opacity, 1))}.border-\[\#C8C7D5\]{--tw-border-opacity:1;border-color:rgb(200 199 213 / var(--tw-border-opacity, 1))}.border-\[\#E9C3B8\]{--tw-border-opacity:1;border-color:rgb(233 195 184 / var(--tw-border-opacity, 1))}.border-\[\#EBC39F\]{--tw-border-opacity:1;border-color:rgb(235 195 159 / var(--tw-border-opacity, 1))}.border-\[\#F1D9A0\]{--tw-border-opacity:1;border-color:rgb(241 217 160 / var(--tw-border-opacity, 1))}.border-\[rgba\(52\2c 52\2c 52\2c 0\.08\)\]{border-color:rgba(36,36,44,0.08)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]{border-color:rgba(36,36,44,0.12)}.border-\[rgba\(52\2c 52\2c 52\2c 0\.22\)\]{border-color:rgba(36,36,44,0.22)}.bg-\[\#F1C15F\]{--tw-bg-opacity:1;background-color:rgb(241 193 95 / var(--tw-bg-opacity, 1))}.bg-\[\#F1C15F\]\/\[0\.04\]{background-color:rgb(241 193 95 / 0.04)}.bg-\[\#F1C15F\]\/\[0\.07\]{background-color:rgb(241 193 95 / 0.07)}.bg-\[\#F1C15F\]\/\[0\.08\]{background-color:rgb(241 193 95 / 0.08)}.bg-\[\#F3CA76\]{--tw-bg-opacity:1;background-color:rgb(243 202 118 / var(--tw-bg-opacity, 1))}.bg-\[\#24242C\]{--tw-bg-opacity:1;background-color:rgb(36 36 44 / var(--tw-bg-opacity, 1))}.bg-\[\#24242C\]\/35{background-color:rgb(36 36 44 / 0.35)}.bg-\[\#7C7C88\]{--tw-bg-opacity:1;background-color:rgb(124 124 136 / var(--tw-bg-opacity, 1))}.bg-\[\#943220\]{--tw-bg-opacity:1;background-color:rgb(148 50 32 / var(--tw-bg-opacity, 1))}.bg-\[\#943220\]{--tw-bg-opacity:1;background-color:rgb(148 50 32 / var(--tw-bg-opacity, 1))}.bg-\[\#C9651F\]{--tw-bg-opacity:1;background-color:rgb(201 101 31 / var(--tw-bg-opacity, 1))}.bg-\[\#C3C2D1\]{--tw-bg-opacity:1;background-color:rgb(195 194 209 / var(--tw-bg-opacity, 1))}.bg-\[\#E3E2EC\]{--tw-bg-opacity:1;background-color:rgb(227 226 236 / var(--tw-bg-opacity, 1))}.bg-\[\#E9EBF6\]{--tw-bg-opacity:1;background-color:rgb(233 235 246 / var(--tw-bg-opacity, 1))}.bg-\[\#F1C15F\]{--tw-bg-opacity:1;background-color:rgb(241 193 95 / var(--tw-bg-opacity, 1))}.bg-\[\#F1C15F\]\/35{background-color:rgb(241 193 95 / 0.35)}.bg-\[\#EAE9F1\]{--tw-bg-opacity:1;background-color:rgb(234 233 241 / var(--tw-bg-opacity, 1))}.bg-\[\#F3CA76\]{--tw-bg-opacity:1;background-color:rgb(243 202 118 / var(--tw-bg-opacity, 1))}.bg-\[\#EFEEF5\]{--tw-bg-opacity:1;background-color:rgb(239 238 245 / var(--tw-bg-opacity, 1))}.bg-\[\#F8ECE7\]{--tw-bg-opacity:1;background-color:rgb(248 236 231 / var(--tw-bg-opacity, 1))}.bg-\[\#F9EADC\]{--tw-bg-opacity:1;background-color:rgb(249 234 220 / var(--tw-bg-opacity, 1))}.bg-\[\#FAEBDD\]{--tw-bg-opacity:1;background-color:rgb(250 235 221 / var(--tw-bg-opacity, 1))}.bg-\[\#FBEFCF\]{--tw-bg-opacity:1;background-color:rgb(251 239 207 / var(--tw-bg-opacity, 1))}.bg-\[\#FCF0D2\]{--tw-bg-opacity:1;background-color:rgb(252 240 210 / var(--tw-bg-opacity, 1))}.bg-\[\#F4F3F8\]{--tw-bg-opacity:1;background-color:rgb(244 243 248 / var(--tw-bg-opacity, 1))}.bg-\[rgba\(52\2c 52\2c 52\2c 0\.14\)\]{background-color:rgba(36,36,44,0.14)}.py-\[5px\]{padding-top:5px;padding-bottom:5px}.text-\[22px\]{font-size:22px}.text-\[\#1F2756\]{--tw-text-opacity:1;color:rgb(31 39 86 / var(--tw-text-opacity, 1))}.text-\[\#24242C\]{--tw-text-opacity:1;color:rgb(36 36 44 / var(--tw-text-opacity, 1))}.text-\[\#40404B\]{--tw-text-opacity:1;color:rgb(64 64 75 / var(--tw-text-opacity, 1))}.text-\[\#43434E\]{--tw-text-opacity:1;color:rgb(67 67 78 / var(--tw-text-opacity, 1))}.text-\[\#5E4400\]{--tw-text-opacity:1;color:rgb(94 68 0 / var(--tw-text-opacity, 1))}.text-\[\#4A4A55\]{--tw-text-opacity:1;color:rgb(74 74 85 / var(--tw-text-opacity, 1))}.text-\[\#6E2014\]{--tw-text-opacity:1;color:rgb(110 32 20 / var(--tw-text-opacity, 1))}.text-\[\#634700\]{--tw-text-opacity:1;color:rgb(99 71 0 / var(--tw-text-opacity, 1))}.text-\[\#7A380C\]{--tw-text-opacity:1;color:rgb(122 56 12 / var(--tw-text-opacity, 1))}.text-\[\#80240F\]{--tw-text-opacity:1;color:rgb(128 36 15 / var(--tw-text-opacity, 1))}.text-\[\#80240F\]{--tw-text-opacity:1;color:rgb(128 36 15 / var(--tw-text-opacity, 1))}.text-\[\#803205\]{--tw-text-opacity:1;color:rgb(128 50 5 / var(--tw-text-opacity, 1))}.text-\[\#803205\]{--tw-text-opacity:1;color:rgb(128 50 5 / var(--tw-text-opacity, 1))}.text-\[\#F1C15F\]{--tw-text-opacity:1;color:rgb(241 193 95 / var(--tw-text-opacity, 1))}.text-\[\#1E1E28\]{--tw-text-opacity:1;color:rgb(30 30 40 / var(--tw-text-opacity, 1))}.text-\[\#1E1E28\]\/70{color:rgb(30 30 40 / 0.7)}.text-\[\#1E1E28\]\/75{color:rgb(30 30 40 / 0.75)}.decoration-\[\#80240F\]\/40{text-decoration-color:rgb(128 36 15 / 0.4)}.accent-\[\#1F2756\]{accent-color:#1F2756}.shadow-\[0_0_0_3px_rgba\(0\2c 62\2c 7\2c 0\.12\)\]{--tw-shadow:0 0 0 3px rgba(31,39,86,0.12);--tw-shadow-colored:0 0 0 3px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_1px_2px_rgba\(52\2c 52\2c 52\2c 0\.10\)\2c inset_0_-1px_0_rgba\(52\2c 52\2c 52\2c 0\.06\)\]{--tw-shadow:0 1px 2px rgba(36,36,44,0.10),inset 0 -1px 0 rgba(36,36,44,0.06);--tw-shadow-colored:0 1px 2px var(--tw-shadow-color), inset 0 -1px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]{--tw-shadow:0 2px 6px rgba(31,39,86,0.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-\[\#1F2756\]{--tw-ring-opacity:1;--tw-ring-color:rgb(31 39 86 / var(--tw-ring-opacity, 1))}.ring-\[\#E9C3B8\]{--tw-ring-opacity:1;--tw-ring-color:rgb(233 195 184 / var(--tw-ring-opacity, 1))}.ring-\[\#EBC39F\]{--tw-ring-opacity:1;--tw-ring-color:rgb(235 195 159 / var(--tw-ring-opacity, 1))}.ring-\[\#F1C15F\]{--tw-ring-opacity:1;--tw-ring-color:rgb(241 193 95 / var(--tw-ring-opacity, 1))}.ring-\[\#F1D9A0\]{--tw-ring-opacity:1;--tw-ring-color:rgb(241 217 160 / var(--tw-ring-opacity, 1))}.ring-offset-\[\#1F2756\]{--tw-ring-offset-color:#1F2756}.ring-offset-\[\#F4F3F8\]{--tw-ring-offset-color:#F4F3F8}.placeholder\:text-\[\#4A4A55\]::placeholder{--tw-text-opacity:1;color:rgb(74 74 85 / var(--tw-text-opacity, 1))}.hover\:border-\[\#1F2756\]:hover{--tw-border-opacity:1;border-color:rgb(31 39 86 / var(--tw-border-opacity, 1))}.hover\:border-\[\#1F2756\]\/40:hover{border-color:rgb(31 39 86 / 0.4)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover{border-color:rgba(36,36,44,0.12)}.hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.28\)\]:hover{border-color:rgba(36,36,44,0.28)}.hover\:bg-\[\#F1C15F\]\/\[0\.03\]:hover{background-color:rgb(241 193 95 / 0.03)}.hover\:bg-\[\#F3CA76\]:hover{--tw-bg-opacity:1;background-color:rgb(243 202 118 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#EAE9F1\]:hover{--tw-bg-opacity:1;background-color:rgb(234 233 241 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#F3CA76\]:hover{--tw-bg-opacity:1;background-color:rgb(243 202 118 / var(--tw-bg-opacity, 1))}.hover\:bg-\[\#EFEEF4\]:hover{--tw-bg-opacity:1;background-color:rgb(239 238 244 / var(--tw-bg-opacity, 1))}.hover\:text-\[\#1F2756\]:hover{--tw-text-opacity:1;color:rgb(31 39 86 / var(--tw-text-opacity, 1))}.hover\:text-\[\#24242C\]:hover{--tw-text-opacity:1;color:rgb(36 36 44 / var(--tw-text-opacity, 1))}.focus\:border-\[\#1F2756\]:focus{--tw-border-opacity:1;border-color:rgb(31 39 86 / var(--tw-border-opacity, 1))}.focus\:ring-\[\#1F2756\]\/15:focus{--tw-ring-color:rgb(31 39 86 / 0.15)}.focus\:ring-\[\#1F2756\]\/20:focus{--tw-ring-color:rgb(31 39 86 / 0.2)}.focus-visible\:ring-\[\#1F2756\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(31 39 86 / var(--tw-ring-opacity, 1))}.focus-visible\:ring-\[\#F1C15F\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(241 193 95 / var(--tw-ring-opacity, 1))}.focus-visible\:ring-offset-\[\#1F2756\]:focus-visible{--tw-ring-offset-color:#1F2756}.focus-visible\:ring-offset-\[\#F4F3F8\]:focus-visible{--tw-ring-offset-color:#F4F3F8}.active\:bg-\[\#EFB643\]:active{--tw-bg-opacity:1;background-color:rgb(229 166 50 / var(--tw-bg-opacity, 1))}.enabled\:hover\:bg-\[\#F1C15F\]:hover:enabled{--tw-bg-opacity:1;background-color:rgb(241 193 95 / var(--tw-bg-opacity, 1))}.enabled\:hover\:text-\[\#1E1E28\]:hover:enabled{--tw-text-opacity:1;color:rgb(30 30 40 / var(--tw-text-opacity, 1))}.enabled\:hover\:shadow-\[0_2px_6px_rgba\(0\2c 62\2c 7\2c 0\.22\)\]:hover:enabled{--tw-shadow:0 2px 6px rgba(31,39,86,0.22);--tw-shadow-colored:0 2px 6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.enabled\:active\:bg-\[\#EFB643\]:active:enabled{--tw-bg-opacity:1;background-color:rgb(229 166 50 / var(--tw-bg-opacity, 1))}.disabled\:border-\[\#C8C7D5\]:disabled{--tw-border-opacity:1;border-color:rgb(200 199 213 / var(--tw-border-opacity, 1))}.disabled\:bg-\[\#E3E2EC\]:disabled{--tw-bg-opacity:1;background-color:rgb(227 226 236 / var(--tw-bg-opacity, 1))}.disabled\:bg-\[\#F1C15F\]\/35:disabled{background-color:rgb(241 193 95 / 0.35)}.disabled\:bg-\[\#EFEEF5\]:disabled{--tw-bg-opacity:1;background-color:rgb(239 238 245 / var(--tw-bg-opacity, 1))}.disabled\:text-\[\#4A4A55\]:disabled{--tw-text-opacity:1;color:rgb(74 74 85 / var(--tw-text-opacity, 1))}.disabled\:text-\[\#1E1E28\]\/70:disabled{color:rgb(30 30 40 / 0.7)}.disabled\:hover\:border-\[rgba\(52\2c 52\2c 52\2c 0\.12\)\]:hover:disabled{border-color:rgba(36,36,44,0.12)}@media (min-width:640px){.sm\:grid-cols-\[180px_1fr_1fr\]{grid-template-columns:180px 1fr 1fr}.sm\:grid-cols-\[180px_1fr_32px\]{grid-template-columns:180px 1fr 32px}.sm\:grid-cols-\[56px_minmax\(0\2c 1fr\)_280px\]{grid-template-columns:56px minmax(0,1fr) 280px}.sm\:pl-\[120px\]{padding-left:120px}}@media (min-width:768px){.md\:w-\[360px\]{width:360px}}@media (min-width:1024px){.lg\:min-h-\[32px\]{min-height:32px}}`;
 
 /* Home, navigation, filter and menus. Exact values live here so every size reads from one place.
    Phone is the base. 768 and up is tablet, 1280 and up is desktop, 1360 and up adds Up next. */
 const HOME_CSS = String.raw`
 .lt-app{height:100vh;height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-.lt-app button,.lt-app a,.lt-app input,.lt-app select{touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,62,7,.08)}
+.lt-app button,.lt-app a,.lt-app input,.lt-app select{touch-action:manipulation;-webkit-tap-highlight-color:rgba(var(--ch-night-c),.08)}
 .lt-num{font-variant-numeric:tabular-nums}
-.lt-skip{position:fixed;left:12px;top:-60px;z-index:70;padding:11px 16px;border-radius:10px;background:#FFFFFF;color:#003E07;font-size:15px;line-height:22px;font-weight:650;box-shadow:0 0 0 2px #003E07}
+.lt-skip{position:fixed;left:12px;top:-60px;z-index:70;padding:11px 16px;border-radius:10px;background:var(--card);color:var(--night);font-size:15px;line-height:22px;font-weight:650;box-shadow:0 0 0 2px var(--night)}
 .lt-skip:focus{top:12px;outline:none}
-.lt-mark{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:-.01em;color:#003E07;line-height:1.2}
+.lt-mark{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.01em;color:var(--night);line-height:1.2}
 .lt-ring:focus{outline:none}
-.lt-ring:focus-visible{outline:2px solid #003E07;outline-offset:2px}
+.lt-ring:focus-visible{outline:2px solid var(--night);outline-offset:2px}
 
 /* Shell: phone top bar and bottom nav */
-.lt-top{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px 16px;background:#FFFDF7}
+.lt-top{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 2px 16px;background:var(--page)}
 .lt-top .lt-mark{font-size:22px;display:inline-flex;align-items:center;min-height:44px;border-radius:6px}
 .lt-top-right{display:flex;align-items:center;gap:4px}
 .lt-hit{display:inline-flex;min-width:44px;height:44px;align-items:center;justify-content:center;border-radius:22px}
-.lt-demo-pill{display:inline-flex;height:36px;align-items:center;gap:6px;padding:0 13px 0 11px;border-radius:18px;background:#F1EEE4;color:#343434;font-size:15px;line-height:21px;font-weight:650}
-.lt-demo-pill svg{width:16px;height:16px;color:#4F4D48}
-.lt-hit:hover .lt-demo-pill{background:#E9E4D6}
-.lt-jm{display:inline-flex;width:36px;height:36px;flex-shrink:0;align-items:center;justify-content:center;border-radius:50%;background:#003E07;color:#ECB748;font-size:14px;line-height:20px;font-weight:700}
-.lt-bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:1px solid rgba(52,52,40,.13);background:#FFFDF7;padding-bottom:env(safe-area-inset-bottom)}
+.lt-demo-pill{display:inline-flex;height:36px;align-items:center;gap:6px;padding:0 13px 0 11px;border-radius:18px;background:var(--c-ecebf3);color:var(--ink);font-size:15px;line-height:21px;font-weight:650}
+.lt-demo-pill svg{width:16px;height:16px;color:var(--c-43434e)}
+.lt-hit:hover .lt-demo-pill{background:var(--c-e2e1ec)}
+.lt-jm{display:inline-flex;width:36px;height:36px;flex-shrink:0;align-items:center;justify-content:center;border-radius:50%;background:var(--night);color:var(--c-fff7e8);font-size:14px;line-height:20px;font-weight:700}
+.lt-bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;border-top:1px solid rgba(var(--ch-ink-c),.13);background:var(--page);padding-bottom:env(safe-area-inset-bottom)}
 .lt-bottom ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.lt-bottom a{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;color:#3F3D39;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
-.lt-bottom a[aria-current]{color:#003E07;font-weight:700}
+.lt-bottom a{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;color:var(--c-383843);font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
+.lt-bottom a[aria-current]{color:var(--night);font-weight:700}
 .lt-bottom a:focus-visible{outline-offset:-3px;border-radius:12px}
 .lt-bottom svg{width:22px;height:22px}
-.lt-edge{position:absolute;top:-1px;left:50%;width:36px;height:3px;margin-left:-18px;border-radius:0 0 3px 3px;background:#ECB748}
+.lt-edge{position:absolute;top:-1px;left:50%;width:36px;height:3px;margin-left:-18px;border-radius:0 0 3px 3px;background:var(--amber)}
 .lt-ico{position:relative;display:inline-flex}
-.lt-badge{position:absolute;left:calc(100% - 3px);top:-7px;display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;padding:0 5px;border-radius:9px;background:#ECB748;color:#343434;font-size:12px;line-height:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.lt-badge{position:absolute;left:calc(100% - 3px);top:-7px;display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;padding:0 5px;border-radius:9px;background:var(--amber);color:var(--ink);font-size:12px;line-height:18px;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* Shell: tablet rail and desktop sidebar */
 .lt-side{display:none}
@@ -94,29 +94,29 @@ const HOME_CSS = String.raw`
 .lt-home{padding:4px 16px calc(92px + env(safe-area-inset-bottom))}
 .lt-offline~main .lt-home{padding-top:14px}
 .lt-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.lt-h1{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.01em;color:#003E07}
-.lt-date{font-size:15px;line-height:21px;font-weight:600;color:#4F4D48;white-space:nowrap}
+.lt-h1{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.01em;color:var(--night)}
+.lt-date{font-size:15px;line-height:21px;font-weight:600;color:var(--c-43434e);white-space:nowrap}
 .lt-search{display:none}
 
 /* Tabs */
-.lt-tabs{position:relative;display:flex;align-items:center;width:100%;padding:3px;border:1px solid rgba(52,52,40,.13);border-radius:16px}
-.lt-tab{position:relative;z-index:1;display:inline-flex;flex:1 1 0;min-width:0;height:44px;align-items:center;justify-content:center;gap:7px;border-radius:12px;color:#3F3D39;font-size:15px;line-height:21px;font-weight:600;white-space:nowrap}
+.lt-tabs{position:relative;display:flex;align-items:center;width:100%;padding:3px;border:1px solid rgba(var(--ch-ink-c),.13);border-radius:16px}
+.lt-tab{position:relative;z-index:1;display:inline-flex;flex:1 1 0;min-width:0;height:44px;align-items:center;justify-content:center;gap:7px;border-radius:12px;color:var(--c-383843);font-size:15px;line-height:21px;font-weight:600;white-space:nowrap}
 .lt-tab[data-tab=week]{flex-grow:1.18}
-.lt-tab:not([aria-selected=true]):hover{background:#F4F1E7;color:#343434}
-.lt-tab:not([aria-selected=true]):active{background:#ECE8DB;color:#343434}
+.lt-tab:not([aria-selected=true]):hover{background:var(--c-ecebf3);color:var(--ink)}
+.lt-tab:not([aria-selected=true]):active{background:var(--c-e5e4ee);color:var(--ink)}
 .lt-tab:focus{outline:none}
-.lt-tab:focus-visible{z-index:2;outline:2px solid #003E07;outline-offset:2px}
-.lt-tab[aria-selected=true]{color:#FFF8E3;font-weight:700}
-.lt-tab-n{color:#4F4D48;font-weight:600;font-variant-numeric:tabular-nums}
-.lt-tab[aria-selected=true] .lt-tab-n{color:#ECB748;font-weight:700}
+.lt-tab:focus-visible{z-index:2;outline:2px solid var(--night);outline-offset:2px}
+.lt-tab[aria-selected=true]{color:var(--ink-on-amber);font-weight:700}
+.lt-tab-n{color:var(--c-43434e);font-weight:600;font-variant-numeric:tabular-nums}
+.lt-tab[aria-selected=true] .lt-tab-n{color:var(--ink-on-amber);font-weight:700}
 .lt-hold{display:inline-grid;justify-items:center}
 .lt-hold::after{content:attr(data-hold);height:0;overflow:hidden;visibility:hidden;pointer-events:none}
 .lt-tab .lt-hold::after{font-weight:700}
 .lt-tab .lt-tab-n.lt-hold::after{font-weight:700}
-.lt-div{flex:0 0 1px;width:1px;height:20px;background:rgba(52,52,40,.2)}
+.lt-div{flex:0 0 1px;width:1px;height:20px;background:rgba(var(--ch-ink-c),.2)}
 .lt-div[data-off]{opacity:0}
 .lt-fill{position:absolute;inset:3px;pointer-events:none}
-.lt-fill i{position:absolute;left:0;top:0;height:100%;background:#003E07;transform-origin:0 0}
+.lt-fill i{position:absolute;left:0;top:0;height:100%;background:var(--amber);transform-origin:0 0}
 .lt-tabs[data-anim] .lt-fill i{transition:transform .18s ease-out}
 .lt-tabs[data-anim] .lt-tab,.lt-tabs[data-anim] .lt-tab-n{transition:color .18s ease-out}
 .lt-tabs[data-anim] .lt-div{transition:opacity .18s ease-out}
@@ -124,45 +124,45 @@ const HOME_CSS = String.raw`
 
 /* Sort and Filter */
 .lt-tools{position:relative;display:flex;height:44px;align-items:center;justify-content:space-between;margin:4px 0 2px;padding:0 4px}
-.lt-tool{display:inline-flex;height:44px;align-items:center;gap:7px;border-radius:8px;color:#343434;font-size:15px;line-height:21px;font-weight:600;white-space:nowrap}
-.lt-tool svg{width:17px;height:17px;color:#4F4D48}
-.lt-tool:hover,.lt-tool:hover svg,.lt-tool[aria-expanded=true],.lt-tool[aria-expanded=true] svg{color:#003E07}
+.lt-tool{display:inline-flex;height:44px;align-items:center;gap:7px;border-radius:8px;color:var(--ink);font-size:15px;line-height:21px;font-weight:600;white-space:nowrap}
+.lt-tool svg{width:17px;height:17px;color:var(--c-43434e)}
+.lt-tool:hover,.lt-tool:hover svg,.lt-tool[aria-expanded=true],.lt-tool[aria-expanded=true] svg{color:var(--night)}
 .lt-anchor{position:relative}
 .lt-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:36px;margin:2px 0 10px}
-.lt-chip{position:relative;display:inline-flex;height:34px;align-items:center;gap:6px;padding:0 9px 0 13px;border-radius:10px;border:1px solid rgba(0,62,7,.22);background:#E6EFE4;color:#003E07;font-size:15px;line-height:21px;font-weight:600}
+.lt-chip{position:relative;display:inline-flex;height:34px;align-items:center;gap:6px;padding:0 9px 0 13px;border-radius:10px;border:1px solid rgba(var(--ch-night-c),.22);background:var(--c-e5e8f5);color:var(--night);font-size:15px;line-height:21px;font-weight:600}
 .lt-chip::before{content:"";position:absolute;inset:-6px 0}
-.lt-chip:hover{background:#DAE7D7}
+.lt-chip:hover{background:var(--c-d8dcf0)}
 .lt-chip svg{width:16px;height:16px}
-.lt-of{color:#4F4D48;font-size:15px;line-height:21px;font-weight:550;font-variant-numeric:tabular-nums}
+.lt-of{color:var(--c-43434e);font-size:15px;line-height:21px;font-weight:550;font-variant-numeric:tabular-nums}
 
 /* List and rows */
-.lt-list{border-radius:16px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(60,50,20,.08),0 2px 8px rgba(60,50,20,.07)}
+.lt-list{border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(var(--ch-1c1e42-c),.08),0 2px 8px rgba(var(--ch-1c1e42-c),.07)}
 .lt-list>li{position:relative}
-.lt-list>li+li::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:1px;background:rgba(52,52,40,.11);pointer-events:none}
+.lt-list>li+li::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:1px;background:rgba(var(--ch-ink-c),.11);pointer-events:none}
 .lt-row{display:grid;width:100%;grid-template-columns:36px minmax(0,1fr) auto;grid-template-areas:"tile name time" "tile mid mid";column-gap:13px;align-items:start;padding:14px 16px;text-align:left}
 .lt-list>li:first-child>.lt-row{border-top-left-radius:16px;border-top-right-radius:16px}
 .lt-list>li:last-child>.lt-row{border-bottom-left-radius:16px;border-bottom-right-radius:16px}
-.lt-row:hover{background:#FBF8EE}
+.lt-row:hover{background:var(--c-f7f6fb)}
 .lt-row:focus{outline:none}
-.lt-row:focus-visible{outline:2px solid #003E07;outline-offset:-2px}
+.lt-row:focus-visible{outline:2px solid var(--night);outline-offset:-2px}
 .lt-tile{grid-area:tile;display:inline-flex;width:36px;height:36px;flex-shrink:0;align-items:center;justify-content:center;border-radius:10px}
 .lt-tile svg{width:19px;height:19px}
-.lt-name{grid-area:name;min-width:0;color:#343434;font-size:16px;line-height:23px;font-weight:700;overflow-wrap:anywhere}
+.lt-name{grid-area:name;min-width:0;color:var(--ink);font-size:16px;line-height:23px;font-weight:700;overflow-wrap:anywhere}
 .lt-mid{grid-area:mid;min-width:0}
-.lt-issue{display:block;color:#3F3D39;font-size:15px;line-height:21px;font-weight:550}
+.lt-issue{display:block;color:var(--c-383843);font-size:15px;line-height:21px;font-weight:550}
 .lt-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .lt-time{grid-area:time;font-size:15px;line-height:23px;font-weight:650;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lt-time[data-band=overdue]{font-weight:700}
 .lt-ago{display:none}
-.lt-tag{display:inline-flex;flex-shrink:0;align-items:center;gap:6px;padding:2px 9px;border:1px solid rgba(52,52,52,.22);border-radius:8px;background:#FFFFFF;color:#343434;font-size:14px;line-height:20px;font-weight:650;white-space:nowrap}
+.lt-tag{display:inline-flex;flex-shrink:0;align-items:center;gap:6px;padding:2px 9px;border:1px solid rgba(var(--ch-ink-c),.22);border-radius:8px;background:var(--card);color:var(--ink);font-size:14px;line-height:20px;font-weight:650;white-space:nowrap}
 .lt-tag svg{width:14px;height:14px;flex-shrink:0}
 .lt-tag[data-icon]{padding-left:7px}
-.lt-tag[data-kind=risk]{border-color:#DE9C8D;background:#FADFD8;color:#8F2A17;font-weight:700}
+.lt-tag[data-kind=risk]{border-color:var(--c-de9c8d);background:var(--c-fadfd8);color:var(--risk-text);font-weight:700}
 .lt-tag[data-kind=state]{font-weight:600}
 
 /* Risk: the only red box on a page. It sits under the person's name and holds everything about the risk. */
-.lt-risk{overflow:hidden;border:1px solid #DE9C8D;border-radius:14px;background:#FDF0EC;color:#5F1C11}
-.lt-risk-head{display:flex;align-items:center;gap:10px;padding:11px 16px;background:#A23923;color:#FFFFFF;font-size:16px;line-height:23px;font-weight:700}
+.lt-risk{overflow:hidden;border:1px solid var(--c-de9c8d);border-radius:14px;background:var(--c-fdf0ec);color:var(--c-5f1c11)}
+.lt-risk-head{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--risk);color:#FFFFFE;font-size:16px;line-height:23px;font-weight:700}
 .lt-risk-head svg{width:20px;height:20px;flex-shrink:0}
 .lt-risk-head h2{min-width:0;flex:1 1 auto}
 .lt-risk-head span{flex-shrink:0;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -170,64 +170,64 @@ const HOME_CSS = String.raw`
 .lt-risk-body b{font-weight:700}
 
 /* Intakes on phones: a short list, then one page per person */
-.lt-in{margin:0 0 12px;color:#343434;font-size:16px;line-height:22px;font-weight:700}
+.lt-in{margin:0 0 12px;color:var(--ink);font-size:16px;line-height:22px;font-weight:700}
 .lt-in span{margin-left:6px;font-weight:600;font-variant-numeric:tabular-nums}
-.lt-in[data-risk]{color:#8F2A17}
+.lt-in[data-risk]{color:var(--risk-text)}
 .lt-list+.lt-in{margin-top:32px}
 .lt-irow{grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;padding:18px 16px}
-.lt-face{grid-area:tile;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:#003E07;color:#FFF8E3;font-size:15px;line-height:21px;font-weight:700}
-.lt-irow .lt-time{color:#4F4D48;font-weight:600}
+.lt-face{grid-area:tile;display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:var(--night);color:var(--c-fff7e8);font-size:15px;line-height:21px;font-weight:700}
+.lt-irow .lt-time{color:var(--c-43434e);font-weight:600}
 .lt-irow .lt-tags{margin-top:12px}
 .lt-ihead{display:flex;align-items:center;gap:14px;margin:20px 0 24px}
 .lt-ihead .lt-face{width:52px;height:52px;flex-shrink:0;font-size:18px}
-.lt-ihead p{margin-top:2px;color:#4F4D48;font-size:15px;line-height:21px;font-variant-numeric:tabular-nums}
+.lt-ihead p{margin-top:2px;color:var(--c-43434e);font-size:15px;line-height:21px;font-variant-numeric:tabular-nums}
 .lt-sec{margin-top:28px}
-.lt-sec h2{margin-bottom:8px;color:#343434;font-size:16px;line-height:22px;font-weight:700}
-.lt-sec p,.lt-sec li{color:#343434;font-size:16px;line-height:24px}
+.lt-sec h2{margin-bottom:8px;color:var(--ink);font-size:16px;line-height:22px;font-weight:700}
+.lt-sec p,.lt-sec li{color:var(--ink);font-size:16px;line-height:24px}
 .lt-sec li+li{margin-top:6px}
 .lt-acts{display:flex;gap:12px;margin-top:32px}
 .lt-acts .lt-btn{flex:1 1 0;min-height:48px}
-.lt-facts{margin-top:32px;border-top:1px solid rgba(52,52,40,.13)}
-.lt-facts div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(52,52,40,.11);font-size:15px;line-height:21px}
-.lt-facts dt{flex-shrink:0;color:#4F4D48}
-.lt-facts dd{color:#343434;font-weight:650;text-align:right}
+.lt-facts{margin-top:32px;border-top:1px solid rgba(var(--ch-ink-c),.13)}
+.lt-facts div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(var(--ch-ink-c),.11);font-size:15px;line-height:21px}
+.lt-facts dt{flex-shrink:0;color:var(--c-43434e)}
+.lt-facts dd{color:var(--ink);font-weight:650;text-align:right}
 
 /* Drafts: the line under the Contact boxes, and the one toast with a button */
 .lt-draft{display:flex;height:44px;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-8px}
 .lt-draft>span:first-child{display:flex}
-.lt-draft-on{display:inline-flex;align-items:center;gap:8px;color:#3F3D39;font-size:15px;line-height:21px;font-weight:550}
-.lt-draft-on svg{width:16px;height:16px;flex-shrink:0;color:#4F4D48}
-.lt-discard{display:inline-flex;height:44px;align-items:center;margin-right:-10px;padding:0 10px;border-radius:8px;color:#343434;font-size:15px;line-height:21px;font-weight:650}
-button.lt-discard:hover{background:#F4F1E7}
-button.lt-discard:active{background:#ECE8DB}
-.lt-toast-btn{display:inline-flex;flex-shrink:0;height:44px;align-items:center;margin:-12px -10px -12px 0;padding:0 10px;border-radius:8px;color:#ECB748;font-size:15px;line-height:21px;font-weight:650}
-.lt-toast-btn:hover{color:#FFF8E3}
+.lt-draft-on{display:inline-flex;align-items:center;gap:8px;color:var(--c-383843);font-size:15px;line-height:21px;font-weight:550}
+.lt-draft-on svg{width:16px;height:16px;flex-shrink:0;color:var(--c-43434e)}
+.lt-discard{display:inline-flex;height:44px;align-items:center;margin-right:-10px;padding:0 10px;border-radius:8px;color:var(--ink);font-size:15px;line-height:21px;font-weight:650}
+button.lt-discard:hover{background:var(--c-ecebf3)}
+button.lt-discard:active{background:var(--c-e5e4ee)}
+.lt-toast-btn{display:inline-flex;flex-shrink:0;height:44px;align-items:center;margin:-12px -10px -12px 0;padding:0 10px;border-radius:8px;color:var(--amber);font-size:15px;line-height:21px;font-weight:650}
+.lt-toast-btn:hover{color:var(--ink-on-amber)}
 .lt-toast-btn:focus{outline:none}
-.lt-toast-btn:focus-visible{outline:2px solid #ECB748;outline-offset:-4px}
+.lt-toast-btn:focus-visible{outline:2px solid var(--amber);outline-offset:-4px}
 
 .lt-more{display:flex;align-items:center;gap:14px;margin-top:14px}
-.lt-left{color:#4F4D48;font-size:15px;line-height:21px;font-weight:550;font-variant-numeric:tabular-nums}
+.lt-left{color:var(--c-43434e);font-size:15px;line-height:21px;font-weight:550;font-variant-numeric:tabular-nums}
 .lt-next{display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px}
-.lt-next h3{color:#343434;font-size:20px;line-height:26px;font-weight:650}
-.lt-group{margin:20px 0 8px;color:#343434;font-size:16px;line-height:22px;font-weight:650}
+.lt-next h3{color:var(--ink);font-size:20px;line-height:26px;font-weight:650}
+.lt-group{margin:20px 0 8px;color:var(--ink);font-size:16px;line-height:22px;font-weight:650}
 .lt-group:first-child{margin-top:4px}
-.lt-group span{margin-left:6px;color:#4F4D48;font-weight:550;font-variant-numeric:tabular-nums}
+.lt-group span{margin-left:6px;color:var(--c-43434e);font-weight:550;font-variant-numeric:tabular-nums}
 .lt-empty{display:flex;flex-direction:column;align-items:center;padding:44px 20px;text-align:center}
-.lt-empty h2,.lt-empty h3{color:#343434;font-size:20px;line-height:26px;font-weight:650}
-.lt-empty p{max-width:340px;margin-top:6px;color:#3F3D39;font-size:15px;line-height:21px;font-weight:550}
+.lt-empty h2,.lt-empty h3{color:var(--ink);font-size:20px;line-height:26px;font-weight:650}
+.lt-empty p{max-width:340px;margin-top:6px;color:var(--c-383843);font-size:15px;line-height:21px;font-weight:550}
 .lt-empty-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px}
 
 /* Buttons used on Caseload, in Filter and in the menus */
-.lt-btn{position:relative;display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:12px;border:1.5px solid #003E07;background:#FFFFFF;color:#003E07;font-size:15px;line-height:21px;font-weight:650;white-space:nowrap}
+.lt-btn{position:relative;display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:12px;border:1.5px solid var(--night);background:var(--card);color:var(--night);font-size:15px;line-height:21px;font-weight:650;white-space:nowrap}
 .lt-btn svg{width:18px;height:18px}
-.lt-btn:hover{background:#EFF5EE}
-.lt-btn:active{background:#E6EFE4}
+.lt-btn:hover{background:var(--c-eef0f8)}
+.lt-btn:active{background:var(--c-e5e8f5)}
 .lt-btn:active,.lt-hit:active,.lt-chip:active{transform:scale(.98)}
-.lt-btn[data-main]{background:#003E07;color:#FFF8E3}
-.lt-btn[data-main]:hover{background:#0B5214}
-.lt-btn[data-main]:active{background:#002D05}
-.lt-btn[data-plain]{border-color:transparent;background:transparent;color:#343434}
-.lt-btn[data-plain]:hover{background:#F4F1E7}
+.lt-btn[data-main]{background:var(--amber);color:var(--ink-on-amber)}
+.lt-btn[data-main]:hover{background:var(--c-f3ca76)}
+.lt-btn[data-main]:active{background:var(--c-efb643)}
+.lt-btn[data-plain]{border-color:transparent;background:transparent;color:var(--ink)}
+.lt-btn[data-plain]:hover{background:var(--c-ecebf3)}
 
 /* Up next */
 .lt-upnext{display:none}
@@ -240,13 +240,13 @@ button.lt-discard:active{background:#ECE8DB}
 @keyframes lt-dim{from{opacity:0}to{opacity:1}}
 @keyframes lt-undim{from{opacity:1}to{opacity:0}}
 .lt-scrim{position:fixed;inset:0;z-index:40}
-.lt-panel{z-index:41;display:flex;flex-direction:column;background:#FFFDF7;color:#343434;overscroll-behavior:contain}
+.lt-panel{z-index:41;display:flex;flex-direction:column;background:var(--page);color:var(--ink);overscroll-behavior:contain}
 .lt-panel:focus{outline:none}
-.lt-panel[data-as=sheet]{position:fixed;left:0;right:0;bottom:0;max-height:calc(100dvh - 40px);border-radius:26px 26px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 32px rgba(60,50,20,.18);animation:lt-up .24s ease-out}
+.lt-panel[data-as=sheet]{position:fixed;left:0;right:0;bottom:0;max-height:calc(100dvh - 40px);border-radius:26px 26px 0 0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -8px 32px rgba(var(--ch-1c1e42-c),.18);animation:lt-up .24s ease-out}
 .lt-panel[data-as=sheet][data-closing]{animation:lt-down .18s ease-in forwards}
-.lt-scrim[data-as=sheet]{background:rgba(52,52,40,.42);animation:lt-dim .24s ease-out}
+.lt-scrim[data-as=sheet]{background:rgba(var(--ch-ink-c),.42);animation:lt-dim .24s ease-out}
 .lt-scrim[data-as=sheet][data-closing]{animation:lt-undim .18s ease-in forwards}
-.lt-panel[data-as=pop]{position:absolute;border-radius:16px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(60,50,20,.1),0 4px 12px rgba(60,50,20,.08),0 16px 40px rgba(60,50,20,.16);animation:lt-in .24s ease-out}
+.lt-panel[data-as=pop]{position:absolute;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(var(--ch-1c1e42-c),.1),0 4px 12px rgba(var(--ch-1c1e42-c),.08),0 16px 40px rgba(var(--ch-1c1e42-c),.16);animation:lt-in .24s ease-out}
 .lt-panel[data-as=pop][data-closing]{animation:lt-out .18s ease-in forwards}
 .lt-panel[data-as=pop][data-at=below-left]{left:0;top:calc(100% + 4px);transform-origin:0 0}
 .lt-panel[data-as=pop][data-at=below-right]{right:0;top:calc(100% + 4px);transform-origin:100% 0}
@@ -254,57 +254,57 @@ button.lt-discard:active{background:#ECE8DB}
 .lt-menu{width:320px;max-width:calc(100vw - 32px)}
 .lt-panel[data-as=sheet].lt-menu{width:auto;max-width:none}
 .lt-sheet-head{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 4px 20px}
-.lt-sheet-title{color:#003E07;font-size:21px;line-height:28px;font-weight:700}
+.lt-sheet-title{color:var(--night);font-size:21px;line-height:28px;font-weight:700}
 .lt-sheet-title:focus{outline:none}
-.lt-x{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px;color:#4F4D48}
-.lt-x:hover{background:#F4F1E7;color:#343434}
+.lt-x{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:12px;color:var(--c-43434e)}
+.lt-x:hover{background:var(--c-ecebf3);color:var(--ink)}
 .lt-x svg{width:20px;height:20px}
 .lt-menu-list{padding:6px}
-.lt-item{display:flex;width:100%;min-height:44px;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:10px;text-align:left;color:#343434}
-.lt-item:hover{background:#F4F1E7}
+.lt-item{display:flex;width:100%;min-height:44px;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:10px;text-align:left;color:var(--ink)}
+.lt-item:hover{background:var(--c-ecebf3)}
 .lt-item:focus{outline:none}
-.lt-item:focus-visible{outline:2px solid #003E07;outline-offset:-2px}
-.lt-item>svg{width:18px;height:18px;margin-top:2px;flex-shrink:0;color:#4F4D48}
-.lt-item[aria-checked=true]>svg{color:#003E07}
+.lt-item:focus-visible{outline:2px solid var(--night);outline-offset:-2px}
+.lt-item>svg{width:18px;height:18px;margin-top:2px;flex-shrink:0;color:var(--c-43434e)}
+.lt-item[aria-checked=true]>svg{color:var(--night)}
 .lt-item b{display:block;font-size:15px;line-height:21px;font-weight:650}
-.lt-item small{display:block;color:#3F3D39;font-size:15px;line-height:21px;font-weight:550}
-.lt-rule{height:1px;margin:6px 12px;background:rgba(52,52,40,.11)}
-.lt-foot-note{padding:2px 18px 16px;color:#3F3D39;font-size:15px;line-height:21px;font-weight:550}
-.lt-modal{position:fixed;left:50%;top:50%;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:0;translate:-50% -50%;overflow-y:auto;border-radius:16px;background:#FFFFFF;box-shadow:0 0 0 1px rgba(60,50,20,.1),0 16px 40px rgba(60,50,20,.2);animation:lt-in .24s ease-out}
+.lt-item small{display:block;color:var(--c-383843);font-size:15px;line-height:21px;font-weight:550}
+.lt-rule{height:1px;margin:6px 12px;background:rgba(var(--ch-ink-c),.11)}
+.lt-foot-note{padding:2px 18px 16px;color:var(--c-383843);font-size:15px;line-height:21px;font-weight:550}
+.lt-modal{position:fixed;left:50%;top:50%;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:0;translate:-50% -50%;overflow-y:auto;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(var(--ch-1c1e42-c),.1),0 16px 40px rgba(var(--ch-1c1e42-c),.2);animation:lt-in .24s ease-out}
 .lt-modal[data-closing]{animation:lt-out .18s ease-in forwards}
 
 /* Filter */
 .lt-filter[data-as=pop]{width:400px}
 .lt-filter-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 20px 16px}
-.lt-flabel{display:block;margin:14px 0 8px;color:#343434;font-size:15px;line-height:21px;font-weight:650}
+.lt-flabel{display:block;margin:14px 0 8px;color:var(--ink);font-size:15px;line-height:21px;font-weight:650}
 .lt-flabel:first-child{margin-top:4px}
 .lt-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .lt-due{display:flex;flex-wrap:wrap;gap:8px}
 .lt-due .lt-opt{flex:1 1 auto}
-.lt-opt{display:flex;min-width:0;height:48px;align-items:center;gap:9px;padding:0 12px;border:1.5px solid #E7E3D6;border-radius:12px;background:#FFFFFF;color:#343434;font-size:15px;line-height:21px;font-weight:600;text-align:left}
-.lt-opt svg{width:18px;height:18px;flex-shrink:0;color:#4F4D48}
-.lt-opt span:last-child{margin-left:auto;color:#6B6862;font-variant-numeric:tabular-nums}
-.lt-opt:hover:not(:disabled):not([aria-pressed=true]){border-color:#CFC9B8;background:#FBF8EE}
-.lt-opt[aria-pressed=true],.lt-opt[aria-pressed=true] svg,.lt-opt[aria-pressed=true] span:last-child{color:#003E07}
-.lt-opt[aria-pressed=true]{border-color:#003E07;background:#E6EFE4;font-weight:700}
-.lt-opt:disabled{color:#6B6862;cursor:not-allowed}
-.lt-opt:disabled svg{color:#6B6862}
+.lt-opt{display:flex;min-width:0;height:48px;align-items:center;gap:9px;padding:0 12px;border:1.5px solid var(--c-e1e0ea);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;line-height:21px;font-weight:600;text-align:left}
+.lt-opt svg{width:18px;height:18px;flex-shrink:0;color:var(--c-43434e)}
+.lt-opt span:last-child{margin-left:auto;color:var(--c-4a4a55);font-variant-numeric:tabular-nums}
+.lt-opt:hover:not(:disabled):not([aria-pressed=true]){border-color:var(--c-c9c8d6);background:var(--c-f7f6fb)}
+.lt-opt[aria-pressed=true],.lt-opt[aria-pressed=true] svg,.lt-opt[aria-pressed=true] span:last-child{color:var(--night)}
+.lt-opt[aria-pressed=true]{border-color:var(--night);background:var(--c-e5e8f5);font-weight:700}
+.lt-opt:disabled{color:var(--c-4a4a55);cursor:not-allowed}
+.lt-opt:disabled svg{color:var(--c-4a4a55)}
 .lt-psearch{position:relative}
-.lt-psearch svg{position:absolute;left:13px;top:15px;width:18px;height:18px;color:#4F4D48;pointer-events:none}
-.lt-psearch input{width:100%;height:48px;padding:0 12px 0 40px;border:1.5px solid #E7E3D6;border-radius:12px;background:#FFFFFF;color:#343434;font-size:16px;line-height:23px;font-weight:550}
-.lt-psearch input::placeholder,.lt-search input::placeholder{color:#6B6862;opacity:1}
-.lt-psearch input:focus{outline:2px solid #003E07;outline-offset:-1px;border-color:#003E07}
-.lt-plist{margin-top:8px;border:1.5px solid #E7E3D6;border-radius:12px;background:#FFFFFF;padding:4px}
-.lt-pgroup{padding:10px 10px 4px;color:#4F4D48;font-size:14px;line-height:20px;font-weight:550}
+.lt-psearch svg{position:absolute;left:13px;top:15px;width:18px;height:18px;color:var(--c-43434e);pointer-events:none}
+.lt-psearch input{width:100%;height:48px;padding:0 12px 0 40px;border:1.5px solid var(--c-e1e0ea);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;line-height:23px;font-weight:550}
+.lt-psearch input::placeholder,.lt-search input::placeholder{color:var(--c-4a4a55);opacity:1}
+.lt-psearch input:focus{outline:2px solid var(--night);outline-offset:-1px;border-color:var(--night)}
+.lt-plist{margin-top:8px;border:1.5px solid var(--c-e1e0ea);border-radius:12px;background:var(--card);padding:4px}
+.lt-pgroup{padding:10px 10px 4px;color:var(--c-43434e);font-size:14px;line-height:20px;font-weight:550}
 .lt-popt{display:flex;min-height:44px;align-items:center;gap:8px;padding:0 10px;border-radius:8px;font-size:15px;line-height:21px;font-weight:600;cursor:pointer}
-.lt-popt[data-active]{background:#F4F1E7}
-.lt-popt[aria-selected=true]{background:#E6EFE4;color:#003E07;font-weight:700}
-.lt-popt[aria-selected=true][data-active]{background:#DAE7D7}
-.lt-popt[aria-disabled=true]{color:#6B6862;cursor:not-allowed}
+.lt-popt[data-active]{background:var(--c-ecebf3)}
+.lt-popt[aria-selected=true]{background:var(--c-e5e8f5);color:var(--night);font-weight:700}
+.lt-popt[aria-selected=true][data-active]{background:var(--c-d8dcf0)}
+.lt-popt[aria-disabled=true]{color:var(--c-4a4a55);cursor:not-allowed}
 .lt-popt svg{width:17px;height:17px}
-.lt-popt span:last-child{margin-left:auto;color:#6B6862;font-variant-numeric:tabular-nums}
-.lt-popt[aria-selected=true] span:last-child{color:#003E07}
-.lt-filter-foot{display:flex;gap:10px;padding:12px 20px 16px;border-top:1px solid rgba(52,52,40,.11)}
+.lt-popt span:last-child{margin-left:auto;color:var(--c-4a4a55);font-variant-numeric:tabular-nums}
+.lt-popt[aria-selected=true] span:last-child{color:var(--night)}
+.lt-filter-foot{display:flex;gap:10px;padding:12px 20px 16px;border-top:1px solid rgba(var(--ch-ink-c),.11)}
 .lt-filter-foot .lt-btn{min-height:48px}
 .lt-filter-foot .lt-btn[data-main]{flex:1 1 auto}
 
@@ -312,17 +312,17 @@ button.lt-discard:active{background:#ECE8DB}
 @media (min-width:768px){
 .lt-top,.lt-bottom{display:none}
 .lt-offline~main .lt-home{padding-top:24px}
-.lt-side{position:relative;z-index:20;display:flex;width:76px;flex-shrink:0;flex-direction:column;align-items:center;padding:20px 0 16px;border-right:1px solid rgba(52,52,40,.13);background:#FFFDF7}
+.lt-side{position:relative;z-index:20;display:flex;width:76px;flex-shrink:0;flex-direction:column;align-items:center;padding:20px 0 16px;border-right:1px solid rgba(var(--ch-ink-c),.13);background:var(--page)}
 .lt-side .lt-mark{display:inline-flex;width:48px;height:44px;align-items:center;justify-content:center;border-radius:12px;font-size:23px}
 .lt-side-nav{display:flex;flex-direction:column;gap:6px;margin-top:16px}
-.lt-side-nav a,.lt-side-demo,.lt-side-me{position:relative;display:flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:14px;color:#3F3D39;font-size:15px;line-height:21px;font-weight:600}
-.lt-side-nav svg,.lt-side-demo svg{width:22px;height:22px;color:#76736B}
-.lt-side-nav a:hover,.lt-side-demo:hover,.lt-side-me:hover{background:#F4F1E7;color:#343434}
-.lt-side-nav a[aria-current],.lt-side-nav a[aria-current] svg{color:#003E07}
-.lt-side-nav a[aria-current]{background:#E6EFE4;font-weight:700}
+.lt-side-nav a,.lt-side-demo,.lt-side-me{position:relative;display:flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:14px;color:var(--c-383843);font-size:15px;line-height:21px;font-weight:600}
+.lt-side-nav svg,.lt-side-demo svg{width:22px;height:22px;color:var(--c-5a5a66)}
+.lt-side-nav a:hover,.lt-side-demo:hover,.lt-side-me:hover{background:var(--c-ecebf3);color:var(--ink)}
+.lt-side-nav a[aria-current],.lt-side-nav a[aria-current] svg{color:var(--night)}
+.lt-side-nav a[aria-current]{background:var(--c-e5e8f5);font-weight:700}
 .lt-side-end{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:auto}
 .lt-side-full,.lt-side-extra{display:none}
-.lt-tip::after{content:attr(data-tip);position:absolute;left:calc(100% + 8px);top:50%;z-index:5;padding:5px 10px;border-radius:8px;background:#343434;color:#FFFDF7;font-size:14px;line-height:20px;font-weight:550;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(-50%);pointer-events:none;transition:opacity .15s ease-out,visibility 0s linear .15s}
+.lt-tip::after{content:attr(data-tip);position:absolute;left:calc(100% + 8px);top:50%;z-index:5;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--page);font-size:14px;line-height:20px;font-weight:550;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(-50%);pointer-events:none;transition:opacity .15s ease-out,visibility 0s linear .15s}
 .lt-tip:hover::after,.lt-tip:focus-visible::after{opacity:1;visibility:visible;transition:opacity .15s ease-out .4s,visibility 0s linear .4s}
 .lt-tip:focus-visible::after{transition-delay:0s}
 .lt-tip[aria-expanded=true]::after{opacity:0;visibility:hidden}
@@ -337,10 +337,10 @@ button.lt-discard:active{background:#ECE8DB}
 .lt-row{display:flex;min-height:66px;align-items:center;gap:16px;padding:10px 20px}
 .lt-name{flex:0 0 114px;width:114px}
 .lt-mid{display:flex;flex:1 1 0;flex-wrap:wrap;align-items:center;gap:6px 16px}
-.lt-issue{flex:0 0 auto;width:clamp(192px,calc(100% - 156px),206px);max-width:100%;color:#343434}
+.lt-issue{flex:0 0 auto;width:clamp(192px,calc(100% - 156px),206px);max-width:100%;color:var(--ink)}
 .lt-tags{margin-top:0}
 .lt-time{flex:0 0 auto;min-width:96px;line-height:21px}
-.lt-ago{display:block;color:#4F4D48;font-size:14px;line-height:20px;font-weight:550}
+.lt-ago{display:block;color:var(--c-43434e);font-size:14px;line-height:20px;font-weight:550}
 .lt-next{margin:0 0 12px}
 .lt-panel[data-as=pop].lt-filter{min-height:0}
 }
@@ -352,24 +352,24 @@ button.lt-discard:active{background:#ECE8DB}
 .lt-side .lt-mark{width:auto;height:auto;justify-content:flex-start;padding:0 10px;border-radius:8px;font-size:23px;line-height:30px}
 .lt-side-short{display:none}
 .lt-side-full{display:inline}
-.lt-side-sub{display:block!important;padding:0 10px;color:#4F4D48;font-size:14px;line-height:20px;font-weight:550}
+.lt-side-sub{display:block!important;padding:0 10px;color:var(--c-43434e);font-size:14px;line-height:20px;font-weight:550}
 .lt-side-nav{gap:4px;margin-top:20px}
 .lt-side-nav a{width:auto;height:40px;justify-content:flex-start;gap:11px;padding:0 10px;border-radius:10px}
 .lt-side-nav svg{width:18px;height:18px}
 .lt-side-nav a[data-nav=search]{display:none}
 .lt-side-label{display:inline}
 .lt-side .lt-badge{display:none}
-.lt-side-count{display:inline-block;margin-left:auto;padding:0 8px;border-radius:7px;background:#FAF0D2;color:#6B4E00;font-size:15px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.lt-side-count{display:inline-block;margin-left:auto;padding:0 8px;border-radius:7px;background:var(--c-fbefcf);color:var(--c-5e4400);font-size:15px;line-height:24px;font-weight:700;font-variant-numeric:tabular-nums}
 .lt-side-end{align-items:stretch;gap:8px}
-.lt-side-demo{width:100%;height:auto;justify-content:flex-start;padding:9px 12px 10px;border-radius:12px;background:#F4F1E7;text-align:left;white-space:nowrap}
-.lt-side-demo:hover{background:#ECE8DB}
+.lt-side-demo{width:100%;height:auto;justify-content:flex-start;padding:9px 12px 10px;border-radius:12px;background:var(--c-ecebf3);text-align:left;white-space:nowrap}
+.lt-side-demo:hover{background:var(--c-e5e4ee)}
 .lt-side-demo svg{display:none}
 .lt-side-extra{display:block;min-width:0}
-.lt-side-extra b{display:block;color:#343434;font-size:15px;line-height:21px;font-weight:650}
-.lt-side-extra small{display:block;color:#4F4D48;font-size:14px;line-height:20px;font-weight:550}
+.lt-side-extra b{display:block;color:var(--ink);font-size:15px;line-height:21px;font-weight:650}
+.lt-side-extra small{display:block;color:var(--c-43434e);font-size:14px;line-height:20px;font-weight:550}
 .lt-side-me{width:100%;height:48px;justify-content:flex-start;gap:10px;padding:0 10px 0 8px;border-radius:12px;text-align:left}
 .lt-side-me .lt-jm{width:32px;height:32px}
-.lt-side-me .lt-dots{display:block;width:18px;height:18px;margin-left:auto;color:#76736B}
+.lt-side-me .lt-dots{display:block;width:18px;height:18px;margin-left:auto;color:var(--c-5a5a66)}
 .lt-tip::after{display:none}
 .lt-panel[data-as=pop][data-at=beside]{left:0;bottom:calc(100% + 8px)}
 .lt-home{max-width:1320px;margin:0 auto;padding:24px 48px 40px}
@@ -377,9 +377,9 @@ button.lt-discard:active{background:#ECE8DB}
 .lt-h1{font-size:26px;line-height:34px}
 .lt-date{position:relative;top:3px}
 .lt-search{position:relative;display:block;width:280px;margin-left:auto}
-.lt-search>svg{position:absolute;left:12px;top:11px;width:18px;height:18px;color:#4F4D48;pointer-events:none}
-.lt-search input{width:100%;height:40px;padding:0 40px 0 38px;border:1px solid rgba(52,52,40,.2);border-radius:10px;background:#FFFFFF;color:#343434;font-size:16px;line-height:23px;font-weight:550}
-.lt-search input:focus{outline:2px solid #003E07;outline-offset:-1px;border-color:#003E07}
+.lt-search>svg{position:absolute;left:12px;top:11px;width:18px;height:18px;color:var(--c-43434e);pointer-events:none}
+.lt-search input{width:100%;height:40px;padding:0 40px 0 38px;border:1px solid rgba(var(--ch-ink-c),.2);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px;line-height:23px;font-weight:550}
+.lt-search input:focus{outline:2px solid var(--night);outline-offset:-1px;border-color:var(--night)}
 .lt-search kbd{position:absolute;right:9px;top:8px;pointer-events:none}
 .lt-search .lt-x{position:absolute;right:2px;top:2px;width:36px;height:36px}
 .lt-search .lt-x svg{width:17px;height:17px}
@@ -409,24 +409,24 @@ button.lt-discard:active{background:#ECE8DB}
 .lt-cols[data-upnext]{display:grid;grid-template-columns:minmax(0,1fr) 284px;column-gap:44px;align-items:start}
 .lt-upnext{display:block}
 .lt-upnext-head{display:flex;height:44px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.lt-upnext-head h2{color:#343434;font-size:16px;line-height:22px;font-weight:650}
-.lt-seeall{display:inline-flex;height:44px;align-items:center;gap:6px;border-radius:8px;color:#003E07;font-size:15px;line-height:21px;font-weight:650}
+.lt-upnext-head h2{color:var(--ink);font-size:16px;line-height:22px;font-weight:650}
+.lt-seeall{display:inline-flex;height:44px;align-items:center;gap:6px;border-radius:8px;color:var(--night);font-size:15px;line-height:21px;font-weight:650}
 .lt-seeall svg{width:17px;height:17px}
 .lt-seeall:hover span{text-decoration:underline;text-underline-offset:3px}
 .lt-upnext ul{position:relative}
-.lt-upnext ul::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(52,52,40,.2)}
+.lt-upnext ul::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(var(--ch-ink-c),.2)}
 .lt-up{display:flex;width:100%;height:52px;flex-direction:column;justify-content:center;border-radius:8px;text-align:left;font-size:15px;line-height:21px}
-.lt-up:hover .lt-up-name{color:#003E07;text-decoration:underline;text-underline-offset:3px}
+.lt-up:hover .lt-up-name{color:var(--night);text-decoration:underline;text-underline-offset:3px}
 .lt-up:focus-visible{outline-offset:-1px}
 .lt-up>span{display:flex;justify-content:space-between;gap:10px}
-.lt-up-name{color:#343434;font-weight:650}
-.lt-up-time{color:#4F4D48;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lt-up-issue{color:#3F3D39;font-weight:550}
-.lt-up-issue[data-risk]{color:#8F2A17;font-weight:700}
+.lt-up-name{color:var(--ink);font-weight:650}
+.lt-up-time{color:var(--c-43434e);font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lt-up-issue{color:var(--c-383843);font-weight:550}
+.lt-up-issue[data-risk]{color:var(--risk-text);font-weight:700}
 }
 
 /* Touch screens have no hover, so a tapped row or tab shouldn't stay tinted */
-@media (hover:none){.lt-row:not(:active):hover,.lt-tab:not([aria-selected=true]):not(:active):hover{background:transparent}.lt-tab:not([aria-selected=true]):not(:active):hover{color:#3F3D39}}
+@media (hover:none){.lt-row:not(:active):hover,.lt-tab:not([aria-selected=true]):not(:active):hover{background:transparent}.lt-tab:not([aria-selected=true]):not(:active):hover{color:var(--c-383843)}}
 
 /* Less motion: the device setting or the switch in Settings */
 @media (prefers-reduced-motion:reduce){.lt-panel,.lt-scrim,.lt-modal{animation:lt-dim .12s ease-out!important}.lt-panel[data-closing],.lt-scrim[data-closing],.lt-modal[data-closing]{visibility:hidden;animation:none!important}.lt-tabs .lt-fill i,.lt-tabs .lt-tab,.lt-tabs .lt-tab-n,.lt-tabs .lt-div{transition:none!important}.lt-btn:active,.lt-hit:active,.lt-chip:active{transform:none}}
@@ -437,22 +437,29 @@ button.lt-discard:active{background:#ECE8DB}
 
 const GlobalStyles = () => (
   <style>{`
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&family=Playfair+Display:wght@600;700&display=swap');
-.font-ui{font-family:'Montserrat',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:550}
-.font-display{font-family:'Playfair Display',Georgia,serif} /* wordmark only */
-.lr-h1{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.01em}
-.lr-h2{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:19px;line-height:26px;font-weight:700}
-.lr-h3{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:22px;font-weight:650}
-.lr-b1{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:23px;font-weight:550}
-.lr-b2{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:21px;font-weight:550}
-.lr-b3{font-family:'Montserrat',ui-sans-serif,system-ui,sans-serif;font-size:13px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+@import url('/fonts/fonts.css');
+.font-ui{font-family:'Figtree',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:550}
+.font-display{font-family:'Fraunces',Georgia,serif} /* wordmark only */
+.lr-h1{font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;font-size:26px;line-height:34px;font-weight:700;letter-spacing:-0.01em}
+.lr-h2{font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;font-size:19px;line-height:26px;font-weight:700}
+.lr-h3{font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:22px;font-weight:650}
+.lr-b1{font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:23px;font-weight:550}
+.lr-b2{font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:21px;font-weight:550}
+.lr-b3{font-family:'Figtree',ui-sans-serif,system-ui,sans-serif;font-size:13px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
 /* Type floor (TYP-01): reading text 15px, small labels 14px. Mirrors tailwind.config.js for previews that load a fixed Tailwind build. */
 .text-xs{font-size:14px;line-height:20px}.text-sm{font-size:15px;line-height:21px}.text-base{font-size:16px;line-height:23px}
-/* Montserrat runs light, so text starts at 550, controls at 600 and strong text at 650 */
+/* Figtree: text starts at 550, controls at 600 and strong text at 650 */
 .font-semibold{font-weight:650}
 /* TYP-04, TYP-05, TYP-13 */
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
-h1,h2,h3,.lr-h1,.lr-h2,.lr-h3{text-wrap:balance}p,li{text-wrap:pretty}
+h1,h2,h3,.lr-h1,.lr-h2,.lr-h3{text-wrap:balance}
+.lt-logo{display:inline-block;height:1.08em;width:auto;vertical-align:-.25em;overflow:visible}:root .lt-top .lt-mark{font-size:26px}@media (min-width:1280px){:root .lt-side .lt-mark{font-size:26px;line-height:32px}}:root .lt-mark::after{content:none!important;display:none!important}.lt-fill i{box-shadow:inset 0 0 0 1.5px var(--night)}@media (prefers-color-scheme:dark){.lt-fill i{box-shadow:none}}.lt-ds{color-scheme:light;--amber:#F1C15F;--c-383843:#383843;--c-40404b:#40404B;--c-43434e:#43434E;--c-4a4a55:#4A4A55;--c-5a5a66:#5A5A66;--c-5e4400:#5E4400;--c-5f1c11:#5F1C11;--c-634700:#634700;--c-6e2014:#6E2014;--c-7a380c:#7A380C;--c-7c7c88:#7C7C88;--c-c3c2d1:#C3C2D1;--c-c8c7d5:#C8C7D5;--c-c9c8d6:#C9C8D6;--c-d8dcf0:#D8DCF0;--c-de9c8d:#DE9C8D;--c-e1e0ea:#E1E0EA;--c-e2e1ec:#E2E1EC;--c-e3e2ec:#E3E2EC;--c-e5e4ee:#E5E4EE;--c-e5e8f5:#E5E8F5;--c-e9c3b8:#E9C3B8;--c-e9ebf6:#E9EBF6;--c-eae9f1:#EAE9F1;--c-ecebf3:#ECEBF3;--c-eef0f8:#EEF0F8;--c-efb643:#EFB643;--c-efeef4:#EFEEF4;--c-efeef5:#EFEEF5;--c-f1d9a0:#F1D9A0;--c-f3ca76:#F3CA76;--c-f7f6fb:#F7F6FB;--c-f8ece7:#F8ECE7;--c-fadfd8:#FADFD8;--c-fbefcf:#FBEFCF;--c-fcf0d2:#FCF0D2;--c-fdf0ec:#FDF0EC;--c-fff7e8:#FFF7E8;--card:#FFFFFF;--ch-1c1e42-c:28,30,66;--ch-amber-c:241,193,95;--ch-ink-c:36,36,44;--ch-night-c:31,39,86;--ink:#24242C;--ink-on-amber:#1E1E28;--night:#1F2756;--page:#F4F3F8;--risk:#943220;--risk-text:#80240F;background:#F4F3F8;color:#24242C}@media (prefers-color-scheme:dark){.lt-ds{padding:24px 28px 32px;border-radius:16px}}
+/* Porchlight theme. The amber is the one brand value per mode; everything else follows the pairs below. */
+:root{color-scheme:light dark;--amber:#F1C15F;--c-383843:#383843;--c-40404b:#40404B;--c-43434e:#43434E;--c-4a4a55:#4A4A55;--c-5a5a66:#5A5A66;--c-5e4400:#5E4400;--c-5f1c11:#5F1C11;--c-634700:#634700;--c-6e2014:#6E2014;--c-7a380c:#7A380C;--c-7c7c88:#7C7C88;--c-c3c2d1:#C3C2D1;--c-c8c7d5:#C8C7D5;--c-c9c8d6:#C9C8D6;--c-d8dcf0:#D8DCF0;--c-de9c8d:#DE9C8D;--c-e1e0ea:#E1E0EA;--c-e2e1ec:#E2E1EC;--c-e3e2ec:#E3E2EC;--c-e5e4ee:#E5E4EE;--c-e5e8f5:#E5E8F5;--c-e9c3b8:#E9C3B8;--c-e9ebf6:#E9EBF6;--c-eae9f1:#EAE9F1;--c-ecebf3:#ECEBF3;--c-eef0f8:#EEF0F8;--c-efb643:#EFB643;--c-efeef4:#EFEEF4;--c-efeef5:#EFEEF5;--c-f1d9a0:#F1D9A0;--c-f3ca76:#F3CA76;--c-f7f6fb:#F7F6FB;--c-f8ece7:#F8ECE7;--c-fadfd8:#FADFD8;--c-fbefcf:#FBEFCF;--c-fcf0d2:#FCF0D2;--c-fdf0ec:#FDF0EC;--c-fff7e8:#FFF7E8;--card:#FFFFFF;--ch-1c1e42-c:28,30,66;--ch-amber-c:241,193,95;--ch-ink-c:36,36,44;--ch-night-c:31,39,86;--ink:#24242C;--ink-on-amber:#1E1E28;--night:#1F2756;--page:#F4F3F8;--risk:#943220;--risk-text:#80240F}
+@media (prefers-color-scheme:dark){:root{--amber:#E6B24F;--c-383843:#DEDEE9;--c-40404b:#D4D4E0;--c-43434e:#D0D0DD;--c-4a4a55:#C8C9D7;--c-5a5a66:#BCBDCC;--c-5e4400:#F4D488;--c-5f1c11:#FFB8AC;--c-634700:#F2CF7E;--c-6e2014:#FFB0A3;--c-7a380c:#FFBB89;--c-7c7c88:#8E92B3;--c-c3c2d1:#64688A;--c-c8c7d5:#5F6384;--c-c9c8d6:#5E6283;--c-d8dcf0:#353C66;--c-de9c8d:#B0685A;--c-e1e0ea:#353852;--c-e2e1ec:#343750;--c-e3e2ec:#33364F;--c-e5e4ee:#30334D;--c-e5e8f5:#242948;--c-e9c3b8:#B5564A;--c-e9ebf6:#272C4F;--c-eae9f1:#2D3049;--c-ecebf3:#292C45;--c-eef0f8:#232845;--c-efb643:#E2A634;--c-efeef4:#272A42;--c-efeef5:#262941;--c-f1d9a0:#7A6026;--c-f3ca76:#E9BC65;--c-f7f6fb:#1A1D33;--c-f8ece7:#3A2025;--c-fadfd8:#3A2025;--c-fbefcf:#372D17;--c-fcf0d2:#352C16;--c-fdf0ec:#35202A;--c-fff7e8:#1A1D33;--card:#1D2037;--ch-1c1e42-c:205,210,245;--ch-amber-c:230,178,79;--ch-ink-c:238,238,246;--ch-night-c:230,232,247;--ink:#EEEEF6;--ink-on-amber:#14172E;--night:#E6E8F7;--page:#14162A;--risk:#A8231B;--risk-text:#FF9B8C}}
+:root .lt-side{background:var(--amber);border-right-color:transparent}:root .lt-side .lt-mark{color:#1E1E28}:root .lt-side-sub{color:#1E1E28!important}:root .lt-side-nav a,:root .lt-side-demo,:root .lt-side-me{color:#1E1E28}:root .lt-side-nav svg,:root .lt-side-demo svg,:root .lt-side-me .lt-dots{color:#2E2A20}:root .lt-side-nav a:hover,:root .lt-side-demo:hover,:root .lt-side-me:hover{background:rgba(30,30,40,.08)}:root .lt-side-nav a[aria-current]{background:#1F2756;color:#FFF4DC}:root .lt-side-nav a[aria-current] svg{color:var(--amber)}:root .lt-side-count{background:rgba(255,255,255,.4);color:#1E1E28}:root .lt-side-nav a[aria-current] .lt-side-count{background:rgba(255,255,255,.16);color:#FFF4DC}:root .lt-side-demo{background:rgba(255,255,255,.32)}:root .lt-side-extra b{color:#1E1E28}:root .lt-side-extra small{color:#1E1E28}:root .lt-side .lt-jm,:root .lt-top .lt-jm{background:#1F2756;color:#FFF4DC}:root .lt-top{background:var(--amber)}:root .lt-top .lt-mark{color:#1E1E28}:root .lt-demo-pill{background:rgba(255,255,255,.34);color:#1E1E28}:root .lt-demo-pill svg{color:#1E1E28}:root .lt-side :focus-visible,:root .lt-top :focus-visible{outline:2px solid #1F2756!important;outline-offset:2px}:root .lt-side .lt-mark::after,:root .lt-top .lt-mark::after{background:#FFFFFF;margin-left:.22em;box-shadow:0 0 0 .1em rgba(255,255,255,.55),0 0 .3em .04em rgba(255,255,255,.6)}:root .lt-top{padding-bottom:8px}@media (max-width:767.98px){:root .lt-home{padding-top:24px}}
+@media (prefers-color-scheme:dark){:root .lt-jm{background:var(--amber);color:#14172E}:root .lt-badge{color:#14172E}:root .lt-tab[aria-selected=true] .lt-tab-n{color:#14172E}:root .lt-toast-btn{color:#2A3370}:root .lt-toast-btn:focus-visible{outline-color:#2A3370}:root .lt-side{background:var(--amber);border-right-color:transparent}:root .lt-side .lt-mark{color:#14172E}:root .lt-side-sub{color:#14172E!important}:root .lt-side-nav a,:root .lt-side-demo,:root .lt-side-me{color:#14172E}:root .lt-side-nav svg,:root .lt-side-demo svg,:root .lt-side-me .lt-dots{color:#2E2A20}:root .lt-side-nav a:hover,:root .lt-side-demo:hover,:root .lt-side-me:hover{background:rgba(30,30,40,.08)}:root .lt-side-nav a[aria-current]{background:#1F2756;color:#FFF4DC}:root .lt-side-nav a[aria-current] svg{color:var(--amber)}:root .lt-side-count{background:rgba(255,255,255,.4);color:#14172E}:root .lt-side-nav a[aria-current] .lt-side-count{background:rgba(255,255,255,.16);color:#FFF4DC}:root .lt-side-demo{background:rgba(255,255,255,.32)}:root .lt-side-extra b{color:#14172E}:root .lt-side-extra small{color:#14172E}:root .lt-side .lt-jm,:root .lt-top .lt-jm{background:#1F2756;color:#FFF4DC}:root .lt-top{background:var(--amber)}:root .lt-top .lt-mark{color:#14172E}:root .lt-demo-pill{background:rgba(255,255,255,.34);color:#14172E}:root .lt-demo-pill svg{color:#14172E}:root .lt-side :focus-visible,:root .lt-top :focus-visible{outline:2px solid #1F2756!important;outline-offset:2px}:root .lt-side .lt-mark::after,:root .lt-top .lt-mark::after{background:#FFFFFF;margin-left:.22em;box-shadow:0 0 0 .1em rgba(255,255,255,.55),0 0 .3em .04em rgba(255,255,255,.6)}:root .lt-top{padding-bottom:8px}@media (max-width:767.98px){:root .lt-home{padding-top:24px}}}
+.lt-h1,.lr-h1,.lt-sheet-title{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.005em}.lt-mark::after{content:"";display:inline-block;flex-shrink:0;width:.3em;height:.3em;margin-left:.14em;border-radius:50%;background:var(--amber);box-shadow:0 0 0 .13em rgba(var(--ch-amber-c),.3);transform:translateY(-.34em)}:root .lt-search input{border-color:var(--c-7c7c88)}.lt-mark,.lt-h1,.lr-h1,.lt-sheet-title{font-variation-settings:'SOFT' 50,'opsz' 72}p,li{text-wrap:pretty}
 @keyframes lr-slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes lr-fade{from{opacity:0}to{opacity:1}}
 @keyframes lr-pop{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
@@ -489,11 +496,11 @@ const programPillar = (program) => PILLARS.find((p) => p.programs.includes(progr
 /* Color = time state (one meaning per color). Order inside a color = stakes, then time. No risk scores.
    tile and time are the list row's colors. box, due and pill are used on the person's page. */
 const BAND = {
-  overdue: { rank: 0, label: "Overdue", Icon: AlertCircle, tile: "bg-[#A23923] text-white", time: "text-[#8F2A17]", bar: "bg-[#A33A24]", box: "bg-[#A33A24] text-white", due: "text-[#8E2A1A]", pill: "bg-[#F8ECE7] text-[#8E2A1A] ring-1 ring-inset ring-[#E9C3B8]", chip: "border-[#E9C3B8] bg-[#F8ECE7] text-[#8E2A1A]" },
-  today: { rank: 1, label: "Today", Icon: Clock, tile: "bg-[#F9EADC] text-[#A3440F]", time: "text-[#A3440F]", bar: "bg-[#C9651F]", box: "bg-[#FAEBDD] text-[#A94F14]", due: "text-[#7F3B0E]", pill: "bg-[#FAEBDD] text-[#7F3B0E] ring-1 ring-inset ring-[#EBC39F]", chip: "border-[#EBC39F] bg-[#FAEBDD] text-[#7F3B0E]" },
-  nearing: { rank: 2, label: "Soon", Icon: CalendarClock, tile: "bg-[#FAF0D2] text-[#6B4E00]", time: "text-[#6B4E00]", bar: "bg-[#ECB748]", box: "bg-[#FBF1D3] text-[#6F5208]", due: "text-[#6F5208]", pill: "bg-[#FBF1D3] text-[#6F5208] ring-1 ring-inset ring-[#EED796]", chip: "border-[#EED796] bg-[#FBF1D3] text-[#6F5208]" },
-  later: { rank: 3, label: "Later", Icon: CalendarDays, tile: "bg-[#F5F3EE] text-[#4A4742]", time: "text-[#4F4D48]", bar: "bg-[#C9C2B0]", box: "bg-[#F5F3EE] text-[#4A4742]", due: "text-[#4A4742]", pill: "bg-[#F5F3EE] text-[#4A4742]", chip: "" },
-  stable: { rank: 4, label: "Stable", Icon: Check, tile: "bg-[#E8F1E6] text-[#003E07]", time: "text-[#4F4D48]", bar: "bg-[#003E07]", box: "bg-[#E8F1E6] text-[#003E07]", due: "text-[#4A4742]", pill: "text-[#4A4742]", chip: "" },
+  overdue: { rank: 0, label: "Overdue", Icon: AlertCircle, tile: "bg-[color:var(--risk)] text-[#FFFFFE]", time: "text-[color:var(--risk-text)]", bar: "bg-[color:var(--risk)]", box: "bg-[color:var(--risk)] text-[#FFFFFE]", due: "text-[color:var(--risk-text)]", pill: "bg-[color:var(--c-f8ece7)] text-[color:var(--risk-text)] ring-1 ring-inset ring-[color:var(--c-e9c3b8)]", chip: "border-[color:var(--c-e9c3b8)] bg-[color:var(--c-f8ece7)] text-[color:var(--risk-text)]" },
+  today: { rank: 1, label: "Today", Icon: Clock, tile: "bg-[color:var(--c-efeef5)] text-[color:var(--ink)]", time: "text-[color:var(--ink)]", bar: "bg-[color:var(--c-40404b)]", box: "bg-[color:var(--c-efeef5)] text-[color:var(--ink)]", due: "text-[color:var(--ink)]", pill: "bg-[color:var(--c-efeef5)] text-[color:var(--ink)] ring-1 ring-inset ring-[color:var(--c-c3c2d1)]", chip: "border-[color:var(--c-c3c2d1)] bg-[color:var(--c-efeef5)] text-[color:var(--ink)]" },
+  nearing: { rank: 2, label: "Soon", Icon: CalendarClock, tile: "bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)]", time: "text-[color:var(--c-40404b)]", bar: "bg-[color:var(--c-7c7c88)]", box: "bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)]", due: "text-[color:var(--c-40404b)]", pill: "bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)] ring-1 ring-inset ring-[color:var(--c-c3c2d1)]", chip: "border-[color:var(--c-c3c2d1)] bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)]" },
+  later: { rank: 3, label: "Later", Icon: CalendarDays, tile: "bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)]", time: "text-[color:var(--c-43434e)]", bar: "bg-[color:var(--c-c3c2d1)]", box: "bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)]", due: "text-[color:var(--c-40404b)]", pill: "bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)]", chip: "" },
+  stable: { rank: 4, label: "Stable", Icon: Check, tile: "bg-[color:var(--c-e9ebf6)] text-[color:var(--night)]", time: "text-[color:var(--c-43434e)]", bar: "bg-[color:var(--night)]", box: "bg-[color:var(--c-e9ebf6)] text-[color:var(--night)]", due: "text-[color:var(--c-40404b)]", pill: "text-[color:var(--c-40404b)]", chip: "" },
 };
 // sort holds hours until due: negative = overdue.
 const bandOf = (c) => (c.tier === "stable" ? "stable" : c.sort < 0 ? "overdue" : c.sort < 24 ? "today" : c.sort <= 72 ? "nearing" : "later");
@@ -935,42 +942,42 @@ function seedState(c) {
 function Avatar({ c, size = "md" }) {
   const s = size === "xl" ? "h-14 w-14 text-lg sm:h-24 sm:w-24 sm:text-2xl" : size === "sm" ? "h-8 w-8 text-xs" : "h-10 w-10 text-sm";
   return (
-    <span className={cx("inline-flex shrink-0 items-center justify-center rounded-full bg-[#003E07] font-semibold", size === "xl" ? "text-[#ECB748]" : "text-[#FFF8E3]", s)}>
+    <span className={cx("inline-flex shrink-0 items-center justify-center rounded-full bg-[color:var(--night)] font-semibold", "text-[color:var(--c-fff7e8)]", s)}>
       {initials(c)}
     </span>
   );
 }
 
-/* CTA matrix (LoopRoots v0.1). Marigold is only ever placed on Pine or Slate surfaces. */
+/* Button styles. Amber fills what you press, always with dark ink on it, never amber text. */
 const CTA = {
   base: "inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-semibold transition-colors focus:outline-none disabled:cursor-not-allowed",
   primary: {
-    rest: "bg-[#003E07] text-[#FFF8E3]",
-    hover: "bg-[#0B5214] text-[#FFF8E3]",
-    focus: "bg-[#003E07] text-[#FFF8E3] ring-2 ring-[#003E07] ring-offset-2 ring-offset-[#FFFDF7]",
-    disabled: "bg-[#E7E1D0] text-[#5C574E]",
-    live: "hover:bg-[#0B5214] active:bg-[#002D05] focus-visible:ring-2 focus-visible:ring-[#003E07] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF7] disabled:bg-[#E7E1D0] disabled:text-[#5C574E]",
+    rest: "bg-[color:var(--amber)] text-[color:var(--ink-on-amber)]",
+    hover: "bg-[color:var(--c-f3ca76)] text-[color:var(--ink-on-amber)]",
+    focus: "bg-[color:var(--amber)] text-[color:var(--ink-on-amber)] ring-2 ring-[color:var(--night)] ring-offset-2 ring-offset-[color:var(--page)]",
+    disabled: "bg-[color:var(--c-e3e2ec)] text-[color:var(--c-4a4a55)]",
+    live: "hover:bg-[color:var(--c-f3ca76)] active:bg-[color:var(--c-efb643)] focus-visible:ring-2 focus-visible:ring-[color:var(--night)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--page)] disabled:bg-[color:var(--c-e3e2ec)] disabled:text-[color:var(--c-4a4a55)]",
   },
   secondary: {
-    rest: "border-[1.5px] border-[#003E07] bg-white text-[#003E07] shadow-[0_1px_2px_rgba(52,52,52,0.10),inset_0_-1px_0_rgba(52,52,52,0.06)]",
-    hover: "border-[1.5px] border-[#003E07] bg-[#003E07] text-[#FFF8E3] shadow-[0_2px_6px_rgba(0,62,7,0.22)]",
-    focus: "border-[1.5px] border-[#003E07] bg-white text-[#003E07] shadow-[0_1px_2px_rgba(52,52,52,0.10),inset_0_-1px_0_rgba(52,52,52,0.06)] ring-2 ring-[#003E07] ring-offset-2 ring-offset-[#FFFDF7]",
-    disabled: "border-[1.5px] border-[#CFC8B6] bg-[#F5F3EE] text-[#5C574E] shadow-none",
-    live: "enabled:hover:bg-[#003E07] enabled:hover:text-[#FFF8E3] enabled:hover:shadow-[0_2px_6px_rgba(0,62,7,0.22)] enabled:active:bg-[#002D05] focus-visible:ring-2 focus-visible:ring-[#003E07] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF7] disabled:border-[#CFC8B6] disabled:bg-[#F5F3EE] disabled:text-[#5C574E] disabled:shadow-none",
+    rest: "border-[1.5px] border-[color:var(--night)] bg-[color:var(--card)] text-[color:var(--night)] shadow-[0_1px_2px_rgba(var(--ch-ink-c),0.10),inset_0_-1px_0_rgba(var(--ch-ink-c),0.06)]",
+    hover: "border-[1.5px] border-[color:var(--night)] bg-[color:var(--amber)] text-[color:var(--ink-on-amber)] shadow-[0_2px_6px_rgba(var(--ch-night-c),0.22)]",
+    focus: "border-[1.5px] border-[color:var(--night)] bg-[color:var(--card)] text-[color:var(--night)] shadow-[0_1px_2px_rgba(var(--ch-ink-c),0.10),inset_0_-1px_0_rgba(var(--ch-ink-c),0.06)] ring-2 ring-[color:var(--night)] ring-offset-2 ring-offset-[color:var(--page)]",
+    disabled: "border-[1.5px] border-[color:var(--c-c8c7d5)] bg-[color:var(--c-efeef5)] text-[color:var(--c-4a4a55)] shadow-none",
+    live: "enabled:hover:bg-[color:var(--amber)] enabled:hover:text-[color:var(--ink-on-amber)] enabled:hover:shadow-[0_2px_6px_rgba(var(--ch-night-c),0.22)] enabled:active:bg-[color:var(--c-efb643)] focus-visible:ring-2 focus-visible:ring-[color:var(--night)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--page)] disabled:border-[color:var(--c-c8c7d5)] disabled:bg-[color:var(--c-efeef5)] disabled:text-[color:var(--c-4a4a55)] disabled:shadow-none",
   },
   ghost: {
-    rest: "text-[#343434]",
-    hover: "bg-[#F0EEE8] text-[#343434]",
-    focus: "text-[#343434] ring-2 ring-[#003E07] ring-offset-2 ring-offset-[#FFFDF7]",
-    disabled: "text-[#5C574E]",
-    live: "hover:bg-[#F0EEE8] focus-visible:ring-2 focus-visible:ring-[#003E07] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFDF7] disabled:text-[#5C574E]",
+    rest: "text-[color:var(--ink)]",
+    hover: "bg-[color:var(--c-eae9f1)] text-[color:var(--ink)]",
+    focus: "text-[color:var(--ink)] ring-2 ring-[color:var(--night)] ring-offset-2 ring-offset-[color:var(--page)]",
+    disabled: "text-[color:var(--c-4a4a55)]",
+    live: "hover:bg-[color:var(--c-eae9f1)] focus-visible:ring-2 focus-visible:ring-[color:var(--night)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--page)] disabled:text-[color:var(--c-4a4a55)]",
   },
   marigold: {
-    rest: "bg-[#ECB748] text-[#003E07]",
-    hover: "bg-[#F3C969] text-[#003E07]",
-    focus: "bg-[#ECB748] text-[#003E07] ring-2 ring-[#ECB748] ring-offset-2 ring-offset-[#003E07]",
-    disabled: "bg-[#ECB748]/35 text-[#FFF8E3]/70",
-    live: "hover:bg-[#F3C969] focus-visible:ring-2 focus-visible:ring-[#ECB748] focus-visible:ring-offset-2 focus-visible:ring-offset-[#003E07] disabled:bg-[#ECB748]/35 disabled:text-[#FFF8E3]/70",
+    rest: "bg-[color:var(--amber)] text-[color:var(--ink-on-amber)]",
+    hover: "bg-[color:var(--c-f3ca76)] text-[color:var(--ink-on-amber)]",
+    focus: "bg-[color:var(--amber)] text-[color:var(--ink-on-amber)] ring-2 ring-[color:var(--amber)] ring-offset-2 ring-offset-[color:var(--night)]",
+    disabled: "bg-[color:color-mix(in_srgb,var(--amber)_35.0%,transparent)] text-[color:color-mix(in_srgb,var(--ink-on-amber)_70.0%,transparent)]",
+    live: "hover:bg-[color:var(--c-f3ca76)] focus-visible:ring-2 focus-visible:ring-[color:var(--amber)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--night)] disabled:bg-[color:color-mix(in_srgb,var(--amber)_35.0%,transparent)] disabled:text-[color:color-mix(in_srgb,var(--ink-on-amber)_70.0%,transparent)]",
   },
 };
 
@@ -996,13 +1003,13 @@ function Switch({ checked, onChange, label, disabled }) {
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cx(
-        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003E07] disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "bg-[#003E07]" : "bg-[#8A8578]"
+        "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--night)] disabled:cursor-not-allowed disabled:opacity-50",
+        checked ? "bg-[color:var(--amber)]" : "bg-[color:var(--c-7c7c88)]"
       )}
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-200"
+        className="pointer-events-none absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-[color:var(--card)] shadow transition-transform duration-200"
         style={{ transform: checked ? "translateX(20px)" : "translateX(0px)" }}
       />
     </button>
@@ -1010,7 +1017,7 @@ function Switch({ checked, onChange, label, disabled }) {
 }
 
 function Kbd({ children }) {
-  return <kbd className="whitespace-nowrap rounded border border-[rgba(52,52,52,0.22)] bg-[#FFFDF7] px-1.5 py-0.5 font-ui text-xs font-semibold text-[#4A4742]">{children}</kbd>;
+  return <kbd className="whitespace-nowrap rounded border border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--page)] px-1.5 py-0.5 font-ui text-xs font-semibold text-[color:var(--c-40404b)]">{children}</kbd>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1487,38 +1494,38 @@ function Drawer({ title, subtitle, icon: Icon, onClose, children, footer }) {
   }, []);
   return (
     <div className="fixed inset-0 z-40 flex justify-end">
-      <div className="absolute inset-0 bg-[#343434]/35 lr-fade" onClick={onClose} />
-      <aside ref={ref} tabIndex={-1} onKeyDown={(e) => trapTab(e, ref.current)} role="dialog" aria-modal="true" aria-label={title} className="outline-none relative flex h-full w-full max-w-[460px] flex-col border-l border-[rgba(52,52,52,0.12)] bg-white shadow-2xl lr-slide">
-        <header className="flex items-start gap-3 border-b border-[rgba(52,52,52,0.12)] px-6 py-5">
-          <span className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-md bg-[#003E07]/[0.08] text-[#003E07]"><Icon className="h-4 w-4" /></span>
+      <div className="absolute inset-0 bg-[color:color-mix(in_srgb,var(--ink)_35.0%,transparent)] lr-fade" onClick={onClose} />
+      <aside ref={ref} tabIndex={-1} onKeyDown={(e) => trapTab(e, ref.current)} role="dialog" aria-modal="true" aria-label={title} className="outline-none relative flex h-full w-full max-w-[460px] flex-col border-l border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] shadow-2xl lr-slide">
+        <header className="flex items-start gap-3 border-b border-[color:rgba(var(--ch-ink-c),0.12)] px-6 py-5">
+          <span className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-md bg-[color:color-mix(in_srgb,var(--amber)_8.0%,transparent)] text-[color:var(--night)]"><Icon className="h-4 w-4" /></span>
           <div className="flex-1">
-            <h2 className="lr-h2 text-[#003E07]">{title}</h2>
-            {subtitle && <p className="lr-b2 text-[#4A4742]">{subtitle}</p>}
+            <h2 className="lr-h2 text-[color:var(--night)]">{title}</h2>
+            {subtitle && <p className="lr-b2 text-[color:var(--c-40404b)]">{subtitle}</p>}
           </div>
-          <button onClick={onClose} aria-label="Close" className="rounded p-1 text-[#5C574E] hover:bg-[#F0EEE8] hover:text-[#343434]"><X className="h-5 w-5" /></button>
+          <button onClick={onClose} aria-label="Close" className="rounded p-1 text-[color:var(--c-4a4a55)] hover:bg-[color:var(--c-eae9f1)] hover:text-[color:var(--ink)]"><X className="h-5 w-5" /></button>
         </header>
         <div data-panel-body className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
-        <footer className="flex items-center justify-end gap-2 border-t border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] px-6 py-4">{footer}</footer>
+        <footer className="flex items-center justify-end gap-2 border-t border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--page)] px-6 py-4">{footer}</footer>
       </aside>
     </div>
   );
 }
 
 const Label = ({ children, htmlFor }) => (
-  <label htmlFor={htmlFor} className="mb-1.5 block lr-b3 text-[#4A4742]">{children}</label>
+  <label htmlFor={htmlFor} className="mb-1.5 block lr-b3 text-[color:var(--c-40404b)]">{children}</label>
 );
-const inputCls = "w-full rounded-md border border-[rgba(52,52,52,0.22)] bg-white px-3 py-2 text-base text-[#343434] placeholder:text-[#5C574E] focus:border-[#003E07] focus:outline-none focus:ring-2 focus:ring-[#003E07]/20";
+const inputCls = "w-full rounded-md border border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--card)] px-3 py-2 text-base text-[color:var(--ink)] placeholder:text-[color:var(--c-4a4a55)] focus:border-[color:var(--night)] focus:outline-none focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--night)_20.0%,transparent)]";
 
 function Segmented({ options, value, onChange, disabled = [] }) {
   return (
-    <div className="grid gap-1 rounded-lg bg-[#F5F3EE] p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0,1fr))` }}>
+    <div className="grid gap-1 rounded-lg bg-[color:var(--c-efeef5)] p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0,1fr))` }}>
       {options.map((o) => (
         <button
           key={o}
           type="button"
           disabled={disabled.includes(o)}
           onClick={() => onChange(o)}
-          className={cx("rounded-md px-2 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:text-[#5C574E] disabled:line-through", value === o ? "bg-white text-[#003E07] shadow-sm" : "text-[#4A4742] hover:text-[#343434]")}
+          className={cx("rounded-md px-2 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:text-[color:var(--c-4a4a55)] disabled:line-through", value === o ? "bg-[color:var(--card)] text-[color:var(--night)] shadow-sm" : "text-[color:var(--c-40404b)] hover:text-[color:var(--ink)]")}
         >
           {o}
         </button>
@@ -1529,7 +1536,7 @@ function Segmented({ options, value, onChange, disabled = [] }) {
 
 function OfflineNote() {
   return (
-    <div className="mb-4 flex items-start gap-2 rounded-md border border-[rgba(52,52,52,0.22)] bg-[#FFFDF7] px-3 py-2.5 text-sm text-[#343434]">
+    <div className="mb-4 flex items-start gap-2 rounded-md border border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--page)] px-3 py-2.5 text-sm text-[color:var(--ink)]">
       <CloudOff className="mt-0.5 h-4 w-4 shrink-0" />
       You’re offline. This saves on your device and syncs to the record when you reconnect.
     </div>
@@ -1681,8 +1688,8 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
       {offline && <OfflineNote />}
       <div className="space-y-5">
         {(client.safetyNote || client.contactPref) && (
-          <div className={cx("flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm", client.safetyNote ? "border-[#E9C3B8] bg-[#F8ECE7] text-[#6E2014]" : "border-[rgba(52,52,52,0.12)] bg-[#F5F3EE] text-[#343434]")}>
-            {client.safetyNote ? <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> : <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-[#4A4742]" />}
+          <div className={cx("flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm", client.safetyNote ? "border-[color:var(--c-e9c3b8)] bg-[color:var(--c-f8ece7)] text-[color:var(--c-6e2014)]" : "border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--c-efeef5)] text-[color:var(--ink)]")}>
+            {client.safetyNote ? <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> : <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--c-40404b)]" />}
             <span>
               <span className="block font-semibold">{prefersCall && !client.safetyNote ? `Call ${client.first} first, then log how it went here.` : `${client.first} prefers ${(client.contactPref || "any contact").toLowerCase()}.`}</span>
               {client.safetyNote}
@@ -1690,7 +1697,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
           </div>
         )}
         <Segmented options={["Message", "Log a call or visit"]} value={mode === "Log" ? "Log a call or visit" : mode} onChange={(v) => setMode(v === "Message" ? "Message" : "Log")} />
-        <p className="-mt-3 text-sm text-[#4A4742]">{logging ? "Calls and visits happen outside the app. Record what happened here so the next person knows." : "Write and send from here. It’s logged to the timeline automatically."}</p>
+        <p className="-mt-3 text-sm text-[color:var(--c-40404b)]">{logging ? "Calls and visits happen outside the app. Record what happened here so the next person knows." : "Write and send from here. It’s logged to the timeline automatically."}</p>
         <div>
           <Label>{logging ? "Who you spoke with" : "To"}</Label>
           <ul className="space-y-1.5">
@@ -1702,26 +1709,26 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
                   onClick={() => setTo(r.id)}
                   className={cx(
                     "flex w-full items-center gap-3 rounded-md border px-3 py-2 text-left transition",
-                    to === r.id ? "border-[#003E07] bg-[#003E07]/[0.04]" : "border-[rgba(52,52,52,0.12)] hover:border-[rgba(52,52,52,0.28)]",
-                    !r.allowed && "cursor-not-allowed bg-[#FFFDF7] opacity-70 hover:border-[rgba(52,52,52,0.12)]"
+                    to === r.id ? "border-[color:var(--night)] bg-[color:color-mix(in_srgb,var(--amber)_4.0%,transparent)]" : "border-[color:rgba(var(--ch-ink-c),0.12)] hover:border-[color:rgba(var(--ch-ink-c),0.28)]",
+                    !r.allowed && "cursor-not-allowed bg-[color:var(--page)] opacity-70 hover:border-[color:rgba(var(--ch-ink-c),0.12)]"
                   )}
                 >
-                  <span className={cx("flex h-4 w-4 items-center justify-center rounded-full border", to === r.id ? "border-[#003E07]" : "border-[rgba(52,52,52,0.22)]")}>
-                    {to === r.id && <span className="h-2 w-2 rounded-full bg-[#003E07]" />}
+                  <span className={cx("flex h-4 w-4 items-center justify-center rounded-full border", to === r.id ? "border-[color:var(--night)]" : "border-[color:rgba(var(--ch-ink-c),0.22)]")}>
+                    {to === r.id && <span className="h-2 w-2 rounded-full bg-[color:var(--amber)]" />}
                   </span>
                   <span className="flex-1">
-                    <span className="lr-b2 block text-[#343434]">{r.name}</span>
-                    <span className="block text-xs text-[#4A4742]">{r.rel}</span>
+                    <span className="lr-b2 block text-[color:var(--ink)]">{r.name}</span>
+                    <span className="block text-xs text-[color:var(--c-40404b)]">{r.rel}</span>
                   </span>
-                  {!r.allowed && <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#6F5208]"><Lock className="h-4 w-4" /> Release needed</span>}
+                  {!r.allowed && <span className="inline-flex items-center gap-1 text-xs font-semibold text-[color:var(--c-634700)]"><Lock className="h-4 w-4" /> Release needed</span>}
                 </button>
               </li>
             ))}
           </ul>
           {!state.releaseVerified && client.support.length > 0 && (
-            <p className="mt-2 text-sm text-[#4A4742]">
+            <p className="mt-2 text-sm text-[color:var(--c-40404b)]">
               Support circle contacts unlock once the legal release is verified.{" "}
-              <button onClick={onJumpToConsent} className="font-semibold text-[#003E07] underline underline-offset-2">Review release</button>
+              <button onClick={onJumpToConsent} className="font-semibold text-[color:var(--night)] underline underline-offset-2">Review release</button>
             </p>
           )}
         </div>
@@ -1736,7 +1743,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
               <Label>Outcome</Label>
               <div className="flex flex-wrap gap-1.5">
                 {["Reached", "Left voicemail", "No answer", "Rescheduled"].map((o) => (
-                  <button key={o} type="button" onClick={() => setOutcome(o)} aria-pressed={outcome === o} className={cx("rounded-full border px-2.5 py-1 text-xs font-semibold transition", outcome === o ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434] hover:border-[#003E07]/40")}>{o}</button>
+                  <button key={o} type="button" onClick={() => setOutcome(o)} aria-pressed={outcome === o} className={cx("rounded-full border px-2.5 py-1 text-xs font-semibold transition", outcome === o ? "border-[color:var(--night)] bg-[color:var(--amber)] text-[color:var(--ink-on-amber)]" : "border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] text-[color:var(--ink)] hover:border-[color:color-mix(in_srgb,var(--night)_40.0%,transparent)]")}>{o}</button>
                 ))}
               </div>
             </div>
@@ -1751,14 +1758,14 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
             <div>
               <Label>Send by</Label>
               <Segmented options={CHANNELS.map((c) => c.id)} value={channel} onChange={setChannel} disabled={blockedChannels} />
-              <p className="mt-1.5 text-sm text-[#4A4742]">{textOnly ? `${client.first} asked for text only, so email and portal are off.` : `${CHANNELS.find((c) => c.id === channel).hint}.`}</p>
+              <p className="mt-1.5 text-sm text-[color:var(--c-40404b)]">{textOnly ? `${client.first} asked for text only, so email and portal are off.` : `${CHANNELS.find((c) => c.id === channel).hint}.`}</p>
             </div>
 
             <div>
               <Label htmlFor="contact-msg">Message</Label>
               <div className="mb-2 flex flex-wrap gap-1.5">
                 {Object.entries(templates).map(([k, v]) => (
-                  <button key={k} type="button" onClick={() => setBody(v)} className="rounded-full border border-[rgba(52,52,52,0.12)] bg-white px-2.5 py-1 text-xs font-semibold text-[#343434] hover:border-[#003E07]/40 hover:bg-[#003E07]/[0.03]">{k}</button>
+                  <button key={k} type="button" onClick={() => setBody(v)} className="rounded-full border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] px-2.5 py-1 text-xs font-semibold text-[color:var(--ink)] hover:border-[color:color-mix(in_srgb,var(--night)_40.0%,transparent)] hover:bg-[color:color-mix(in_srgb,var(--amber)_3.0%,transparent)]">{k}</button>
                 ))}
               </div>
               <textarea
@@ -1771,27 +1778,27 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
                 placeholder={`Write to ${toObj?.name || client.first}…`}
                 className={cx(inputCls, "resize-none")}
               />
-              <p className="mt-1.5 flex justify-between text-xs text-[#5C574E]"><span>{body.length}/480</span><span className="hidden md:inline"><Kbd>⌘</Kbd> <Kbd>↵</Kbd> to send</span></p>
+              <p className="mt-1.5 flex justify-between text-xs text-[color:var(--c-4a4a55)]"><span>{body.length}/480</span><span className="hidden md:inline"><Kbd>⌘</Kbd> <Kbd>↵</Kbd> to send</span></p>
               <DraftLine on={drafted} onDiscard={onDiscard} />
             </div>
           </>
         )}
 
-        <div className="rounded-lg border border-[rgba(52,52,52,0.12)]">
-          <p className="lr-b3 border-b border-[rgba(52,52,52,0.08)] px-3 py-2 text-[#4A4742]">For the care team</p>
+        <div className="rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)]">
+          <p className="lr-b3 border-b border-[color:rgba(var(--ch-ink-c),0.08)] px-3 py-2 text-[color:var(--c-40404b)]">For the care team</p>
           <div className="space-y-3 p-3">
             {!logging && <div className="flex items-center justify-between">
               <span>
-                <span className="lr-b2 block text-[#343434]">Add an internal note</span>
-                <span className="block text-sm text-[#4A4742]">Saved to the timeline. Never sent to {toObj?.name || client.first}.</span>
+                <span className="lr-b2 block text-[color:var(--ink)]">Add an internal note</span>
+                <span className="block text-sm text-[color:var(--c-40404b)]">Saved to the timeline. Never sent to {toObj?.name || client.first}.</span>
               </span>
               <Switch checked={noteOn} onChange={setNoteOn} label="Add an internal note" />
             </div>}
             {!logging && noteOn && (
               <textarea id="contact-note" rows={3} value={note} onChange={(e) => setNote(e.target.value)} placeholder="What the next person should know…" className={cx(inputCls, "resize-none")} aria-label="Internal note" />
             )}
-            <div className={cx("flex items-center justify-between", !logging && "border-t border-[rgba(52,52,52,0.08)] pt-3")}>
-              <span className="lr-b2 text-[#343434]">Schedule a follow-up</span>
+            <div className={cx("flex items-center justify-between", !logging && "border-t border-[color:rgba(var(--ch-ink-c),0.08)] pt-3")}>
+              <span className="lr-b2 text-[color:var(--ink)]">Schedule a follow-up</span>
               <Switch checked={followUp} onChange={setFollowUp} label="Schedule a follow-up" />
             </div>
             {followUp && <input type="date" value={followDate} onChange={(e) => setFollowDate(e.target.value)} className={inputCls} aria-label="Follow-up date" />}
@@ -1827,7 +1834,7 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
       }
     >
       {offline && (
-        <div className="mb-4 flex items-start gap-2 rounded-md border border-[#EED796] bg-[#FBF1D3] px-3 py-2.5 text-sm text-[#6F5208]">
+        <div className="mb-4 flex items-start gap-2 rounded-md border border-[color:var(--c-f1d9a0)] bg-[color:var(--c-fcf0d2)] px-3 py-2.5 text-sm text-[color:var(--c-634700)]">
           <WifiOff className="mt-0.5 h-4 w-4 shrink-0" />
           Transfers reassign the record, so they need a live connection. Log a contact instead and transfer once you’re back online.
         </div>
@@ -1835,7 +1842,7 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
       <div className="space-y-5">
         <div>
           <Label>Receiving case manager</Label>
-          <p className="-mt-1 mb-2 text-sm text-[#4A4742]">{rankingNote(hoursLeft, client.first)}</p>
+          <p className="-mt-1 mb-2 text-sm text-[color:var(--c-40404b)]">{rankingNote(hoursLeft, client.first)}</p>
           <ul className="space-y-1.5">
             {ranked.map((m) => (
               <li key={m.name}>
@@ -1843,19 +1850,19 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
                   type="button"
                   disabled={offline}
                   onClick={() => setTo(m.name)}
-                  className={cx("flex w-full items-center gap-3 rounded-md border px-3 py-2.5 text-left transition disabled:opacity-60", to === m.name ? "border-[#003E07] bg-[#003E07]/[0.04]" : "border-[rgba(52,52,52,0.12)] hover:border-[rgba(52,52,52,0.28)]")}
+                  className={cx("flex w-full items-center gap-3 rounded-md border px-3 py-2.5 text-left transition disabled:opacity-60", to === m.name ? "border-[color:var(--night)] bg-[color:color-mix(in_srgb,var(--amber)_4.0%,transparent)]" : "border-[color:rgba(var(--ch-ink-c),0.12)] hover:border-[color:rgba(var(--ch-ink-c),0.28)]")}
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F3EE] text-xs font-semibold text-[#343434]">{m.name.replace(". ", "")[0]}{m.name.split(" ")[1][0]}</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[color:var(--c-efeef5)] text-xs font-semibold text-[color:var(--ink)]">{m.name.replace(". ", "")[0]}{m.name.split(" ")[1][0]}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[#343434]">
+                    <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[color:var(--ink)]">
                       {m.name}
-                      {m.best && <span className="rounded bg-[#003E07] px-1.5 py-px text-xs font-semibold text-[#FFF8E3]">Best fit</span>}
-                      {m.mostRoom && <span className="rounded bg-[#003E07]/[0.07] px-1.5 py-px text-xs font-semibold text-[#003E07]">Most room</span>}
+                      {m.best && <span className="rounded bg-[color:var(--amber)] px-1.5 py-px text-xs font-semibold text-[color:var(--ink-on-amber)]">Best fit</span>}
+                      {m.mostRoom && <span className="rounded bg-[color:color-mix(in_srgb,var(--amber)_7.0%,transparent)] px-1.5 py-px text-xs font-semibold text-[color:var(--night)]">Most room</span>}
                     </span>
-                    <span className="block text-xs text-[#4A4742]">{m.focus}</span>
-                    <span className={cx("mt-0.5 block text-sm", m.room > 0 && m.inTime ? "text-[#003E07]" : "text-[#7F3B0E]")}>{m.reason}</span>
+                    <span className="block text-xs text-[color:var(--c-40404b)]">{m.focus}</span>
+                    <span className={cx("mt-0.5 block text-sm", m.room > 0 && m.inTime ? "text-[color:var(--night)]" : "text-[color:var(--c-7a380c)]")}>{m.reason}</span>
                   </span>
-                  <span className="shrink-0 text-right text-xs tabular-nums text-[#4A4742]">{m.load} of {m.cap}</span>
+                  <span className="shrink-0 text-right text-xs tabular-nums text-[color:var(--c-40404b)]">{m.load} of {m.cap}</span>
                 </button>
               </li>
             ))}
@@ -1871,14 +1878,14 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
           <Label htmlFor="handoff">Handoff note</Label>
           <textarea id="handoff" rows={4} value={note} onChange={(e) => setNote(e.target.value)} disabled={offline} placeholder="Context the next case manager needs on day one…" className={cx(inputCls, "resize-none")} />
         </div>
-        <label className="flex items-start gap-3 rounded-lg border border-[rgba(52,52,52,0.12)] p-3">
-          <input type="checkbox" checked={warm} onChange={(e) => setWarm(e.target.checked)} disabled={offline} className="mt-0.5 h-4 w-4 accent-[#003E07]" />
+        <label className="flex items-start gap-3 rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] p-3">
+          <input type="checkbox" checked={warm} onChange={(e) => setWarm(e.target.checked)} disabled={offline} className="mt-0.5 h-4 w-4 accent-[color:var(--amber)]" />
           <span>
-            <span className="block text-sm font-semibold text-[#343434]">Warm handoff</span>
-            <span className="block text-sm text-[#4A4742]">Schedule a three-way intro so {client.first} meets their new case manager with you there.</span>
+            <span className="block text-sm font-semibold text-[color:var(--ink)]">Warm handoff</span>
+            <span className="block text-sm text-[color:var(--c-40404b)]">Schedule a three-way intro so {client.first} meets their new case manager with you there.</span>
           </span>
         </label>
-        <p className="text-sm text-[#4A4742]">{client.first} stays on your caseload until the receiving case manager accepts.</p>
+        <p className="text-sm text-[color:var(--c-40404b)]">{client.first} stays on your caseload until the receiving case manager accepts.</p>
       </div>
     </Drawer>
   );
@@ -1900,30 +1907,30 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
   };
 
   return (
-    <section ref={cardRef} className={cx("rounded-lg border bg-white p-5 transition-shadow", highlight ? "border-[#003E07] shadow-[0_0_0_3px_rgba(0,62,7,0.12)]" : "border-[rgba(52,52,52,0.12)]")}>
+    <section ref={cardRef} className={cx("rounded-lg border bg-[color:var(--card)] p-5 transition-shadow", highlight ? "border-[color:var(--night)] shadow-[0_0_0_3px_rgba(var(--ch-night-c),0.12)]" : "border-[color:rgba(var(--ch-ink-c),0.12)]")}>
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="lr-h3 text-[#343434]">Support circle</h3>
-          <p className="mt-0.5 text-sm text-[#4A4742]">People {client.first} has authorized us to update. Managed through Family Support Network.</p>
+          <h3 className="lr-h3 text-[color:var(--ink)]">Support circle</h3>
+          <p className="mt-0.5 text-sm text-[color:var(--c-40404b)]">People {client.first} has authorized us to update. Managed through Family Support Network.</p>
         </div>
-        <Users className="h-4 w-4 shrink-0 text-[#5C574E]" />
+        <Users className="h-4 w-4 shrink-0 text-[color:var(--c-4a4a55)]" />
       </div>
 
       {client.support.length > 0 && (
-        <div className={cx("mt-4 flex items-center justify-between gap-3 rounded-md px-3 py-2.5", verified ? "bg-[#E8F1E6]" : "bg-[#FBF1D3]")}>
-          <span className="flex items-center gap-2 text-sm font-semibold text-[#343434]">
-            {verified ? <ShieldCheck className="h-4 w-4 text-[#003E07]" /> : <ShieldAlert className="h-4 w-4 text-[#6F5208]" />}
+        <div className={cx("mt-4 flex items-center justify-between gap-3 rounded-md px-3 py-2.5", verified ? "bg-[color:var(--c-e9ebf6)]" : "bg-[color:var(--c-fcf0d2)]")}>
+          <span className="flex items-center gap-2 text-sm font-semibold text-[color:var(--ink)]">
+            {verified ? <ShieldCheck className="h-4 w-4 text-[color:var(--night)]" /> : <ShieldAlert className="h-4 w-4 text-[color:var(--c-634700)]" />}
             {verified ? "Legal release verified" : "Legal release not verified"}
           </span>
           <Switch checked={verified} onChange={toggle} label="Legal release verified" disabled={offline} />
         </div>
       )}
-      {offline && client.support.length > 0 && <p className="mt-2 text-sm text-[#4A4742]">Consent changes need a live connection.</p>}
+      {offline && client.support.length > 0 && <p className="mt-2 text-sm text-[color:var(--c-40404b)]">Consent changes need a live connection.</p>}
 
       {confirming && !verified && (
-        <div className="mt-3 rounded-md border border-[rgba(52,52,52,0.12)] p-3 lr-rise">
-          <label className="flex items-start gap-2 text-sm text-[#343434]">
-            <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#003E07]" />
+        <div className="mt-3 rounded-md border border-[color:rgba(var(--ch-ink-c),0.12)] p-3 lr-rise">
+          <label className="flex items-start gap-2 text-sm text-[color:var(--ink)]">
+            <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-0.5 h-4 w-4 accent-[color:var(--amber)]" />
             I reviewed the signed release and waiver on file (Form R-7, signed by {client.first}) and it covers the scopes listed below.
           </label>
           <div className="mt-3 flex justify-end gap-2">
@@ -1934,25 +1941,25 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
       )}
 
       {!verified && !confirming && client.support.length > 0 && (
-        <p className="mt-3 text-sm text-[#6F5208]">
+        <p className="mt-3 text-sm text-[color:var(--c-634700)]">
           Updates to this circle are blocked. Verify the signed release before sharing anything about {client.first}.
         </p>
       )}
 
       {client.support.length === 0 ? (
-        <div className="mt-4 rounded-md border border-dashed border-[rgba(52,52,52,0.22)] px-3 py-3 text-sm text-[#4A4742]">
-          <p className="text-sm font-semibold text-[#343434]">No one authorized yet</p>
+        <div className="mt-4 rounded-md border border-dashed border-[color:rgba(var(--ch-ink-c),0.22)] px-3 py-3 text-sm text-[color:var(--c-40404b)]">
+          <p className="text-sm font-semibold text-[color:var(--ink)]">No one authorized yet</p>
           <p className="mt-0.5">{client.first} can add people from the client app. Each person needs a signed release (Form R-7) before we share anything.</p>
         </div>
       ) : (
-        <ul className="mt-4 divide-y divide-[rgba(52,52,52,0.08)]">
+        <ul className="mt-4 divide-y divide-[color:rgba(var(--ch-ink-c),0.08)]">
           {client.support.map((s) => (
             <li key={s.name} className="py-3 first:pt-0 last:pb-0">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#343434]">{s.name}</p>
-                  <p className="text-xs text-[#4A4742]">{s.rel}</p>
-                  <p className="mt-1 tabular-nums text-sm text-[#4A4742]">{verified ? s.phone : `(•••) •••-${s.phone.slice(-4)}`}</p>
+                  <p className="truncate text-sm font-semibold text-[color:var(--ink)]">{s.name}</p>
+                  <p className="text-xs text-[color:var(--c-40404b)]">{s.rel}</p>
+                  <p className="mt-1 tabular-nums text-sm text-[color:var(--c-40404b)]">{verified ? s.phone : `(•••) •••-${s.phone.slice(-4)}`}</p>
                 </div>
                 <button
                   onClick={() => verified && onShare(s.name)}
@@ -1960,7 +1967,7 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
                   title={verified ? "Share an update" : "Blocked until the release is verified"}
                   className={cx(
                     "inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-1 text-xs font-semibold transition",
-                    verified ? "border-[rgba(52,52,52,0.22)] text-[#343434] hover:bg-[#F3F1EC]" : "cursor-not-allowed border-[rgba(52,52,52,0.12)] bg-[#FFFDF7] text-[#5C574E]"
+                    verified ? "border-[color:rgba(var(--ch-ink-c),0.22)] text-[color:var(--ink)] hover:bg-[color:var(--c-efeef4)]" : "cursor-not-allowed border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--page)] text-[color:var(--c-4a4a55)]"
                   )}
                 >
                   {verified ? <Send className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
@@ -1969,7 +1976,7 @@ function SupportCircleCard({ client, state, offline, onVerify, onShare, cardRef,
               </div>
               <div className="mt-2 flex flex-wrap gap-1">
                 {s.scope.map((sc) => (
-                  <span key={sc} className="rounded bg-[#F5F3EE] px-1.5 py-0.5 text-xs font-semibold text-[#4A4742]">{sc}</span>
+                  <span key={sc} className="rounded bg-[color:var(--c-efeef5)] px-1.5 py-0.5 text-xs font-semibold text-[color:var(--c-40404b)]">{sc}</span>
                 ))}
               </div>
             </li>
@@ -2001,22 +2008,22 @@ function Timeline({ entries }) {
         const last = i === entries.length - 1;
         return (
           <li key={e.id} className={cx("relative flex gap-4 pb-6", e.fresh && "lr-rise")}>
-            {!last && <span className="absolute left-[15px] top-8 h-[calc(100%-24px)] w-px bg-[rgba(52,52,52,0.14)]" aria-hidden="true" />}
-            <span className={cx("relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ring-4 ring-white", e.fresh ? "bg-[#003E07] text-[#FFF8E3]" : "bg-[#F5F3EE] text-[#4A4742]")}>
+            {!last && <span className="absolute left-[15px] top-8 h-[calc(100%-24px)] w-px bg-[color:rgba(var(--ch-ink-c),0.14)]" aria-hidden="true" />}
+            <span className={cx("relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ring-4 ring-[color:var(--card)]", e.fresh ? "bg-[color:var(--amber)] text-[color:var(--ink-on-amber)]" : "bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)]")}>
               <Icon className="h-4 w-4" />
             </span>
-            <div className={cx("min-w-0 flex-1 rounded-md", e.fresh && "-mx-2 -my-1 bg-[#F5F3EE] px-2 py-1")}>
+            <div className={cx("min-w-0 flex-1 rounded-md", e.fresh && "-mx-2 -my-1 bg-[color:var(--c-efeef5)] px-2 py-1")}>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <p className="lr-h3 text-[#343434]">{e.title}</p>
-                {e.fresh && <span className="rounded bg-[#003E07] px-1.5 py-px lr-b3 text-[#FFF8E3]">New</span>}
+                <p className="lr-h3 text-[color:var(--ink)]">{e.title}</p>
+                {e.fresh && <span className="rounded bg-[color:var(--amber)] px-1.5 py-px lr-b3 text-[color:var(--ink-on-amber)]">New</span>}
                 {e.status === "pending" && (
-                  <span className="inline-flex items-center gap-1 rounded border border-[rgba(52,52,52,0.22)] bg-white px-1.5 py-px lr-b3 text-[#4A4742]">
+                  <span className="inline-flex items-center gap-1 rounded border border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--card)] px-1.5 py-px lr-b3 text-[color:var(--c-40404b)]">
                     <CloudOff className="h-4 w-4" /> Queued
                   </span>
                 )}
               </div>
-              {e.body && <p className="lr-b1 mt-0.5 whitespace-pre-line text-[#343434]">{e.body}</p>}
-              <p className="lr-b3 mt-1.5 text-[#4A4742]">{fmtStamp(e.ts)}&nbsp;- {e.author}</p>
+              {e.body && <p className="lr-b1 mt-0.5 whitespace-pre-line text-[color:var(--ink)]">{e.body}</p>}
+              <p className="lr-b3 mt-1.5 text-[color:var(--c-40404b)]">{fmtStamp(e.ts)}&nbsp;- {e.author}</p>
             </div>
           </li>
         );
@@ -2174,7 +2181,7 @@ function ShortcutHelp({ open, on, onClose }) {
         </div>
         <ul className="space-y-2.5 px-5 pb-4 pt-1">
           {SHORTCUTS.map(([keys, label]) => (
-            <li key={label} className="flex items-center justify-between gap-3 text-sm text-[#343434]">
+            <li key={label} className="flex items-center justify-between gap-3 text-sm text-[color:var(--ink)]">
               <span>{label}</span>
               <span className="flex shrink-0 gap-1">{keys.map((k) => <Kbd key={k}>{k}</Kbd>)}</span>
             </li>
@@ -2188,10 +2195,10 @@ function ShortcutHelp({ open, on, onClose }) {
 
 function SettingsRow({ title, desc, children }) {
   return (
-    <div className="flex flex-col gap-3 border-b border-[rgba(52,52,52,0.08)] py-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 border-b border-[color:rgba(var(--ch-ink-c),0.08)] py-4 last:border-0 sm:flex-row sm:items-center sm:justify-between">
       <div className="max-w-md">
-        <p className="text-sm font-semibold text-[#343434]">{title}</p>
-        <p className="mt-0.5 text-sm text-[#4A4742]">{desc}</p>
+        <p className="text-sm font-semibold text-[color:var(--ink)]">{title}</p>
+        <p className="mt-0.5 text-sm text-[color:var(--c-40404b)]">{desc}</p>
       </div>
       <div className="shrink-0">{children}</div>
     </div>
@@ -2201,15 +2208,15 @@ function SettingsRow({ title, desc, children }) {
 function SettingsView({ sortMode, onSort, shortcutsOn, onShortcuts, reduceMotion, onReduceMotion }) {
   return (
     <div className="lr-fade max-w-2xl">
-      <h1 className="lr-h1 text-[#003E07]">Settings</h1>
-      <p className="lr-b2 mt-1 text-[#4A4742]">Saved on this device. Account, notification and team settings would sit here in the full product.</p>
-      <section className="mt-5 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white px-5" aria-label="Caseload settings">
+      <h1 className="lr-h1 text-[color:var(--night)]">Settings</h1>
+      <p className="lr-b2 mt-1 text-[color:var(--c-40404b)]">Saved on this device. Account, notification and team settings would sit here in the full product.</p>
+      <section className="mt-5 rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] px-5" aria-label="Caseload settings">
         <SettingsRow title="Default sort" desc="How your caseload is ordered when you open it.">
           <select
             value={sortMode}
             onChange={(e) => onSort(e.target.value)}
             aria-label="Default sort"
-            className="rounded-md border border-[rgba(52,52,52,0.12)] bg-white px-2.5 py-1.5 text-base font-semibold text-[#343434] focus:border-[#003E07] focus:outline-none focus:ring-2 focus:ring-[#003E07]/15"
+            className="rounded-md border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] px-2.5 py-1.5 text-base font-semibold text-[color:var(--ink)] focus:border-[color:var(--night)] focus:outline-none focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--night)_15.0%,transparent)]"
           >
             {SORTS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
           </select>
@@ -2221,9 +2228,9 @@ function SettingsView({ sortMode, onSort, shortcutsOn, onShortcuts, reduceMotion
           <Switch checked={reduceMotion} onChange={onReduceMotion} label="Reduce motion" />
         </SettingsRow>
       </section>
-      <section className="mt-4 rounded-lg border border-dashed border-[rgba(52,52,52,0.22)] bg-[#F5F3EE] px-5 py-4" aria-label="Planned settings">
-        <p className="text-sm font-semibold text-[#343434]">Coming with the full product</p>
-        <ul className="mt-1.5 list-disc space-y-1 pl-4 text-sm text-[#4A4742]">
+      <section className="mt-4 rounded-lg border border-dashed border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--c-efeef5)] px-5 py-4" aria-label="Planned settings">
+        <p className="text-sm font-semibold text-[color:var(--ink)]">Coming with the full product</p>
+        <ul className="mt-1.5 list-disc space-y-1 pl-4 text-sm text-[color:var(--c-40404b)]">
           <li>Notification times and quiet hours</li>
           <li>Your areas and caseload cap</li>
           <li>Message signature and default templates</li>
@@ -2235,7 +2242,14 @@ function SettingsView({ sortMode, onSort, shortcutsOn, onShortcuts, reduceMotion
 }
 
 /* ------------------------------------------------------------------ */
-/*  LoopRoots v0.1 Design System (live reference page)                 */
+/*  Porchlight design system (live reference page, light values)       */
+/* Porchlight wordmark, small size: Fraunces Bold outlines with a tiny porch light (shade and lit bulb) for the dot on the i.
+   The firefly version is for sizes over about 200px wide; the full version (firefly, lantern, window) is for large showpieces. */
+const PORCHLIGHT_MARK = "<g transform=\"scale(1,-1)\" fill=\"currentColor\"><path transform=\"translate(0,0)\" d=\"M1351.2481396496296 879.1071557626128Q1351.2481396496296 744.720523275435 1285.1616007499397 645.507212728262Q1219.0750618502498 546.2939021810889 1096.8154166676104 491.9739200845361Q974.555771484971 437.6539379879832 806.436416015029 437.6539379879832Q695.8368595391512 437.6539379879832 605.8569637052715 462.24050740525126Q515.8770678713918 486.8270768225193 444.9971964508295 530.547050781548L459.49043945223093 639.2656778991222Q500.65052408725023 613.1189241558313 538.7907954901457 595.5789335146546Q576.9310668930411 578.0389428734779 616.7379174791276 569.7189750187099Q656.5447680652142 561.3990071639419 702.7446256503463 561.3990071639419Q782.6918188482523 561.3990071639419 846.752137452364 598.1525524929166Q910.8124560564756 634.9060978218913 948.1526013202965 708.2064070664346Q985.4927465841174 781.5067163109779 985.4927465841174 889.7070092782378Q985.4927465841174 1008.4674112945795 942.2591670751572 1095.1810636371374Q899.0255875661969 1181.8947159796953 822.1250626631081 1229.6282385215163Q745.2245377600193 1277.3617610633373 643.0237361639738 1277.3617610633373H592.1687158197165V203.4111702516675Q592.1687158197165 175.3712996467948 604.5287068672478 160.49136108905077Q616.8886979147792 145.61142253130674 642.9686222299933 137.70482422411442L712.7692773416638 121.06492106616497Q736.4890071600676 113.82504232227802 747.6689009591937 99.41858439520001Q758.8487947583199 85.012126468122 758.8487947583199 59.39912923425436Q758.8487947583199 31.90619547665119 741.8623718246818 15.953097738325596Q724.8759488910437 0 688.9431241825223 0H147.34578531980515Q112.5196321606636 0 95.24653604999185 15.953097738325596Q77.97343993932009 31.90619547665119 77.97343993932009 59.772463381290436Q77.97343993932009 104.39851074665785 122.62633626163006 124.26487223803997L171.04032226651907 138.17149902880192Q195.60031331330538 147.51808187365532 207.65362060442567 162.05136230960488Q219.70692789554596 176.58464274555445 219.70692789554596 202.66450195759535V1196.3088362589478Q219.70692789554596 1223.2287044227123 207.70029093325138 1238.2353251092136Q195.6936539709568 1253.2419457957149 171.600337728858 1262.388516433537L121.78632730990648 1277.2018025666475Q77.97343993932009 1295.8015014603734 77.97343993932009 1340.694211423397Q77.97343993932009 1369.29381673038 95.24653604999185 1384.64690836519Q112.5196321606636 1400 146.87911051511765 1400H654.01018961519Q876.0227229818702 1400 1031.5956095382571 1332.8533988445997Q1187.168496094644 1265.7067976891994 1269.2083178721368 1148.0269018560648Q1351.2481396496296 1030.3470060229301 1351.2481396496296 879.1071557626128Z\"/><path transform=\"translate(2483,0)\" d=\"M443.8231380209327 519.2926936820149Q443.8231380209327 664.4923600256443 482.16979817673564 759.3922440595925Q520.5164583325386 854.2921280935407 585.2030501291156 900.9187797047198Q649.8896419256926 947.5454313158989 726.6360945627093 947.5454313158989Q816.4890356436372 947.5454313158989 866.0888281241059 891.2590938322246Q915.6886206045747 834.9727563485503 915.6886206045747 724.5869498699903Q915.6886206045747 620.1482226550579 873.0091072581708 570.7354492172599Q830.329593911767 521.3226757794619 762.1703963205218 521.3226757794619Q693.9178906232119 521.3226757794619 659.744936928153 555.9023356102407Q625.5719832330942 590.4819954410195 624.8253149390221 652.0014404281974L624.451980791986 689.4145515933633Q623.6519929990172 717.2280208319426 612.2385624162853 731.434743244201Q600.8251318335533 745.6414656564593 576.6648966446519 745.6414656564593Q550.3444547504187 745.6414656564593 527.390665281564 722.4878186024725Q504.43687581270933 699.3341715484858 490.89656371995807 651.7669413238764Q477.3562516272068 604.199711099267 477.3562516272068 530.2389388009906ZM461.26325276494026 876.9328369125724 477.3562516272068 646.3719099909067V187.27799154073Q477.3562516272068 155.49161133170128 487.9629089348018 138.84504069387913Q498.56956624239683 122.19847005605698 524.3694278970361 117.54517497122288L601.9429899081588 104.29187174886465Q627.0360538735986 100.93192952871323 638.1759427897632 87.11878174170852Q649.3158317059278 73.30563395470381 649.3158317059278 51.73259684443474Q649.3158317059278 27.799617514014244 634.0893754065037 13.899808757007122Q618.8629191070795 0 589.9699609354138 0H112.25272542238235Q84.67978189885616 0 69.11998209357262 13.713141683489084Q53.56018228828907 27.42628336697817 53.56018228828907 51.19927164912224Q53.56018228828907 69.46571858972311 62.693452551960945 82.21221598610282Q71.82672281563282 94.95871338248253 89.93323974311352 103.9052392616868L118.64046467840672 113.4385644569993Q133.72056803107262 120.79850667715073 140.60061441734433 135.42508097738028Q147.48066080361605 150.05165527760983 147.48066080361605 183.99796549975872V680.4549837186933Q147.48066080361605 709.5080265253782 140.23403930291533 721.6879366002977Q132.98741780221462 733.8678466752172 116.64077392220497 738.7210929319263L80.23982991278172 743.1609838828444Q63.81329833716154 750.4141935184598 55.09338337928057 761.0340555794537Q46.37346842139959 771.6539176404476 46.37346842139959 788.4403588846326Q46.37346842139959 807.6800830066204 58.45332559943199 821.3599157705903Q70.53318277746439 835.0397485345602 97.57283365726471 844.8796028643847L319.451761059463 917.6390201821923Q355.5578710883856 932.1987874358892 377.35761270672083 938.1053694672883Q399.1573543250561 944.0119514986873 413.3971720337868 944.0119514986873Q434.29028482735157 944.0119514986873 445.77015014365315 929.3921362310648Q457.25001545995474 914.7723209634423 461.26325276494026 876.9328369125724Z\"/><path transform=\"translate(3396,0)\" d=\"M942.0499300137162 670.7066145837307Q942.0499300137162 603.2672078460455 897.590488281101 559.854312337935Q853.1310465484858 516.4414168298244 778.2653279602528 516.4414168298244Q703.7462207004428 516.4414168298244 665.4133044406772 557.8809883631766Q627.0803881809115 599.3205598965287 627.0803881809115 667.7332763671875V710.7732486948371Q627.0803881809115 766.2001179978251 596.9800158664584 797.5669698044658Q566.8796435520053 828.9338216111064 514.4922460913658 828.9338216111064Q467.1714664697647 828.9338216111064 429.06425984576344 797.9534639455378Q390.9570532217622 766.9731062799692 368.91010823473334 707.7925675436854Q346.8631632477045 648.6120288074017 346.8631632477045 563.5581559240818Q346.8631632477045 447.5578792318702 385.30322306230664 368.5709781907499Q423.7432828769088 289.5840771496296 490.07005248963833 249.2439298518002Q556.3968221023679 208.9037825539708 640.8102994784713 208.9037825539708Q719.5175366178155 208.9037825539708 774.3844840452075 235.61101359128952Q829.2514314725995 262.3182446286082 865.117752276361 315.95885172486305Q884.2240820303559 333.25198893249035 894.6039412431419 339.7852673344314Q904.9838004559278 346.31854573637247 915.3703719079494 345.5185579434037Q930.4235367849469 345.5185579434037 938.1501009128988 333.45204793289304Q945.8766650408506 321.38553792238235 945.2099780291319 298.399178057909Q939.7831412777305 209.1460253894329 885.629998780787 136.09958292543888Q831.4768562838435 63.053140461444855 738.5639912933111 19.913296304643154Q645.6511263027787 -23.226547852158546 523.411796875298 -23.226547852158546Q386.3455737307668 -23.226547852158546 279.1726668290794 33.66005411744118Q171.999759927392 90.5466560870409 109.92670654132962 194.8665629066527Q47.85365315526724 299.1864697262645 47.85365315526724 442.45304280519485Q47.85365315526724 586.6527172848582 110.12010212987661 700.9858451336622Q172.386551104486 815.3189729824662 285.1461352519691 881.4255367033184Q397.9057193994522 947.5321004241705 549.7451139315963 947.5321004241705Q672.9178865551949 947.5321004241705 760.4441333003342 910.1989095062017Q847.9703800454736 872.865718588233 895.0101550295949 809.9926448576152Q942.0499300137162 747.1195711269975 942.0499300137162 670.7066145837307Z\"/><path transform=\"translate(4368,0)\" d=\"M478.2761482745409 1435.9333943650126V185.41132080554962Q478.2761482745409 148.7716943398118 485.0895442701876 132.9517875202Q491.90294026583433 117.13188070058823 507.783031411469 109.43862549215555L536.9169099926949 99.21198405325413Q564.9034285470843 82.0655680373311 564.9034285470843 52.05257894098759Q564.9034285470843 0 510.7708398401737 0H111.03935384005308Q83.37306965887547 0 67.90661051124334 13.713141683489084Q52.44015136361122 27.42628336697817 52.44015136361122 51.19927164912224Q52.44015136361122 69.37237793207169 61.43342488259077 82.02554891258478Q70.42669840157032 94.67871989309788 88.53321532905102 103.99857991933823L117.52043375372887 113.4385644569993Q132.60053710639477 120.33183187246323 139.71392089501023 135.37841064855456Q146.8273046836257 150.4249894246459 146.8273046836257 185.11796794086695V1232.348926588893Q146.8273046836257 1261.4953100532293 139.34734578058124 1273.255215652287Q131.86738687753677 1285.0151212513447 115.52074299752712 1289.6683553010225L79.86646728217602 1294.308258458972Q63.06660155951977 1301.5614680945873 54.346686601638794 1312.1813301555812Q45.62677164375782 1322.8011922165751 45.62677164375782 1339.9609676077962Q45.62677164375782 1359.200691729784 57.25996459648013 1372.1938574202359Q68.89315754920244 1385.1870231106877 96.91947753727436 1396.0268774405122L317.54500813037157 1472.1996215805411Q353.90454751998186 1486.1194246411324 376.3242590278387 1491.9793363437057Q398.74397053569555 1497.839248046279 419.65028808265924 1497.839248046279Q448.79657796025276 1497.839248046279 463.53636311739683 1480.5528230778873Q478.2761482745409 1463.2663981094956 478.2761482745409 1435.9333943650126ZM447.7563940435648 644.0539013668895 399.11698323488235 699.1865551769733 439.37038411200047 736.8132576495409Q558.929691568017 850.2792529314756 647.7493094876409 898.9123421236873Q736.5689274072647 947.5454313158989 814.4487459287047 947.5454313158989Q929.0750699862838 947.5454313158989 990.7548518888652 875.0323872864246Q1052.4346337914467 802.5193432569504 1066.03469889611 672.5062076747417L1119.9151562526822 186.38472005724907Q1123.3418098986149 151.38502930104733 1129.0352197289467 135.76508992910385Q1134.7286295592785 120.14515055716038 1149.8220922872424 113.25188314169645L1177.6225683614612 103.81189860403538Q1195.542403973639 93.69205078482628 1204.675674237311 81.53221435844898Q1213.8089445009828 69.37237793207169 1213.8089445009828 51.19927164912224Q1213.8089445009828 27.42628336697817 1198.7491446956992 13.713141683489084Q1183.6893448904157 0 1155.1164013668895 0H751.2916357442737Q695.5990315750241 0 695.5990315750241 52.05257894098759Q695.5990315750241 82.34556152671576 724.9455533847213 99.21198405325413L754.5861279293895 109.43862549215555Q770.8529125973582 117.13188070058823 779.3262996412814 132.96514689549804Q787.7996866852045 148.79841309040785 783.5730452463031 184.5180493220687L738.8124682605267 600.9470385685563Q730.905658364296 672.2143684849143 704.7187491841614 706.7746708132327Q678.5318400040269 741.334973141551 624.5447762012482 741.334973141551Q591.8111336231232 741.334973141551 556.5240922011435 725.5280737280846Q521.2370507791638 709.7211743146181 483.67644938081503 676.4139697253704Z\"/><path transform=\"translate(7831,0)\" d=\"M478.2761482745409 1435.9333943650126V185.41132080554962Q478.2761482745409 148.7716943398118 485.0895442701876 132.9517875202Q491.90294026583433 117.13188070058823 507.783031411469 109.43862549215555L536.9169099926949 99.21198405325413Q564.9034285470843 82.0655680373311 564.9034285470843 52.05257894098759Q564.9034285470843 0 510.7708398401737 0H111.03935384005308Q83.37306965887547 0 67.90661051124334 13.713141683489084Q52.44015136361122 27.42628336697817 52.44015136361122 51.19927164912224Q52.44015136361122 69.37237793207169 61.43342488259077 82.02554891258478Q70.42669840157032 94.67871989309788 88.53321532905102 103.99857991933823L117.52043375372887 113.4385644569993Q132.60053710639477 120.33183187246323 139.71392089501023 135.37841064855456Q146.8273046836257 150.4249894246459 146.8273046836257 185.11796794086695V1232.348926588893Q146.8273046836257 1261.4953100532293 139.34734578058124 1273.255215652287Q131.86738687753677 1285.0151212513447 115.52074299752712 1289.6683553010225L79.86646728217602 1294.308258458972Q63.06660155951977 1301.5614680945873 54.346686601638794 1312.1813301555812Q45.62677164375782 1322.8011922165751 45.62677164375782 1339.9609676077962Q45.62677164375782 1359.200691729784 57.25996459648013 1372.1938574202359Q68.89315754920244 1385.1870231106877 96.91947753727436 1396.0268774405122L317.54500813037157 1472.1996215805411Q353.90454751998186 1486.1194246411324 376.3242590278387 1491.9793363437057Q398.74397053569555 1497.839248046279 419.65028808265924 1497.839248046279Q448.79657796025276 1497.839248046279 463.53636311739683 1480.5528230778873Q478.2761482745409 1463.2663981094956 478.2761482745409 1435.9333943650126ZM447.7563940435648 644.0539013668895 399.11698323488235 699.1865551769733 439.37038411200047 736.8132576495409Q558.929691568017 850.2792529314756 647.7493094876409 898.9123421236873Q736.5689274072647 947.5454313158989 814.4487459287047 947.5454313158989Q929.0750699862838 947.5454313158989 990.7548518888652 875.0323872864246Q1052.4346337914467 802.5193432569504 1066.03469889611 672.5062076747417L1119.9151562526822 186.38472005724907Q1123.3418098986149 151.38502930104733 1129.0352197289467 135.76508992910385Q1134.7286295592785 120.14515055716038 1149.8220922872424 113.25188314169645L1177.6225683614612 103.81189860403538Q1195.542403973639 93.69205078482628 1204.675674237311 81.53221435844898Q1213.8089445009828 69.37237793207169 1213.8089445009828 51.19927164912224Q1213.8089445009828 27.42628336697817 1198.7491446956992 13.713141683489084Q1183.6893448904157 0 1155.1164013668895 0H751.2916357442737Q695.5990315750241 0 695.5990315750241 52.05257894098759Q695.5990315750241 82.34556152671576 724.9455533847213 99.21198405325413L754.5861279293895 109.43862549215555Q770.8529125973582 117.13188070058823 779.3262996412814 132.96514689549804Q787.7996866852045 148.79841309040785 783.5730452463031 184.5180493220687L738.8124682605267 600.9470385685563Q730.905658364296 672.2143684849143 704.7187491841614 706.7746708132327Q678.5318400040269 741.334973141551 624.5447762012482 741.334973141551Q591.8111336231232 741.334973141551 556.5240922011435 725.5280737280846Q521.2370507791638 709.7211743146181 483.67644938081503 676.4139697253704Z\"/><path transform=\"translate(5568,0)\" d=\"M480.6095222979784 1435.9333943650126V185.41132080554962Q480.6095222979784 150.4249894246459 488.22290608659387 135.42508097738028Q495.83628987520933 120.42517253011465 510.91639322787523 113.4385644569993L539.676937662065 103.9052392616868Q556.7967854812741 94.58537923544645 565.6967183426023 82.0788846872747Q574.5966512039304 69.57239013910294 574.5966512039304 51.19927164912224Q574.5966512039304 27.42628336697817 559.6301920562983 13.713141683489084Q544.6637329086661 0 515.9974487274885 0H113.37272786349058Q85.70644368231297 0 70.23998453468084 13.713141683489084Q54.77352538704872 27.42628336697817 54.77352538704872 51.19927164912224Q54.77352538704872 69.37237793207169 63.76679890602827 82.02554891258478Q72.76007242500782 94.67871989309788 90.86658935248852 103.99857991933823L119.85380777716637 113.4385644569993Q134.93391112983227 120.33183187246323 142.04729491844773 135.37841064855456Q149.1606787070632 150.4249894246459 149.1606787070632 185.11796794086695V1232.348926588893Q149.1606787070632 1261.4953100532293 141.68071980401874 1273.255215652287Q134.20076090097427 1285.0151212513447 117.85411702096462 1289.6683553010225L82.19984130561352 1294.308258458972Q65.39997558295727 1301.5614680945873 56.680060625076294 1312.1813301555812Q47.96014566719532 1322.8011922165751 47.96014566719532 1339.9609676077962Q47.96014566719532 1359.200691729784 59.59333861991763 1372.1938574202359Q71.22653157263994 1385.1870231106877 99.25285156071186 1396.0268774405122L319.87838215380907 1472.1996215805411Q357.66457518935204 1486.6527498364449 379.5842866972089 1492.245998941362Q401.5039982050657 1497.839248046279 421.1303548142314 1497.839248046279Q450.12995198369026 1497.839248046279 465.36973714083433 1480.5528230778873Q480.6095222979784 1463.2663981094956 480.6095222979784 1435.9333943650126Z\"/><path transform=\"translate(6742,0)\" d=\"M696.5972981825471 106.42470458894968Q582.3172477260232 122.74495524168015 526.117190759629 134.47182454541326Q469.9171337932348 146.19869384914637 452.0837597697973 159.02554077282548Q434.2503857463598 171.8523876965046 434.2503857463598 188.1725528985262Q434.2503857463598 201.98608724027872 444.9438708536327 213.5329427085817Q455.63735596090555 225.07979817688465 475.85100423544645 233.86660970002413L463.8108488023281 249.23987467586994Q347.5321167036891 244.07966797053814 280.1728051789105 216.70643961802125Q212.8134936541319 189.33321126550436 184.37377156689763 148.2735009789467Q155.93404947966337 107.21379069238901 155.93404947966337 59.200830079615116Q155.93404947966337 7.93440755456686 185.56732177734375 -30.06547037512064Q215.20059407502413 -68.06534830480814 292.08042683824897 -94.88535888493061Q368.9602596014738 -121.70536946505308 510.77330159395933 -141.19888102263212Q628.6530590802431 -156.65234293788671 692.979552000761 -173.83922566846013Q757.306044921279 -191.02610839903355 783.0192923992872 -213.2930192053318Q808.7325398772955 -235.55993001163006 808.7325398772955 -267.7334960922599Q808.7325398772955 -301.7072371393442 785.5189363621175 -326.400891110301Q762.3053328469396 -351.0945450812578 710.3516817241907 -363.48140746727586Q658.3980306014419 -375.8682698532939 569.2512198910117 -375.8682698532939Q411.9174837246537 -375.8682698532939 349.31049072369933 -329.2479439266026Q286.70349772274494 -282.6276179999113 286.70349772274494 -206.65393391996622Q286.70349772274494 -174.22651530057192 307.3443713374436 -146.91264729946852Q327.98524495214224 -119.59877929836512 368.2138476520777 -107.14522786438465L351.3202872723341 -83.87850016355515Q178.58698648959398 -98.53212890774012 106.83356323093176 -150.89910278469324Q35.080139972269535 -203.26607666164637 35.080139972269535 -284.6794645190239Q35.080139972269535 -346.5995157882571 82.97340942174196 -392.71965454146266Q130.8666788712144 -438.8397932946682 236.82641560584307 -464.60657796263695Q342.78615234047174 -490.3733626306057 516.9322346970439 -490.3733626306057Q800.3837638348341 -490.3733626306057 946.436234947294 -400.4070723466575Q1092.488706059754 -310.44078206270933 1092.488706059754 -165.38806477934122Q1092.488706059754 -86.2284399420023 1054.648929040879 -32.16860555112362Q1016.8091520220041 21.89122883975506 930.0429166704416 55.10457193851471Q843.2766813188791 88.31791503727436 696.5972981825471 106.42470458894968ZM691.9584895819426 858.9057316109538 764.8375024423003 850.0789640322328Q791.4775887057185 911.758648276329 813.6842643246055 937.8452156595886Q835.8909399434924 963.9317830428481 866.2241308614612 963.9317830428481Q891.9705834984779 963.9317830428481 908.8904964216053 948.718517255038Q925.8104093447328 933.5052514672279 941.0370060242712 914.2986816428602Q956.2636027038097 895.0921118184924 977.1234533712268 879.8788460306823Q997.9833040386438 864.6655802428722 1032.7963134795427 864.6655802428722Q1085.9557836949825 864.6655802428722 1116.3621358275414 902.1985066756606Q1146.7684879601002 939.731433108449 1146.7684879601002 1002.7174308300018Q1146.7684879601002 1073.0901220738888 1104.9687788933516 1112.2164990268648Q1063.169069826603 1151.3428759798408 994.0228328481317 1151.3428759798408Q908.3168896511197 1151.3428759798408 837.8108406588435 1094.2633829787374Q767.3047916665673 1037.183889977634 720.5450447574258 924.1717228218913ZM1016.1688216179609 592.892437338829Q1016.1688216179609 689.9324259459972 962.4223221875727 769.9523612484336Q908.6758227571845 849.9722965508699 806.2629577666521 897.7855704762042Q703.8500927761197 945.5988444015384 556.9709822610021 945.5988444015384Q404.4119189456105 945.5988444015384 294.0458321124315 897.8589025884867Q183.67974527925253 850.118960775435 123.89334676042199 764.5457670092583Q64.10694824159145 678.9725732430816 64.10694824159145 565.6661336272955Q64.10694824159145 467.74617594480515 120.74008219316602 389.2128955088556Q177.37321614474058 310.679615072906 284.27935668826103 265.19297444820404Q391.1854972317815 219.70633382350206 542.2778898105025 219.70633382350206Q683.343677572906 219.70633382350206 789.8498201519251 267.0529471859336Q896.3559627309442 314.3995605483651 956.2623921744525 398.67276652157307Q1016.1688216179609 482.945972494781 1016.1688216179609 592.892437338829ZM502.331534832716 849.5200349912047Q568.2657633498311 854.2666422501206 613.9396691918373 782.913078609854Q659.6135750338435 711.5595149695873 674.880058594048 575.466080725193Q690.8132291659713 455.0524650067091 663.7191682942212 388.6987508162856Q636.625107422471 322.3450366258621 575.4642293304205 317.5984293669462Q532.8903051763773 314.3584570363164 497.3031701669097 345.62527018785477Q461.7160351574421 376.89208333939314 437.40913574397564 439.7988627180457Q413.1022363305092 502.7056420966983 402.0623657256365 594.9456144273281Q392.6224707067013 673.6258886754513 401.42285522818565 729.1928218603134Q410.22323974967003 784.7597550451756 436.13709961250424 815.753246255219Q462.05095947533846 846.7467374652624 502.331534832716 849.5200349912047Z\"/><path transform=\"translate(4368,0)\" d=\"M478.2761482745409 1435.9333943650126V185.41132080554962Q478.2761482745409 148.7716943398118 485.0895442701876 132.9517875202Q491.90294026583433 117.13188070058823 507.783031411469 109.43862549215555L536.9169099926949 99.21198405325413Q564.9034285470843 82.0655680373311 564.9034285470843 52.05257894098759Q564.9034285470843 0 510.7708398401737 0H111.03935384005308Q83.37306965887547 0 67.90661051124334 13.713141683489084Q52.44015136361122 27.42628336697817 52.44015136361122 51.19927164912224Q52.44015136361122 69.37237793207169 61.43342488259077 82.02554891258478Q70.42669840157032 94.67871989309788 88.53321532905102 103.99857991933823L117.52043375372887 113.4385644569993Q132.60053710639477 120.33183187246323 139.71392089501023 135.37841064855456Q146.8273046836257 150.4249894246459 146.8273046836257 185.11796794086695V1232.348926588893Q146.8273046836257 1261.4953100532293 139.34734578058124 1273.255215652287Q131.86738687753677 1285.0151212513447 115.52074299752712 1289.6683553010225L79.86646728217602 1294.308258458972Q63.06660155951977 1301.5614680945873 54.346686601638794 1312.1813301555812Q45.62677164375782 1322.8011922165751 45.62677164375782 1339.9609676077962Q45.62677164375782 1359.200691729784 57.25996459648013 1372.1938574202359Q68.89315754920244 1385.1870231106877 96.91947753727436 1396.0268774405122L317.54500813037157 1472.1996215805411Q353.90454751998186 1486.1194246411324 376.3242590278387 1491.9793363437057Q398.74397053569555 1497.839248046279 419.65028808265924 1497.839248046279Q448.79657796025276 1497.839248046279 463.53636311739683 1480.5528230778873Q478.2761482745409 1463.2663981094956 478.2761482745409 1435.9333943650126ZM447.7563940435648 644.0539013668895 399.11698323488235 699.1865551769733 439.37038411200047 736.8132576495409Q558.929691568017 850.2792529314756 647.7493094876409 898.9123421236873Q736.5689274072647 947.5454313158989 814.4487459287047 947.5454313158989Q929.0750699862838 947.5454313158989 990.7548518888652 875.0323872864246Q1052.4346337914467 802.5193432569504 1066.03469889611 672.5062076747417L1119.9151562526822 186.38472005724907Q1123.3418098986149 151.38502930104733 1129.0352197289467 135.76508992910385Q1134.7286295592785 120.14515055716038 1149.8220922872424 113.25188314169645L1177.6225683614612 103.81189860403538Q1195.542403973639 93.69205078482628 1204.675674237311 81.53221435844898Q1213.8089445009828 69.37237793207169 1213.8089445009828 51.19927164912224Q1213.8089445009828 27.42628336697817 1198.7491446956992 13.713141683489084Q1183.6893448904157 0 1155.1164013668895 0H751.2916357442737Q695.5990315750241 0 695.5990315750241 52.05257894098759Q695.5990315750241 82.34556152671576 724.9455533847213 99.21198405325413L754.5861279293895 109.43862549215555Q770.8529125973582 117.13188070058823 779.3262996412814 132.96514689549804Q787.7996866852045 148.79841309040785 783.5730452463031 184.5180493220687L738.8124682605267 600.9470385685563Q730.905658364296 672.2143684849143 704.7187491841614 706.7746708132327Q678.5318400040269 741.334973141551 624.5447762012482 741.334973141551Q591.8111336231232 741.334973141551 556.5240922011435 725.5280737280846Q521.2370507791638 709.7211743146181 483.67644938081503 676.4139697253704Z\"/><path transform=\"translate(7831,0)\" d=\"M478.2761482745409 1435.9333943650126V185.41132080554962Q478.2761482745409 148.7716943398118 485.0895442701876 132.9517875202Q491.90294026583433 117.13188070058823 507.783031411469 109.43862549215555L536.9169099926949 99.21198405325413Q564.9034285470843 82.0655680373311 564.9034285470843 52.05257894098759Q564.9034285470843 0 510.7708398401737 0H111.03935384005308Q83.37306965887547 0 67.90661051124334 13.713141683489084Q52.44015136361122 27.42628336697817 52.44015136361122 51.19927164912224Q52.44015136361122 69.37237793207169 61.43342488259077 82.02554891258478Q70.42669840157032 94.67871989309788 88.53321532905102 103.99857991933823L117.52043375372887 113.4385644569993Q132.60053710639477 120.33183187246323 139.71392089501023 135.37841064855456Q146.8273046836257 150.4249894246459 146.8273046836257 185.11796794086695V1232.348926588893Q146.8273046836257 1261.4953100532293 139.34734578058124 1273.255215652287Q131.86738687753677 1285.0151212513447 115.52074299752712 1289.6683553010225L79.86646728217602 1294.308258458972Q63.06660155951977 1301.5614680945873 54.346686601638794 1312.1813301555812Q45.62677164375782 1322.8011922165751 45.62677164375782 1339.9609676077962Q45.62677164375782 1359.200691729784 57.25996459648013 1372.1938574202359Q68.89315754920244 1385.1870231106877 96.91947753727436 1396.0268774405122L317.54500813037157 1472.1996215805411Q353.90454751998186 1486.1194246411324 376.3242590278387 1491.9793363437057Q398.74397053569555 1497.839248046279 419.65028808265924 1497.839248046279Q448.79657796025276 1497.839248046279 463.53636311739683 1480.5528230778873Q478.2761482745409 1463.2663981094956 478.2761482745409 1435.9333943650126ZM447.7563940435648 644.0539013668895 399.11698323488235 699.1865551769733 439.37038411200047 736.8132576495409Q558.929691568017 850.2792529314756 647.7493094876409 898.9123421236873Q736.5689274072647 947.5454313158989 814.4487459287047 947.5454313158989Q929.0750699862838 947.5454313158989 990.7548518888652 875.0323872864246Q1052.4346337914467 802.5193432569504 1066.03469889611 672.5062076747417L1119.9151562526822 186.38472005724907Q1123.3418098986149 151.38502930104733 1129.0352197289467 135.76508992910385Q1134.7286295592785 120.14515055716038 1149.8220922872424 113.25188314169645L1177.6225683614612 103.81189860403538Q1195.542403973639 93.69205078482628 1204.675674237311 81.53221435844898Q1213.8089445009828 69.37237793207169 1213.8089445009828 51.19927164912224Q1213.8089445009828 27.42628336697817 1198.7491446956992 13.713141683489084Q1183.6893448904157 0 1155.1164013668895 0H751.2916357442737Q695.5990315750241 0 695.5990315750241 52.05257894098759Q695.5990315750241 82.34556152671576 724.9455533847213 99.21198405325413L754.5861279293895 109.43862549215555Q770.8529125973582 117.13188070058823 779.3262996412814 132.96514689549804Q787.7996866852045 148.79841309040785 783.5730452463031 184.5180493220687L738.8124682605267 600.9470385685563Q730.905658364296 672.2143684849143 704.7187491841614 706.7746708132327Q678.5318400040269 741.334973141551 624.5447762012482 741.334973141551Q591.8111336231232 741.334973141551 556.5240922011435 725.5280737280846Q521.2370507791638 709.7211743146181 483.67644938081503 676.4139697253704Z\"/><g transform=\"translate(1375,0)\"><path d=\"M569.9583024084568 947.4387597665191Q722.4376936852932 947.4387597665191 836.9839652515948 885.4255061857402Q951.5302368178964 823.4122526049614 1015.0233719907701 713.4924169927835Q1078.5165071636438 603.5725813806057 1078.5165071636438 459.34615559875965Q1078.5165071636438 321.89293375611305 1012.3634114600718 213.11974405869842Q946.2103157564998 104.34655436128378 829.1040897630155 40.88666707277298Q711.9978637695312 -22.57322021573782 557.1451383456588 -22.57322021573782Q405.46573486179113 -22.57322021573782 291.0661397278309 39.47335856035352Q176.66654459387064 101.51993733644485 112.76675007864833 211.4730981439352Q48.86695556342602 321.42625895142555 48.86695556342602 465.812675781548Q48.86695556342602 602.9325846359134 115.12004312872887 711.5724430344999Q181.37313069403172 820.2123014330864 298.6193534322083 883.8255305998027Q415.8655761703849 947.4387597665191 569.9583024084568 947.4387597665191ZM637.8381819650531 101.7050439491868Q685.132332354784 110.81177653372288 713.2529593892395 157.7987060584128Q741.3735864236951 204.7856355831027 745.8873120099306 288.76591797173023Q750.4010375961661 372.74620036035776 726.7745222970843 492.70630940794945Q702.6546419262886 614.6131884753704 666.9743493646383 690.973409421742Q631.294056802988 767.3336303681135 586.5867687985301 800.3537487760186Q541.8794807940722 833.3738671839237 491.99859619140625 823.7338094040751Q445.11774007230997 815.3470833301544 416.67711466550827 768.64679646492Q388.23648925870657 721.9465095996857 383.9961059577763 637.8195507787168Q379.75572265684605 553.6925919577479 403.0089038088918 433.3192211911082Q427.7021305337548 311.4790209978819 463.3957682289183 235.16547038033605Q499.0894059240818 158.8519197627902 543.9500358067453 125.77178589254618Q588.8106656894088 92.69165202230215 637.8381819650531 101.7050439491868Z\"/></g><g transform=\"translate(6157,0)\"><path d=\"M478.3029280602932 888.999271646142V185.50466146320105Q478.3029280602932 150.61167073994875 485.9896419271827 135.77841878682375Q493.67635579407215 120.94516683369875 508.14312418550253 113.53190511465073L536.103652343154 103.9052392616868Q553.3568619787693 94.58537923544645 562.6167980954051 82.17222534492612Q571.8767342120409 69.75907145440578 571.8767342120409 51.39928385615349Q571.8767342120409 27.42628336697817 556.103607583791 13.713141683489084Q540.3304809555411 0 513.5041731745005 0H111.78607910126448Q86.05311197787523 0 70.33332112431526 13.713141683489084Q54.61353027075529 27.42628336697817 54.61353027075529 51.39928385615349Q54.61353027075529 69.46571858972311 63.32013061270118 81.97887858375907Q72.02673095464706 94.49203857779503 89.65327473729849 103.9052392616868L118.73383381962776 113.53190511465073Q133.44057454168797 120.85182617604733 140.50730224326253 135.6317423544824Q147.5740299448371 150.4116585329175 147.5740299448371 185.21130859851837V682.1882275342941Q147.5740299448371 710.1479296833277 139.8807442188263 721.7878491170704Q132.1874584928155 733.4277685508132 116.82748372107744 739.4143155887723L81.07986734807491 742.7209057584405Q64.89333658665419 750.3074283823371 55.86675414815545 760.9473010227084Q46.840171709656715 771.5871736630797 46.840171709656715 789.3736149072647Q46.840171709656715 807.9866731762886 58.993358965963125 821.2931717932224Q71.14654622226954 834.5996704101562 97.66620279848576 845.012871094048L329.19817300885916 922.7855908200145Q362.6377262324095 935.3320922851562 383.5841585248709 940.6253678388894Q404.53059081733227 945.9186433926225 425.98356445133686 945.9186433926225Q450.3966105133295 945.9186433926225 464.34976928681135 930.2921626791358Q478.3029280602932 914.6656819656491 478.3029280602932 888.999271646142Z\"/><defs><radialGradient id=\"pl-shadeg\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0\" stop-color=\"#FFFFFF\" stop-opacity=\".95\"/><stop offset=\".45\" stop-color=\"#FFF6DC\" stop-opacity=\".75\"/><stop offset=\"1\" stop-color=\"#FFF6DC\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"pl-shadec\" x1=\"0\" y1=\"1\" x2=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FFF6DC\" stop-opacity=\"0\"/><stop offset=\"1\" stop-color=\"#FFFFFF\" stop-opacity=\".85\"/></linearGradient></defs><circle cx=\"300\" cy=\"1210\" r=\"270\" fill=\"url(#pl-shadeg)\"/><circle cx=\"300\" cy=\"1210\" r=\"128\" fill=\"#FFF6DC\" stroke=\"currentColor\" stroke-width=\"50\"/><path d=\"M228 1566 L372 1566 L548 1300 L52 1300 Z\" fill=\"currentColor\"/><circle cx=\"300\" cy=\"1600\" r=\"44\" fill=\"currentColor\"/></g><g transform=\"translate(9031,0)\"><path d=\"M93.60065104067326 807.7736149057746 51.2399438470602 820.1736108362675Q30.826710611581802 828.4668416306376 22.186807453632355 841.5133736133575Q13.546904295682907 854.5599055960774 13.546904295682907 872.5196687802672Q13.546904295682907 895.6659912094474 30.08001383394003 909.7924576811492Q46.61312337219715 923.9189241528511 71.50611409544945 923.9189241528511H125.71977864950895Q141.81312337517738 923.9189241528511 155.806352134794 933.5521781407297Q169.7995808944106 943.1854321286082 188.38594889640808 968.3186108395457L316.1314778625965 1113.5852408856153Q337.23777913302183 1139.358261719346 360.24410481750965 1154.2114001475275Q383.25043050199747 1169.0645385757089 404.143482260406 1169.0645385757089Q430.24978353083134 1169.0645385757089 445.4095589220524 1153.1647603362799Q460.56933431327343 1137.2649820968509 460.56933431327343 1106.118720702827V318.3172599300742Q460.56933431327343 248.79732259362936 486.562731936574 213.71067586541176Q512.5561295598745 178.62402913719416 561.5561621114612 178.62402913719416Q590.1027530953288 178.62402913719416 609.6160514354706 190.15724446997046Q629.1293497756124 201.69045980274677 643.749319665134 218.28366008028388Q658.3692895546556 234.876860357821 671.682545170188 249.790122076869Q684.9958007857203 264.70338379591703 700.0356347709894 271.93015137314796Q714.0354801490903 273.9835034236312 723.2220393940806 263.09697876498103Q732.408598639071 252.21045410633087 731.621909186244 227.83739665150642Q727.6751676499844 158.37149088829756 688.0622172094882 101.79879150539637Q648.449266768992 45.226092122495174 581.2633077017963 11.579800210893154Q514.0773486346006 -22.066491700708866 427.18487874418497 -22.066491700708866Q284.4527335613966 -22.066491700708866 208.09328165650368 47.17305338382721Q131.73382975161076 116.41259846836329 131.73382975161076 260.70497883856297V746.6006591767073Q131.73382975161076 774.5871126279235 122.95389933139086 787.220415443182Q114.17396891117096 799.8537182584405 93.60065104067326 807.7736149057746Z\"/><path d=\"M344.5971883162856 803.2939550727606 346.83719319850206 923.9189241528511H676.822604984045Q703.1289794966578 923.9189241528511 717.7354496307671 912.7857474759221Q732.3419197648764 901.6525707989931 732.3419197648764 879.1195222958922Q732.3419197648764 847.1199861615896 703.1089994348586 825.2069706171751Q673.8760791048408 803.2939550727606 607.3970947265625 803.2939550727606Z\"/></g></g>";
+function PorchlightMark() {
+  return <svg className="lt-logo" viewBox="0 -1660 9829 2160" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: PORCHLIGHT_MARK }} />;
+}
+
 /* ------------------------------------------------------------------ */
 
 function relLum(hex) {
@@ -2255,59 +2269,55 @@ function rating(r, large) {
 }
 
 const DS_BRAND = [
-  { name: "Loop Ivory", hex: "#FFF8E3", role: "Text and labels on Pine and Slate. Not used as a page background.", ink: "#343434" },
-  { name: "Loop Pine", hex: "#003E07", role: "Main buttons, the open tab, page titles.", ink: "#FFF8E3" },
-  { name: "Loop Marigold", hex: "#ECB748", role: "The number in the open tab and count badges. As text, on Pine or Slate only.", ink: "#003E07" },
-  { name: "Loop Slate", hex: "#343434", role: "Body copy, names, form labels.", ink: "#FFF8E3" },
+  { name: "Porch amber", hex: "#F1C15F", role: "Top bar, sidebar, main buttons and the open tab. Always with Lamp ink on it, never used as text. Dark mode: #E6B24F.", ink: "#1E1E28" },
+  { name: "Night", hex: "#1F2756", role: "Page titles, links, outlines, focus rings and the open item in the sidebar.", ink: "#FFF4DC" },
+  { name: "Lamp ink", hex: "#1E1E28", role: "Text and icons on amber.", ink: "#F1C15F" },
+  { name: "Ink", hex: "#24242C", role: "Body copy, names, form labels.", ink: "#FFFFFF" },
 ];
 const DS_SURFACES = [
-  { name: "Card", hex: "#FFFFFF", note: "Elevated content" },
-  { name: "Canvas", hex: "#FFFDF7", note: "App background and sidebar" },
-  { name: "Tint", hex: "#F5F3EE", note: "Chips, hovers, control tracks" },
-  { name: "Muted ink", hex: "#4A4742", note: "Metadata, helper text" },
+  { name: "Card", hex: "#FFFFFF", note: "Elevated content. Dark mode: #1D2037" },
+  { name: "Page", hex: "#F4F3F8", note: "App background. Dark mode: #14162A" },
+  { name: "Tint", hex: "#EFEEF5", note: "Chips, hovers, control tracks" },
+  { name: "Muted ink", hex: "#40404B", note: "Metadata, helper text" },
 ];
 const DS_SEMANTIC = [
-  { name: "Ember - Overdue", fg: "#8E2A1A", bg: "#F8ECE7", solid: "#A33A24", use: "Overdue, risk tags, and the risk box on a person’s page. A red pulled toward Slate so it sits with Pine." },
-  { name: "Copper - Today", fg: "#7F3B0E", bg: "#FAEBDD", solid: "#C9651F", use: "Due in under 24 hours. Warmed toward the Ivory canvas." },
-  { name: "Gold - Soon", fg: "#6F5208", bg: "#FBF1D3", solid: "#ECB748", use: "Due in 1 to 3 days. Also marks a support circle that stays locked until the legal release is verified. Marigold deepened until it passes as text." },
-  { name: "Stone - Later", fg: "#4A4742", bg: "#F5F3EE", solid: "#C9C2B0", use: "More than 3 days out. The canvas tint and muted ink, nothing new." },
-  { name: "Pine wash - Stable", fg: "#003E07", bg: "#E8F1E6", solid: "#003E07", use: "Stable, verified releases, counsel covered. A 9% wash of Pine." },
+  { name: "Red - Overdue and risk", fg: "#80240F", bg: "#F8ECE7", solid: "#943220", use: "Overdue, risk tags and the risk box on a person’s page. The only tier with a color of its own, so it stays the loudest thing on the page. Dark mode keeps a true red: white on #A8231B." },
+  { name: "Ink - Today", fg: "#24242C", bg: "#EFEEF5", solid: "#40404B", use: "Due in under 24 hours. Plain ink with a clock icon, so it never competes with the amber." },
+  { name: "Gray - Soon", fg: "#40404B", bg: "#EFEEF5", solid: "#7C7C88", use: "Due in 1 to 3 days, with a calendar icon." },
+  { name: "Gray - Later", fg: "#40404B", bg: "#EFEEF5", solid: "#C3C2D1", use: "More than 3 days out. The page tint and muted ink, nothing new." },
+  { name: "Night wash - Stable", fg: "#1F2756", bg: "#E9EBF6", solid: "#1F2756", use: "Stable, verified releases, counsel covered. A light wash of Night." },
 ];
 const DS_PAIRS = [
-  { fg: "#343434", bg: "#FFFDF7", use: "Body copy on canvas" },
-  { fg: "#003E07", bg: "#FFFDF7", use: "H1 headers on canvas" },
-  { fg: "#FFF8E3", bg: "#003E07", use: "Main button label, open tab" },
-  { fg: "#ECB748", bg: "#003E07", use: "Number in the open tab", large: true },
-  { fg: "#ECB748", bg: "#343434", use: "Marigold accents on Slate", large: true },
-  { fg: "#003E07", bg: "#ECB748", use: "Marigold CTA label" },
-  { fg: "#4A4742", bg: "#FFFDF7", use: "Muted metadata on canvas" },
-  { fg: "#8E2A1A", bg: "#F8ECE7", use: "Overdue chip and safety note" },
-  { fg: "#FFFFFF", bg: "#A33A24", use: "Overdue icon box" },
-  { fg: "#7F3B0E", bg: "#FAEBDD", use: "Today chip" },
-  { fg: "#A94F14", bg: "#FAEBDD", use: "Today icon (graphic, 3:1)", large: true },
-  { fg: "#6F5208", bg: "#FBF1D3", use: "Soon chip, locked support circle" },
-  { fg: "#4A4742", bg: "#F5F3EE", use: "Later chip, tint chips" },
-  { fg: "#003E07", bg: "#E8F1E6", use: "Stable icon, verified status" },
-  { fg: "#FFFFFF", bg: "#A23923", use: "Top of the risk box" },
+  { fg: "#24242C", bg: "#F4F3F8", use: "Body copy on the page" },
+  { fg: "#1F2756", bg: "#F4F3F8", use: "Page titles on the page" },
+  { fg: "#1E1E28", bg: "#F1C15F", use: "Wordmark, button label and open tab" },
+  { fg: "#FFF4DC", bg: "#1F2756", use: "Open item in the sidebar" },
+  { fg: "#1F2756", bg: "#F4F3F8", use: "Edge of the open tab (graphic, 3:1)", large: true },
+  { fg: "#40404B", bg: "#F4F3F8", use: "Muted metadata on the page" },
+  { fg: "#80240F", bg: "#F8ECE7", use: "Overdue chip and safety note" },
+  { fg: "#FFFFFF", bg: "#943220", use: "Overdue icon box" },
+  { fg: "#24242C", bg: "#EFEEF5", use: "Today tile" },
+  { fg: "#40404B", bg: "#EFEEF5", use: "Soon and Later tiles, tint chips" },
+  { fg: "#1F2756", bg: "#E9EBF6", use: "Stable icon, verified status" },
+  { fg: "#FFFFFF", bg: "#943220", use: "Top of the risk box" },
   { fg: "#5F1C11", bg: "#FDF0EC", use: "Text in the risk box" },
-  { fg: "#8F2A17", bg: "#FADFD8", use: "Risk tag" },
-  { fg: "#8F2A17", bg: "#FFFFFF", use: "Overdue time on a row" },
-  { fg: "#A3440F", bg: "#FFFFFF", use: "Today time on a row" },
-  { fg: "#6B4E00", bg: "#FAF0D2", use: "Soon tile, Intakes count" },
-  { fg: "#3F3D39", bg: "#FFFDF7", use: "Closed tab, issue under a name" },
-  { fg: "#4F4D48", bg: "#FFFDF7", use: "Date, tab number, captions" },
-  { fg: "#6B6862", bg: "#FFFFFF", use: "Filter option at 0" },
-  { fg: "#ECB748", bg: "#FFFDF7", use: "Never. Marigold text on the canvas", never: true },
-  { fg: "#ECB748", bg: "#FFFFFF", use: "Never. Marigold text on white", never: true },
+  { fg: "#80240F", bg: "#FADFD8", use: "Risk tag" },
+  { fg: "#80240F", bg: "#FFFFFF", use: "Overdue time on a row" },
+  { fg: "#24242C", bg: "#FFFFFF", use: "Today and Soon time on a row" },
+  { fg: "#383843", bg: "#F4F3F8", use: "Closed tab, issue under a name" },
+  { fg: "#43434E", bg: "#F4F3F8", use: "Date, tab number, captions" },
+  { fg: "#4A4A55", bg: "#FFFFFF", use: "Filter option at 0" },
+  { fg: "#F1C15F", bg: "#F4F3F8", use: "Never. Amber text on the page", never: true },
+  { fg: "#F1C15F", bg: "#FFFFFF", use: "Never. Amber text on white", never: true },
 ];
 const DS_COUNTS = Object.fromEntries(TABS.map((t) => [t.id, [...SEED_ACTIVE, ...STABLE_GENERATED].filter(t.has).length]));
 const DS_TYPE = [
-  { token: "H1", cls: "lr-h1 text-[#003E07]", spec: "Montserrat, 26/34, Bold, −0.01em", use: "Page headers, client names", sample: "Aaliyah Rae" },
-  { token: "H2", cls: "lr-h2 text-[#343434]", spec: "Montserrat, 19/26, Bold", use: "Section and drawer headers", sample: "Activity timeline" },
-  { token: "H3", cls: "lr-h3 text-[#343434]", spec: "Montserrat, 16/22, 650", use: "Card titles, names in lists", sample: "Support circle" },
-  { token: "B1", cls: "lr-b1 text-[#343434]", spec: "Montserrat, 16/23, 550", use: "Notes, timeline copy, drawer body", sample: "Confirmed the Rides pickup for the hearing." },
-  { token: "B2", cls: "lr-b2 text-[#343434]", spec: "Montserrat, 15/21, 550", use: "Metadata, helper text, descriptions. The smallest size for anything you read.", sample: "Enrolled Mar 2026, #AF39K" },
-  { token: "B3", cls: "lr-b3 text-[#4A4742]", spec: "Montserrat, 13/18, Bold, Uppercase, +0.05em", use: "Column headers and card labels. Use sparingly. Other small labels are 14px.", sample: "Today, 8:42 AM" },
+  { token: "H1", cls: "lr-h1 text-[#1F2756]", spec: "Fraunces, 26/34, Bold, −0.005em", use: "Page headers, client names", sample: "Aaliyah Rae" },
+  { token: "H2", cls: "lr-h2 text-[#24242C]", spec: "Figtree, 19/26, Bold", use: "Section and drawer headers", sample: "Activity timeline" },
+  { token: "H3", cls: "lr-h3 text-[#24242C]", spec: "Figtree, 16/22, 650", use: "Card titles, names in lists", sample: "Support circle" },
+  { token: "B1", cls: "lr-b1 text-[#24242C]", spec: "Figtree, 16/23, 550", use: "Notes, timeline copy, drawer body", sample: "Confirmed the Rides pickup for the hearing." },
+  { token: "B2", cls: "lr-b2 text-[#24242C]", spec: "Figtree, 15/21, 550", use: "Metadata, helper text, descriptions. The smallest size for anything you read.", sample: "Enrolled Mar 2026, #AF39K" },
+  { token: "B3", cls: "lr-b3 text-[#40404B]", spec: "Figtree, 13/18, Bold, Uppercase, +0.05em", use: "Column headers and card labels. Use sparingly. Other small labels are 14px.", sample: "Today, 8:42 AM" },
 ];
 const DS_ICONS = [
   ["LayoutGrid", LayoutGrid], ["PhoneCall", PhoneCall], ["MessageSquare", MessageSquare], ["ArrowLeftRight", ArrowLeftRight],
@@ -2318,9 +2328,9 @@ const DS_ICONS = [
 function DsSection({ eyebrow, title, children, note }) {
   return (
     <section className="mt-10">
-      <p className="lr-b3 text-[#4A4742]">{eyebrow}</p>
-      <h2 className="lr-h2 mt-1 text-[#343434]">{title}</h2>
-      {note && <p className="lr-b1 mt-1 max-w-2xl text-[#4A4742]">{note}</p>}
+      <p className="lr-b3 text-[#40404B]">{eyebrow}</p>
+      <h2 className="lr-h2 mt-1 text-[#24242C]">{title}</h2>
+      {note && <p className="lr-b1 mt-1 max-w-2xl text-[#40404B]">{note}</p>}
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -2339,36 +2349,36 @@ function DesignSystemView() {
   const states = ["rest", "hover", "focus", "disabled"];
   const stateLabel = { rest: "Default", hover: "Hover", focus: "Focus", disabled: "Disabled" };
   return (
-    <div className="lr-fade">
-      <p className="lr-b3 text-[#4A4742]">Design system v0.3</p>
-      <h1 className="lr-h1 text-[#003E07]">Design system</h1>
-      <p className="lr-b1 mt-2 max-w-2xl text-[#343434]">
-        The tokens, type and components behind Porchlight. Every screen draws from this page. Contrast ratios below are calculated live from the hex values.
+    <div className="lr-fade lt-ds">
+      <p className="lr-b3 text-[#40404B]">Design system v0.3</p>
+      <h1 className="lr-h1 text-[#1F2756]">Design system</h1>
+      <p className="lr-b1 mt-2 max-w-2xl text-[#24242C]">
+        The tokens, type and components behind Porchlight. Every screen draws from this page. Contrast ratios below are calculated live from the hex values. This page shows the light theme; dark mode uses the paired values in the theme block.
       </p>
 
       {/* Brand colors */}
       <DsSection eyebrow="Foundations" title="Brand palette">
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {DS_BRAND.map((c) => (
-            <div key={c.name} className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+            <div key={c.name} className="overflow-hidden rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF]">
               <div className="flex h-24 items-end p-3" style={{ background: c.hex }}>
                 <span className="lr-b3" style={{ color: c.ink }}>{c.name}</span>
               </div>
               <div className="p-3">
-                <p className="lr-h3 tabular-nums text-[#343434]">{c.hex}</p>
-                <p className="lr-b2 mt-1 text-[#4A4742]">{c.role}</p>
+                <p className="lr-h3 tabular-nums text-[#24242C]">{c.hex}</p>
+                <p className="lr-b2 mt-1 text-[#40404B]">{c.role}</p>
               </div>
             </div>
           ))}
         </div>
         <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {DS_SURFACES.map((c) => (
-            <div key={c.name} className="flex items-center gap-3 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-3">
-              <span className="h-9 w-9 shrink-0 rounded-md border border-[rgba(52,52,52,0.12)]" style={{ background: c.swatch || c.hex }} />
+            <div key={c.name} className="flex items-center gap-3 rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF] p-3">
+              <span className="h-9 w-9 shrink-0 rounded-md border border-[rgba(36,36,44,0.12)]" style={{ background: c.swatch || c.hex }} />
               <span className="min-w-0">
-                <span className="lr-h3 block text-[#343434]">{c.name}</span>
-                <span className="lr-b2 block truncate tabular-nums text-[#4A4742]">{c.hex}</span>
-                <span className="lr-b2 block text-[#4A4742]">{c.note}</span>
+                <span className="lr-h3 block text-[#24242C]">{c.name}</span>
+                <span className="lr-b2 block truncate tabular-nums text-[#40404B]">{c.hex}</span>
+                <span className="lr-b2 block text-[#40404B]">{c.note}</span>
               </span>
             </div>
           ))}
@@ -2379,12 +2389,12 @@ function DesignSystemView() {
       <DsSection eyebrow="Foundations" title="Time colors" note="One color per time band, each derived from the brand rather than a stock palette. Every band also has its own icon and its status in words, so color is never the only signal. These are the chips and banners on a person’s page. Rows use the tile colors listed under Case row.">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {DS_SEMANTIC.map((t) => (
-            <div key={t.name} className="flex items-stretch gap-3 overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+            <div key={t.name} className="flex items-stretch gap-3 overflow-hidden rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF]">
               <span className="w-1.5 shrink-0" style={{ background: t.solid }} aria-hidden="true" />
               <span className="flex flex-1 flex-col gap-1.5 py-3 pr-3">
                 <span className="self-start rounded-full px-3 py-1 text-xs font-semibold" style={{ color: t.fg, background: t.bg }}>{t.name}</span>
-                <span className="lr-b2 text-[#4A4742]">{t.use}</span>
-                <span className="lr-b2 tabular-nums text-[#4A4742]">Text {t.fg}, Tint {t.bg}, Solid {t.solid}</span>
+                <span className="lr-b2 text-[#40404B]">{t.use}</span>
+                <span className="lr-b2 tabular-nums text-[#40404B]">Text {t.fg}, Tint {t.bg}, Solid {t.solid}</span>
               </span>
             </div>
           ))}
@@ -2392,12 +2402,12 @@ function DesignSystemView() {
       </DsSection>
 
       {/* Contrast */}
-      <DsSection eyebrow="Accessibility" title="WCAG pairing matrix" note="AA needs 4.5:1 for body text and 3:1 for large text (24px, or 19px bold). Marigold passes AA on Pine and Slate, and the brand still keeps it to numerals, badges, indicator bars and icons there.">
-        <div className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+      <DsSection eyebrow="Accessibility" title="WCAG pairing matrix" note="Porchlight aims for AAA, 7:1, on all text, in light and dark. AA needs 4.5:1 for body text and 3:1 for large text and for icons and edges. Amber is a fill only, always with dark ink on it, never text.">
+        <div className="overflow-hidden rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF]">
           <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left">
-            <thead className="bg-[#FFFDF7]">
-              <tr className="lr-b3 text-[#4A4742]">
+            <thead className="bg-[#F4F3F8]">
+              <tr className="lr-b3 text-[#40404B]">
                 <th className="px-4 py-2.5 font-bold">Sample</th>
                 <th className="px-4 py-2.5 font-bold">Pairing</th>
                 <th className="px-4 py-2.5 font-bold">Ratio</th>
@@ -2405,21 +2415,21 @@ function DesignSystemView() {
                 <th className="px-4 py-2.5 font-bold">Use</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(52,52,52,0.08)]">
+            <tbody className="divide-y divide-[rgba(36,36,44,0.08)]">
               {DS_PAIRS.map((p) => {
                 const r = contrast(p.fg, p.bg);
                 const rt = p.never ? { label: "Fail", tone: "fail" } : rating(r, p.large);
                 return (
-                  <tr key={p.fg + p.bg} className="lr-b2 text-[#343434]">
+                  <tr key={p.fg + p.bg} className="lr-b2 text-[#24242C]">
                     <td className="px-4 py-2.5">
-                      <span className="inline-flex h-9 w-20 items-center justify-center rounded-md border border-[rgba(52,52,52,0.12)] text-lg font-bold" style={{ color: p.fg, background: p.bg }}>Aa</span>
+                      <span className="inline-flex h-9 w-20 items-center justify-center rounded-md border border-[rgba(36,36,44,0.12)] text-lg font-bold" style={{ color: p.fg, background: p.bg }}>Aa</span>
                     </td>
                     <td className="px-4 py-2.5 tabular-nums">{p.fg} on {p.bg}</td>
                     <td className="px-4 py-2.5 tabular-nums">{r.toFixed(2)}:1</td>
                     <td className="px-4 py-2.5">
-                      <span className={cx("rounded-full px-2 py-0.5 text-xs font-semibold", rt.tone === "pass" ? "bg-[#E8F1E6] text-[#003E07]" : "bg-[#F8ECE7] text-[#8E2A1A]")}>{rt.label}</span>
+                      <span className={cx("rounded-full px-2 py-0.5 text-xs font-semibold", rt.tone === "pass" ? "bg-[#E9EBF6] text-[#1F2756]" : "bg-[#F8ECE7] text-[#80240F]")}>{rt.label}</span>
                     </td>
-                    <td className={cx("px-4 py-2.5", p.never && "font-semibold text-[#8E2A1A]")}>{p.use}</td>
+                    <td className={cx("px-4 py-2.5", p.never && "font-semibold text-[#80240F]")}>{p.use}</td>
                   </tr>
                 );
               })}
@@ -2430,29 +2440,29 @@ function DesignSystemView() {
       </DsSection>
 
       {/* Type */}
-      <DsSection eyebrow="Foundations" title="Type scale" note="Montserrat runs the whole product. Bold is for page titles, overdue times and counts. Names and risk tags are Bold too. Strong text and buttons are 650. Controls you can press, like closed tabs, are 600. Everything else is 550, because Montserrat looks thin below that. Playfair Display is kept for the wordmark only.">
-        <div className="divide-y divide-[rgba(52,52,52,0.08)] rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+      <DsSection eyebrow="Foundations" title="Type scale" note="Figtree runs the product, with a plain zero so 20h never reads as 28h. Fraunces is for page titles and the wordmark. Bold is for page titles, overdue times and counts. Names and risk tags are Bold too. Strong text and buttons are 650. Controls you can press, like closed tabs, are 600. Everything else is 550, so no text looks thin.">
+        <div className="divide-y divide-[rgba(36,36,44,0.08)] rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF]">
           {DS_TYPE.map((t) => (
             <div key={t.token} className="grid grid-cols-1 items-center gap-2 px-5 py-4 sm:grid-cols-[56px_minmax(0,1fr)_280px] sm:gap-4">
-              <span className="lr-b3 text-[#003E07]">{t.token}</span>
+              <span className="lr-b3 text-[#1F2756]">{t.token}</span>
               <span className={t.cls}>{t.sample}</span>
-              <span className="lr-b2 text-[#4A4742]">{t.spec}<br />{t.use}</span>
+              <span className="lr-b2 text-[#40404B]">{t.spec}<br />{t.use}</span>
             </div>
           ))}
         </div>
       </DsSection>
 
       {/* CTAs */}
-      <DsSection eyebrow="Components" title="Buttons" note="Secondary rests as a Pine outline on a white fill with a soft shadow, then fills Pine on hover. Primary is reserved for committing an action, like Send. Focus rings are 2px Pine with a 2px offset.">
-        <div className="overflow-x-auto rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+      <DsSection eyebrow="Components" title="Buttons" note="Secondary rests as a Night outline on a white fill with a soft shadow, then fills amber on hover. Primary is amber with dark ink, for committing an action, like Send. Focus rings are 2px Night with a 2px offset.">
+        <div className="overflow-x-auto rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF]">
           <div className="min-w-[720px]">
-          <div className="grid grid-cols-[120px_repeat(4,minmax(0,1fr))] gap-4 border-b border-[rgba(52,52,52,0.08)] bg-[#FFFDF7] px-5 py-2.5">
+          <div className="grid grid-cols-[120px_repeat(4,minmax(0,1fr))] gap-4 border-b border-[rgba(36,36,44,0.08)] bg-[#F4F3F8] px-5 py-2.5">
             <span />
-            {states.map((st) => <span key={st} className="lr-b3 text-[#4A4742]">{stateLabel[st]}</span>)}
+            {states.map((st) => <span key={st} className="lr-b3 text-[#40404B]">{stateLabel[st]}</span>)}
           </div>
           {["primary", "secondary", "ghost"].map((v) => (
-            <div key={v} className="grid grid-cols-[120px_repeat(4,minmax(0,1fr))] items-center gap-4 bg-[#FFFDF7] px-5 py-4">
-              <span className="lr-h3 capitalize text-[#343434]">{v}</span>
+            <div key={v} className="grid grid-cols-[120px_repeat(4,minmax(0,1fr))] items-center gap-4 bg-[#F4F3F8] px-5 py-4">
+              <span className="lr-h3 capitalize text-[#24242C]">{v}</span>
               {states.map((st) => (
                 <span key={st}>
                   <span className={cx(CTA.base, CTA[v][st], st === "disabled" && "cursor-not-allowed")} aria-hidden="true">
@@ -2462,8 +2472,8 @@ function DesignSystemView() {
               ))}
             </div>
           ))}
-          <div className="grid grid-cols-[120px_repeat(4,minmax(0,1fr))] items-center gap-4 bg-[#003E07] px-5 py-4">
-            <span className="lr-h3 text-[#FFF8E3]">Marigold<br /><span className="lr-b3 text-[#FFF8E3]/75">Pine only</span></span>
+          <div className="grid grid-cols-[120px_repeat(4,minmax(0,1fr))] items-center gap-4 bg-[#F1C15F] px-5 py-4">
+            <span className="lr-h3 text-[#1E1E28]">Amber<br /><span className="lr-b3 text-[#1E1E28]">Main actions</span></span>
             {states.map((st) => (
               <span key={st}>
                 <span className={cx(CTA.base, CTA.marigold[st])} aria-hidden="true">
@@ -2480,9 +2490,9 @@ function DesignSystemView() {
       <DsSection eyebrow="Patterns" title="Triage signals" note="Each time band has its own color, icon and time, so nothing depends on color alone. A red tag means someone is at risk. Everyone at risk stays together at the top of the list, survivors first.">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
           {["overdue", "today", "nearing", "later", "stable"].map((b) => (
-            <div key={b} className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
+            <div key={b} className="overflow-hidden rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF]">
               <div className="p-3">
-                <p className="lr-h3 flex items-center gap-2.5 text-[#343434]">
+                <p className="lr-h3 flex items-center gap-2.5 text-[#24242C]">
                   {(() => { const BI = BAND[b].Icon; return <span className={cx("lt-tile", BAND[b].tile)}><BI strokeWidth={b === "stable" ? 3 : 2.25} aria-hidden="true" /></span>; })()}
                   {BAND[b].label}
                 </p>
@@ -2495,32 +2505,32 @@ function DesignSystemView() {
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="lt-tag" data-kind="risk" data-icon><ShieldAlert aria-hidden="true" /> Housing at risk</span>
-          <span className="lr-b2 text-[#4A4742]">A risk. Always red, always first in the list</span>
-          <span className="mx-2 h-4 w-px bg-[#C9C2B0]" />
+          <span className="lr-b2 text-[#40404B]">A risk. Always red, always first in the list</span>
+          <span className="mx-2 h-4 w-px bg-[#C3C2D1]" />
           <span className="lt-tag" data-kind="survivor" data-icon><HeartHandshake aria-hidden="true" /> Survivor</span>
-          <span className="lr-b2 text-[#4A4742]">A survivor whose deadline isn’t a safety one</span>
-          <span className="mx-2 h-4 w-px bg-[#C9C2B0]" />
+          <span className="lr-b2 text-[#40404B]">A survivor whose deadline isn’t a safety one</span>
+          <span className="mx-2 h-4 w-px bg-[#C3C2D1]" />
           <span className="lt-tag" data-kind="state" data-icon><PencilLine aria-hidden="true" /> Draft</span>
-          <span className="lr-b2 text-[#4A4742]">A note or message that isn’t finished</span>
+          <span className="lr-b2 text-[#40404B]">A note or message that isn’t finished</span>
         </div>
       </DsSection>
 
       {/* Component specs */}
       <DsSection eyebrow="Components" title="Case row" note="The one row every list uses, inside one white card. The whole row is a single button, reachable with J and K. At least 52px tall on desktop and 66px on tablets.">
         <CaseList people={SEED_ACTIVE.filter((c) => ["AF39K", "CC88Q", "SV27X"].includes(c.code)).sort(sortQueue)} store={{}} onOpen={() => {}} />
-        <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4 text-sm sm:grid-cols-2">
+        <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF] p-4 text-sm sm:grid-cols-2">
           {[
             ["Status tile", "36px, 19px icon, 10px corners. 30px with a 17px icon and 9px corners on desktop. Its status word is a tooltip and screen reader text."],
-            ["Tile colors", "Overdue white on #A23923. Today #A3440F on #F9EADC. Soon #6B4E00 on #FAF0D2."],
+            ["Tile colors", "Overdue white on #943220. Today and Soon are plain gray tiles, told apart by a clock or calendar icon."],
             ["Name", "First initial and last name, Bold 16, or 15 on desktop. Full name only on the person’s page."],
-            ["Issue", "The actual event, for anyone who isn’t at risk. 550 at 15px. #3F3D39 on phones, #343434 elsewhere."],
-            ["Risk tag", "One phrase that takes the place of the issue: Safety, Housing or Court date at risk. #8F2A17 on #FADFD8 with the shield, Bold 14, 8px corners. The only red tag. People at risk stay at the top of the list in every sort."],
+            ["Issue", "The actual event, for anyone who isn’t at risk. 550 at 15px. #383843 on phones, #24242C elsewhere."],
+            ["Risk tag", "One phrase that takes the place of the issue: Safety, Housing or Court date at risk. #80240F on #FADFD8 with the shield, Bold 14, 8px corners. The only red tag. People at risk stay at the top of the list in every sort."],
             ["Survivor tag", "Sits beside the risk tag when the person is a survivor but the deadline isn’t a safety one. The sort reads it."],
             ["State tags", "Transfer pending, Queued and Draft, in that order after the others. White, 600 at 14px, 1px border."],
             ["Time", "Plain text at the right edge. Bold when overdue, 650 otherwise."],
             ["Card", "White, 16px corners, 1px lines between rows, no line above the first."],
           ].map(([k, v]) => (
-            <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold text-[#343434]">{k}</dt><dd className="text-[#4A4742]">{v}</dd></div>
+            <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold text-[#24242C]">{k}</dt><dd className="text-[#40404B]">{v}</dd></div>
           ))}
         </dl>
       </DsSection>
@@ -2533,79 +2543,79 @@ function DesignSystemView() {
 
       <DsSection eyebrow="Components" title="Tabs" note="Urgent, This week and Stable. One list shows at a time, and the numbers are always the full totals.">
         <DsTabs />
-        <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4 text-sm sm:grid-cols-2">
+        <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF] p-4 text-sm sm:grid-cols-2">
           {[
             ["Size", "44px tabs in a 52px outline. 36px in 44px on desktop."],
             ["Corners", "Outer 16, inner 12. Outer 13, inner 9 on desktop."],
-            ["Open tab", "Pine fill, Ivory label and Marigold number, both Bold"],
-            ["Closed tabs", "No fill. #3F3D39 label, #4F4D48 number, both 600."],
+            ["Open tab", "Amber fill with a 1.5px Night edge, dark label and number, both Bold"],
+            ["Closed tabs", "No fill. #383843 label, #43434E number, both 600."],
             ["Divider", "1px by 20px, only between two closed tabs"],
             ["Keys", "Left and Right arrows, Home and End"],
           ].map(([k, v]) => (
-            <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold text-[#343434]">{k}</dt><dd className="text-[#4A4742]">{v}</dd></div>
+            <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold text-[#24242C]">{k}</dt><dd className="text-[#40404B]">{v}</dd></div>
           ))}
         </dl>
       </DsSection>
 
       <DsSection eyebrow="Components" title="Filter and menus" note="Sheets from the bottom on phones, popovers under or beside their button everywhere else.">
-        <dl className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4 text-sm sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-x-6 gap-y-2 rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF] p-4 text-sm sm:grid-cols-2">
           {[
             ["Filter", "Area, Due and Program. One choice in each. Opens with ⌘K or Ctrl K."],
-            ["Option", "48px tall, 12px corners, 1.5px #E7E3D6 border. Picked: #E6EFE4 fill, Pine border and text."],
-            ["At 0", "Stays visible in #6B6862 and can’t be picked"],
+            ["Option", "48px tall, 12px corners, 1.5px #E1E0EA border. Picked: #E5E8F5 fill, Night border and text."],
+            ["At 0", "Stays visible in #4A4A55 and can’t be picked"],
             ["Apply", "Nothing changes in the list until “Show 2 people” is pressed"],
             ["Chip", "A filter that’s on shows above the list with an x and a count, like “2 of 5”"],
             ["Sheet", "26px top corners over a dimmed page. In at 240ms, out at 180ms."],
             ["Popover", "400px for Filter, 320px for menus. Grows from its button."],
             ["Menu", "Sort, Demo and account. Arrow keys move, Esc closes."],
           ].map(([k, v]) => (
-            <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold text-[#343434]">{k}</dt><dd className="text-[#4A4742]">{v}</dd></div>
+            <div key={k} className="flex gap-3"><dt className="w-24 shrink-0 font-semibold text-[#24242C]">{k}</dt><dd className="text-[#40404B]">{v}</dd></div>
           ))}
         </dl>
       </DsSection>
 
       <DsSection eyebrow="Components" title="Drawer and toggle">
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-          <div className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
-            <p className="lr-h3 text-[#343434]">Drawer</p>
-            <div className="mt-3 flex h-40 overflow-hidden rounded-md border border-[rgba(52,52,52,0.12)] bg-[#F5F3EE]" aria-hidden="true">
+          <div className="rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF] p-4">
+            <p className="lr-h3 text-[#24242C]">Drawer</p>
+            <div className="mt-3 flex h-40 overflow-hidden rounded-md border border-[rgba(36,36,44,0.12)] bg-[#EFEEF5]" aria-hidden="true">
               <div className="flex-1" />
-              <div className="flex w-1/2 flex-col bg-white shadow-xl">
-                <div className="border-b border-[rgba(52,52,52,0.08)] px-3 py-2"><span className="block h-2 w-16 rounded bg-[#343434]" /><span className="mt-1 block h-1.5 w-24 rounded bg-[#C9C2B0]" /></div>
-                <div className="flex-1 space-y-1.5 p-3"><span className="block h-1.5 w-full rounded bg-[#E7E1D0]" /><span className="block h-1.5 w-4/5 rounded bg-[#E7E1D0]" /><span className="block h-6 w-full rounded border border-[rgba(52,52,52,0.12)]" /></div>
-                <div className="flex justify-end gap-1.5 border-t border-[rgba(52,52,52,0.08)] px-3 py-2"><span className="h-4 w-10 rounded bg-[#F5F3EE]" /><span className="h-4 w-14 rounded bg-[#003E07]" /></div>
+              <div className="flex w-1/2 flex-col bg-[#FFFFFF] shadow-xl">
+                <div className="border-b border-[rgba(36,36,44,0.08)] px-3 py-2"><span className="block h-2 w-16 rounded bg-[#24242C]" /><span className="mt-1 block h-1.5 w-24 rounded bg-[#C3C2D1]" /></div>
+                <div className="flex-1 space-y-1.5 p-3"><span className="block h-1.5 w-full rounded bg-[#E3E2EC]" /><span className="block h-1.5 w-4/5 rounded bg-[#E3E2EC]" /><span className="block h-6 w-full rounded border border-[rgba(36,36,44,0.12)]" /></div>
+                <div className="flex justify-end gap-1.5 border-t border-[rgba(36,36,44,0.08)] px-3 py-2"><span className="h-4 w-10 rounded bg-[#EFEEF5]" /><span className="h-4 w-14 rounded bg-[#F1C15F]" /></div>
               </div>
             </div>
-            <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#343434]">
+            <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#24242C]">
               <li>Slides in from the right, 460px on desktop, full width on phones.</li>
               <li>Title says the action and the subtitle says who, for example “Contact” above “Terrence Brooks - #CC88Q”.</li>
               <li>Footer stays pinned. Cancel is ghost, the commit is primary and names what happens. Contact says Close, because unfinished writing is kept.</li>
               <li>Esc closes. Focus starts in the first field you need to type in, skipping choices that come preselected, and returns to the row that opened it.</li>
             </ul>
-            <p className="lr-h3 mt-5 text-[#343434]">Draft line</p>
-            <div className="mt-3 rounded-md bg-[#FFFDF7] px-3" aria-hidden="true">
+            <p className="lr-h3 mt-5 text-[#24242C]">Draft line</p>
+            <div className="mt-3 rounded-md bg-[#F4F3F8] px-3" aria-hidden="true">
               <div className="lt-draft" style={{ marginBottom: 0 }}>
                 <span className="lt-draft-on"><PencilLine /> Draft saved</span>
                 <span className="lt-discard">Discard</span>
               </div>
             </div>
-            <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#343434]">
+            <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#24242C]">
               <li>44px tall under the Notes or Message box. The space is always there, so nothing jumps.</li>
               <li>Discard closes the panel and shows a toast with Undo for 8 seconds. It waits while the pointer or focus is on it.</li>
             </ul>
           </div>
-          <div className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
-            <p className="lr-h3 text-[#343434]">Toggle</p>
-            <div className="mt-3 flex flex-wrap items-center gap-6 rounded-md bg-[#FFFDF7] p-4">
+          <div className="rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF] p-4">
+            <p className="lr-h3 text-[#24242C]">Toggle</p>
+            <div className="mt-3 flex flex-wrap items-center gap-6 rounded-md bg-[#F4F3F8] p-4">
               {[["On", true, false], ["Off", false, false], ["Disabled", false, true]].map(([lbl, on, dis]) => (
                 <span key={lbl} className="flex flex-col items-center gap-1.5">
                   <Switch checked={on} onChange={() => {}} label={`${lbl} example`} disabled={dis} />
-                  <span className="lr-b2 text-[#4A4742]">{lbl}</span>
+                  <span className="lr-b2 text-[#40404B]">{lbl}</span>
                 </span>
               ))}
             </div>
-            <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#343434]">
-              <li>44 by 24 track, 20px knob. Pine when on, #8A8578 when off (3.6:1 on canvas).</li>
+            <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#24242C]">
+              <li>44 by 24 track, 20px knob. Amber with a Night edge when on, #7C7C88 when off (3.6:1 on the page).</li>
               <li>The label states the current fact, so it changes with the switch: “Legal release verified” and “Legal release not verified”.</li>
               <li>Anything with legal weight asks for an inline confirmation before it turns on.</li>
               <li>If there’s nothing to act on, hide the toggle and explain why instead of disabling it.</li>
@@ -2615,8 +2625,8 @@ function DesignSystemView() {
       </DsSection>
 
       <DsSection eyebrow="Guidelines" title="Voice and tone" note="Case managers read this between calls, often on a phone. Write like a calm coworker who knows the case.">
-        <div className="overflow-hidden rounded-lg border border-[rgba(52,52,52,0.12)] bg-white">
-          <div className="grid grid-cols-1 divide-y divide-[rgba(52,52,52,0.08)]">
+        <div className="overflow-hidden rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF]">
+          <div className="grid grid-cols-1 divide-y divide-[rgba(36,36,44,0.08)]">
             {[
               ["Say people, not cases", "3 people are urgent", "3 cases flagged"],
               ["Say a risk once, in one phrase", "Housing at risk", "Housing at risk. Housing lapse."],
@@ -2627,9 +2637,9 @@ function DesignSystemView() {
               ["Labels state facts", "Legal release not verified", "Legal Release & Waiver Verified (switch off)"],
             ].map(([rule, yes, no]) => (
               <div key={rule} className="grid grid-cols-1 gap-2 px-4 py-3 sm:grid-cols-[180px_1fr_1fr] sm:gap-4">
-                <span className="text-sm font-semibold text-[#343434]">{rule}</span>
-                <span className="flex items-start gap-1.5 text-sm text-[#003E07]"><Check className="mt-0.5 h-4 w-4 shrink-0" /> {yes}</span>
-                <span className="flex items-start gap-1.5 text-sm text-[#8E2A1A]"><X className="mt-0.5 h-4 w-4 shrink-0" /> <span className="line-through decoration-[#8E2A1A]/40">{no}</span></span>
+                <span className="text-sm font-semibold text-[#24242C]">{rule}</span>
+                <span className="flex items-start gap-1.5 text-sm text-[#1F2756]"><Check className="mt-0.5 h-4 w-4 shrink-0" /> {yes}</span>
+                <span className="flex items-start gap-1.5 text-sm text-[#80240F]"><X className="mt-0.5 h-4 w-4 shrink-0" /> <span className="line-through decoration-[#80240F]/40">{no}</span></span>
               </div>
             ))}
           </div>
@@ -2640,11 +2650,11 @@ function DesignSystemView() {
       <DsSection eyebrow="Components" title="Iconography" note="Lucide, outline, 2px stroke, currentColor. 16px inline with text and inside controls. Navigation uses 22px on phones and tablets and 18px on desktop. Every icon sits beside a label or carries an aria-label.">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {[16, 20].map((size) => (
-            <div key={size} className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
-              <p className="lr-b3 text-[#4A4742]">{size}px: {size === 16 ? "inline and controls" : "headers and close buttons"}</p>
+            <div key={size} className="rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF] p-4">
+              <p className="lr-b3 text-[#40404B]">{size}px: {size === 16 ? "inline and controls" : "headers and close buttons"}</p>
               <div className="mt-3 grid grid-cols-6 gap-3">
                 {DS_ICONS.map(([name, Icon]) => (
-                  <span key={name} title={name} className="flex h-10 items-center justify-center rounded-md bg-[#F5F3EE] text-[#003E07]">
+                  <span key={name} title={name} className="flex h-10 items-center justify-center rounded-md bg-[#EFEEF5] text-[#1F2756]">
                     <Icon style={{ width: size, height: size }} strokeWidth={2} aria-hidden="true" />
                   </span>
                 ))}
@@ -2656,13 +2666,13 @@ function DesignSystemView() {
 
       {/* Imagery */}
       <DsSection eyebrow="Guidelines" title="Imagery">
-        <div className="flex items-start gap-4 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-5">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#003E07] text-[#ECB748]"><ImageIcon className="h-5 w-5" /></span>
-          <ul className="lr-b1 list-disc space-y-1 pl-4 text-[#343434]">
+        <div className="flex items-start gap-4 rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF] p-5">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#1F2756] text-[#F1C15F]"><ImageIcon className="h-5 w-5" /></span>
+          <ul className="lr-b1 list-disc space-y-1 pl-4 text-[#24242C]">
             <li>No AI-generated images or illustrations, anywhere.</li>
             <li>Photography is real and free-use (Unsplash, Pexels), showing dignity, connection and support networks.</li>
             <li>No incarceration imagery: bars, handcuffs, chain-link. No pity framing, cold clinical looks or dark filters.</li>
-            <li>Inside the product, clients appear as initials on Pine. Faces are never needed to do the work.</li>
+            <li>Inside the product, clients appear as initials on Night. Faces are never needed to do the work.</li>
           </ul>
         </div>
       </DsSection>
@@ -2675,13 +2685,13 @@ function DesignSystemView() {
             ["Card radius", "8px", "Cards, drawers, banners"],
             ["List radius", "16px", "The list card, popovers"],
             ["Sheet radius", "26px", "Sheets on phones, top corners"],
-            ["Card border", "1px", "rgba(52, 52, 52, 0.12)"],
-            ["Focus ring", "2px + 2px", "Pine ring, offset on canvas"],
+            ["Card border", "1px", "rgba(36,36,44, 0.12)"],
+            ["Focus ring", "2px + 2px", "Night ring, offset on the page"],
           ].map(([k, v, n]) => (
-            <div key={k} className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
-              <p className="lr-b3 text-[#4A4742]">{k}</p>
-              <p className="mt-1 text-[22px] font-bold text-[#003E07]">{v}</p>
-              <p className="lr-b2 mt-1 text-[#4A4742]">{n}</p>
+            <div key={k} className="rounded-lg border border-[rgba(36,36,44,0.12)] bg-[#FFFFFF] p-4">
+              <p className="lr-b3 text-[#40404B]">{k}</p>
+              <p className="mt-1 text-[22px] font-bold text-[#1F2756]">{v}</p>
+              <p className="lr-b2 mt-1 text-[#40404B]">{n}</p>
             </div>
           ))}
         </div>
@@ -2699,14 +2709,14 @@ function ManagerPicks({ ranked, onRoute, className }) {
     <ul className={cx("grid grid-cols-1 gap-1.5", className)}>
       {ranked.map((m) => (
         <li key={m.name}>
-          <button onClick={() => onRoute(m)} disabled={m.room <= 0} className="flex w-full items-start justify-between gap-3 rounded-md border border-[rgba(52,52,52,0.12)] px-3 py-2 text-left hover:border-[#003E07] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#003E07] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-[rgba(52,52,52,0.12)]">
+          <button onClick={() => onRoute(m)} disabled={m.room <= 0} className="flex w-full items-start justify-between gap-3 rounded-md border border-[color:rgba(var(--ch-ink-c),0.12)] px-3 py-2 text-left hover:border-[color:var(--night)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--night)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-[color:rgba(var(--ch-ink-c),0.12)]">
             <span className="min-w-0">
-              <span className="block text-sm font-semibold text-[#343434]">{m.name}</span>
-              <span className="block text-xs text-[#4A4742]">{m.focus}&nbsp;- <span className="whitespace-nowrap">{m.load} of {m.cap}</span></span>
-              <span className={cx("mt-0.5 block text-sm", m.room > 0 && m.inTime ? "text-[#003E07]" : "text-[#7F3B0E]")}>{m.reason}</span>
+              <span className="block text-sm font-semibold text-[color:var(--ink)]">{m.name}</span>
+              <span className="block text-xs text-[color:var(--c-40404b)]">{m.focus}&nbsp;- <span className="whitespace-nowrap">{m.load} of {m.cap}</span></span>
+              <span className={cx("mt-0.5 block text-sm", m.room > 0 && m.inTime ? "text-[color:var(--night)]" : "text-[color:var(--c-7a380c)]")}>{m.reason}</span>
             </span>
-            {m.best && <span className="shrink-0 rounded bg-[#003E07] px-1.5 py-px text-xs font-semibold text-[#FFF8E3]">Best fit</span>}
-            {m.mostRoom && <span className="shrink-0 rounded bg-[#E8F1E6] px-1.5 py-px text-xs font-semibold text-[#003E07]">Most room</span>}
+            {m.best && <span className="shrink-0 rounded bg-[color:var(--amber)] px-1.5 py-px text-xs font-semibold text-[color:var(--ink-on-amber)]">Best fit</span>}
+            {m.mostRoom && <span className="shrink-0 rounded bg-[color:var(--c-e9ebf6)] px-1.5 py-px text-xs font-semibold text-[color:var(--night)]">Most room</span>}
           </button>
         </li>
       ))}
@@ -2747,13 +2757,13 @@ function IntakePage({ it, onBack, onAccept, onRoute }) {
   const hours = INTAKE_WINDOW[it.stakes];
   return (
     <div className="lr-fade mx-auto" style={{ maxWidth: 640 }} data-intake-page={it.code}>
-      <button type="button" onClick={onBack} aria-keyshortcuts="Escape" className="lt-ring lr-b3 inline-flex min-h-[44px] items-center gap-2 rounded-md text-[#343434] hover:text-[#003E07]">
+      <button type="button" onClick={onBack} aria-keyshortcuts="Escape" className="lt-ring lr-b3 inline-flex min-h-[44px] items-center gap-2 rounded-md text-[color:var(--ink)] hover:text-[color:var(--night)]">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Back to intakes
       </button>
       <div className="lt-ihead" style={{ marginTop: 8 }}>
         <span className="lt-face" aria-hidden="true">{initials(it)}</span>
         <div className="min-w-0">
-          <h1 className="lr-h1 text-[#003E07]">{fullName(it)}</h1>
+          <h1 className="lr-h1 text-[color:var(--night)]">{fullName(it)}</h1>
           <p>#{it.code}</p>
         </div>
       </div>
@@ -2781,7 +2791,7 @@ function IntakePage({ it, onBack, onAccept, onRoute }) {
 function RouteDrawer({ it, onClose, onRoute }) {
   return (
     <Drawer title="Route" subtitle={`${fullName(it)}\u00a0- #${it.code}`} icon={UserPlus} onClose={onClose} footer={<Btn variant="ghost" onClick={onClose}>Cancel</Btn>}>
-      <p className="mb-4 text-sm text-[#4A4742]">Pick a case manager. Best fit is first.</p>
+      <p className="mb-4 text-sm text-[color:var(--c-40404b)]">Pick a case manager. Best fit is first.</p>
       <ManagerPicks ranked={intakeRanked(it)} onRoute={onRoute} className="gap-3" />
     </Drawer>
   );
@@ -2793,20 +2803,20 @@ function IntakeCard({ it, onAccept, onRoute }) {
   const p = PILLAR_BY_ID[it.pillar];
   const ranked = intakeRanked(it);
   return (
-    <li className="rounded-md border border-[rgba(52,52,52,0.12)] bg-white">
+    <li className="rounded-md border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)]">
       <div className="flex flex-wrap items-center gap-3 px-4 py-3.5 md:flex-nowrap md:gap-4">
         <Avatar c={it} />
         <div className="min-w-0 flex-1">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold">
             <span data-name>{shortName(it)}</span>
-            <span className="tabular-nums text-xs font-semibold text-[#4A4742]">#{it.code}</span>
+            <span className="tabular-nums text-xs font-semibold text-[color:var(--c-40404b)]">#{it.code}</span>
             {it.stakes && (
               <span className="lt-tag" data-kind="risk" data-icon><ShieldAlert aria-hidden="true" /> {it.stakes}</span>
             )}
           </p>
-          <p className="text-sm text-[#4A4742]">{it.source}&nbsp;- <span className="whitespace-nowrap">{it.received}</span>{it.contactPref ? `\u00a0- Prefers ${it.contactPref.toLowerCase()}` : ""}</p>
+          <p className="text-sm text-[color:var(--c-40404b)]">{it.source}&nbsp;- <span className="whitespace-nowrap">{it.received}</span>{it.contactPref ? `\u00a0- Prefers ${it.contactPref.toLowerCase()}` : ""}</p>
         </div>
-        <span className="hidden items-center gap-1.5 rounded-full bg-[#F5F3EE] px-2.5 py-1 text-xs font-semibold text-[#343434] lg:inline-flex"><p.Icon className="h-4 w-4" /> {it.program}</span>
+        <span className="hidden items-center gap-1.5 rounded-full bg-[color:var(--c-efeef5)] px-2.5 py-1 text-xs font-semibold text-[color:var(--ink)] lg:inline-flex"><p.Icon className="h-4 w-4" /> {it.program}</span>
         <div className="flex w-full gap-2 md:w-auto">
           <Btn variant="ghost" className="flex-1 py-1.5 md:flex-none" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             {open ? "Hide" : "Review"}
@@ -2816,26 +2826,26 @@ function IntakeCard({ it, onAccept, onRoute }) {
         </div>
       </div>
       {open && (
-        <div className="lr-rise border-t border-[rgba(52,52,52,0.08)] px-4 py-4">
-          <p className="lr-h3 text-[#343434]">{fullName(it)}</p>
+        <div className="lr-rise border-t border-[color:rgba(var(--ch-ink-c),0.08)] px-4 py-4">
+          <p className="lr-h3 text-[color:var(--ink)]">{fullName(it)}</p>
           {it.safetyNote && (
-            <p className="mt-2 flex items-start gap-2 rounded-md border border-[#E9C3B8] bg-[#F8ECE7] px-3 py-2 text-sm text-[#6E2014]">
+            <p className="mt-2 flex items-start gap-2 rounded-md border border-[color:var(--c-e9c3b8)] bg-[color:var(--c-f8ece7)] px-3 py-2 text-sm text-[color:var(--c-6e2014)]">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> <span>{it.safetyNote}</span>
             </p>
           )}
-          <p className="lr-b3 mt-3 text-[#4A4742]">Referral notes</p>
-          <p className="lr-b1 mt-1 text-[#343434]">{it.notes}</p>
-          <p className="lr-b3 mt-4 text-[#4A4742]">Asking for</p>
+          <p className="lr-b3 mt-3 text-[color:var(--c-40404b)]">Referral notes</p>
+          <p className="lr-b1 mt-1 text-[color:var(--ink)]">{it.notes}</p>
+          <p className="lr-b3 mt-4 text-[color:var(--c-40404b)]">Asking for</p>
           <div className="mt-2 flex flex-wrap gap-1.5">
-            {it.needs.map((n) => <span key={n} className="rounded-full bg-[#F5F3EE] px-2.5 py-1 text-xs font-semibold text-[#343434]">{n}</span>)}
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F1E6] px-2.5 py-1 text-xs font-semibold text-[#003E07]"><p.Icon className="h-4 w-4" /> {p.name}</span>
+            {it.needs.map((n) => <span key={n} className="rounded-full bg-[color:var(--c-efeef5)] px-2.5 py-1 text-xs font-semibold text-[color:var(--ink)]">{n}</span>)}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[color:var(--c-e9ebf6)] px-2.5 py-1 text-xs font-semibold text-[color:var(--night)]"><p.Icon className="h-4 w-4" /> {p.name}</span>
           </div>
         </div>
       )}
       {routing && (
-        <div className="lr-rise border-t border-[rgba(52,52,52,0.08)] px-4 py-4">
-          <p className="lr-b3 text-[#4A4742]">Route to a case manager</p>
-          <p className="mt-1 text-sm text-[#4A4742]">{INTAKE_WINDOW[it.stakes] != null && <>First contact is due within {INTAKE_WINDOW[it.stakes]}&nbsp;hours. </>}{rankingNote(INTAKE_WINDOW[it.stakes] ?? null, it.first)}</p>
+        <div className="lr-rise border-t border-[color:rgba(var(--ch-ink-c),0.08)] px-4 py-4">
+          <p className="lr-b3 text-[color:var(--c-40404b)]">Route to a case manager</p>
+          <p className="mt-1 text-sm text-[color:var(--c-40404b)]">{INTAKE_WINDOW[it.stakes] != null && <>First contact is due within {INTAKE_WINDOW[it.stakes]}&nbsp;hours. </>}{rankingNote(INTAKE_WINDOW[it.stakes] ?? null, it.first)}</p>
           <ManagerPicks ranked={ranked} onRoute={onRoute} className="mt-2 sm:grid-cols-2" />
         </div>
       )}
@@ -2897,13 +2907,13 @@ function Toast({ t, onDone }) {
   }, [t, held, onDone]);
   return (
     <div
-      className="pointer-events-auto flex items-start gap-2.5 rounded-lg bg-[#003E07] px-4 py-3 text-sm text-[#FFF8E3] shadow-xl lr-rise"
+      className="pointer-events-auto flex items-start gap-2.5 rounded-lg bg-[color:var(--amber)] px-4 py-3 text-sm text-[color:var(--ink-on-amber)] shadow-xl lr-rise"
       onPointerEnter={() => setOver(true)}
       onPointerLeave={() => setOver(false)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
     >
-      {t.tone === "success" ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#ECB748]" /> : <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#ECB748]" />}
+      {t.tone === "success" ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--amber)]" /> : <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--amber)]" />}
       <span className="flex-1">{t.msg}</span>
       {t.action && <button type="button" className="lt-toast-btn" onClick={() => { t.action.run(); onDone(t.id); }}>{t.action.label}</button>}
     </div>
@@ -3318,14 +3328,14 @@ export default function App() {
   };
 
   return (
-    <div className={cx("font-ui lt-app flex w-full overflow-hidden bg-[#FFFDF7] text-[#343434] antialiased", reduceMotion && "lr-still")}>
+    <div className={cx("font-ui lt-app flex w-full overflow-hidden bg-[color:var(--page)] text-[color:var(--ink)] antialiased", reduceMotion && "lr-still")}>
       <GlobalStyles />
       <a href="#lt-main" className="lt-skip" onClick={(e) => { e.preventDefault(); scrollRef.current?.focus(); }}>Skip to content</a>
 
       {/* ---------------- Tablet rail and desktop sidebar ---------------- */}
       <aside className="lt-side">
         <a {...linkTo("caseload")} className="lt-mark lt-ring" aria-label="Porchlight, go to Caseload" translate="no">
-          <span className="lt-side-short">P</span><span className="lt-side-full">Porchlight</span>
+          <span className="lt-side-short">P</span><span className="lt-side-full"><PorchlightMark /></span>
         </a>
         <span className="lt-side-sub lt-side-full" translate="no">Demo</span>
         <nav className="lt-side-nav" aria-label="Primary">
@@ -3346,7 +3356,7 @@ export default function App() {
       {/* ---------------- Main ---------------- */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="lt-top">
-          <a {...linkTo("caseload")} className="lt-mark lt-ring" aria-label="Porchlight, go to Caseload" translate="no">Porchlight</a>
+          <a {...linkTo("caseload")} className="lt-mark lt-ring" aria-label="Porchlight, go to Caseload" translate="no"><PorchlightMark /></a>
           <div className="lt-top-right">
             {demo("top")}
             {account("top")}
@@ -3354,10 +3364,10 @@ export default function App() {
         </header>
 
         {offline && (
-          <div role="status" className="lt-offline flex flex-wrap items-start gap-x-3 border-b border-[rgba(52,52,52,0.22)] bg-[#F5F3EE] px-4 py-1.5 text-sm text-[#343434] md:px-7">
+          <div role="status" className="lt-offline flex flex-wrap items-start gap-x-3 border-b border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--c-efeef5)] px-4 py-1.5 text-sm text-[color:var(--ink)] md:px-7">
             <CloudOff className="mt-2 h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="min-w-0 flex-1 basis-60 py-[5px]">You’re offline. Notes and messages will sync when you reconnect. Transfers and consent changes are paused.</span>
-            <button onClick={() => toast("Still offline. We’ll retry automatically.")} className="lt-ring inline-flex min-h-[44px] items-center gap-1.5 rounded-md font-semibold text-[#343434] hover:underline max-md:ml-7 lg:min-h-[32px]">
+            <button onClick={() => toast("Still offline. We’ll retry automatically.")} className="lt-ring inline-flex min-h-[44px] items-center gap-1.5 rounded-md font-semibold text-[color:var(--ink)] hover:underline max-md:ml-7 lg:min-h-[32px]">
               <RefreshCw className="h-4 w-4" aria-hidden="true" /> Retry sync
             </button>
           </div>
@@ -3507,7 +3517,7 @@ export default function App() {
               const t = BAND[bandOf(c)];
               const stakes = stakesOf(c);
               const issueLine = (
-                <span className="inline-flex flex-wrap items-center gap-2 text-sm text-[#343434]">
+                <span className="inline-flex flex-wrap items-center gap-2 text-sm text-[color:var(--ink)]">
                   <span className={cx("flex h-6 w-6 items-center justify-center rounded", t.box)}><t.Icon className="h-4 w-4" aria-hidden="true" /></span>
                   {c.issue}
                   <DueChip c={c} />
@@ -3516,29 +3526,29 @@ export default function App() {
               return (
                 <div className="lr-fade">
                   <div className="flex items-center justify-between">
-                    <button onClick={backToCaseload} aria-keyshortcuts="Escape" className="inline-flex items-center gap-2 lr-b3 text-[#343434] hover:text-[#003E07]">
+                    <button onClick={backToCaseload} aria-keyshortcuts="Escape" className="inline-flex items-center gap-2 lr-b3 text-[color:var(--ink)] hover:text-[color:var(--night)]">
                       <ArrowLeft className="h-4 w-4" /> Back to caseload
                     </button>
-                    <span className={cx("hidden items-center gap-3 text-xs text-[#4A4742]", shortcutsOn && "md:flex")} aria-hidden="true">
+                    <span className={cx("hidden items-center gap-3 text-xs text-[color:var(--c-40404b)]", shortcutsOn && "md:flex")} aria-hidden="true">
                       <span className="flex items-center gap-1"><Kbd>C</Kbd> contact</span>
                       <span className="flex items-center gap-1"><Kbd>esc</Kbd> back</span>
                     </span>
                   </div>
 
-                  <div className="mt-4 border-y border-[rgba(52,52,52,0.12)] py-6">
+                  <div className="mt-4 border-y border-[color:rgba(var(--ch-ink-c),0.12)] py-6">
                     <div className="flex items-center gap-4 sm:gap-6">
                       <Avatar c={c} size="xl" />
                       <div className="flex min-w-0 flex-1 flex-col items-start justify-between gap-3 lg:flex-row lg:items-center lg:gap-4">
                         <div className="min-w-0">
-                          <h1 className="lr-h1 text-[#003E07]">{fullName(c)}</h1>
-                          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#343434]">
+                          <h1 className="lr-h1 text-[color:var(--night)]">{fullName(c)}</h1>
+                          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[color:var(--ink)]">
                             <span className="tabular-nums">#{c.code}</span>
-                            <span className="hidden h-4 w-px bg-[#C9C2B0] sm:block" />
+                            <span className="hidden h-4 w-px bg-[color:var(--c-c3c2d1)] sm:block" />
                             <span className="hidden sm:inline">Enrolled {c.enrolled}</span>
                             {c.contactPref && (
                               <>
-                                <span className="h-4 w-px bg-[#C9C2B0]" />
-                                <span className="inline-flex items-center gap-1"><MessageSquare className="h-4 w-4 text-[#4A4742]" /> {c.contactPref}</span>
+                                <span className="h-4 w-px bg-[color:var(--c-c3c2d1)]" />
+                                <span className="inline-flex items-center gap-1"><MessageSquare className="h-4 w-4 text-[color:var(--c-40404b)]" /> {c.contactPref}</span>
                               </>
                             )}
                           </p>
@@ -3570,22 +3580,22 @@ export default function App() {
                     {/* Badges */}
                     <div className="mt-6 flex flex-wrap items-center gap-2 sm:pl-[120px]">
                       {c.legal ? (
-                        <span title={`A Legal Aid attorney is assigned for ${(c.legalReason || "a legal matter").toLowerCase()}. The program pays, ${c.first} doesn’t.`} className="inline-flex items-center gap-1.5 rounded-[14px] border border-[#003E07]/20 bg-[#E8F1E6] px-3 py-1 text-xs font-semibold text-[#003E07]">
+                        <span title={`A Legal Aid attorney is assigned for ${(c.legalReason || "a legal matter").toLowerCase()}. The program pays, ${c.first} doesn’t.`} className="inline-flex items-center gap-1.5 rounded-[14px] border border-[color:color-mix(in_srgb,var(--night)_20.0%,transparent)] bg-[color:var(--c-e9ebf6)] px-3 py-1 text-xs font-semibold text-[color:var(--night)]">
                           <Scale className="h-4 w-4 shrink-0" /> Legal Aid counsel&nbsp;- {c.legalReason || "Legal matter"}&nbsp;- Covered by the program
                         </span>
                       ) : st.legalReferral ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(52,52,52,0.22)] bg-white px-3 py-1 text-xs font-semibold text-[#4A4742]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--card)] px-3 py-1 text-xs font-semibold text-[color:var(--c-40404b)]">
                           <Clock className="h-4 w-4" /> Legal Aid referral pending
                         </span>
                       ) : (
                         <button
                           onClick={() => { update(c, (s) => ({ ...s, legalReferral: true })); addEntry(c, { type: "legal", title: "Referred to Legal Aid", body: "Referral sent for a counsel intake. Covered by the program if accepted." }); toast("Referral sent to Legal Aid.", "success"); }}
-                          className="inline-flex items-center gap-1.5 rounded-[14px] border border-dashed border-[rgba(52,52,52,0.22)] bg-white px-3 py-1 text-xs font-semibold text-[#4A4742] hover:border-[#003E07]/40 hover:text-[#003E07]"
+                          className="inline-flex items-center gap-1.5 rounded-[14px] border border-dashed border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--card)] px-3 py-1 text-xs font-semibold text-[color:var(--c-40404b)] hover:border-[color:color-mix(in_srgb,var(--night)_40.0%,transparent)] hover:text-[color:var(--night)]"
                         >
                           <Scale className="h-4 w-4" /> No counsel assigned&nbsp;- Refer to Legal Aid
                         </button>
                       )}
-                      <span className="mx-1 hidden h-4 w-px bg-[#C9C2B0] lg:block" aria-hidden="true" />
+                      <span className="mx-1 hidden h-4 w-px bg-[color:var(--c-c3c2d1)] lg:block" aria-hidden="true" />
                       {c.programs.map((pr) => {
                         const p = programPillar(pr);
                         const inCtx = filter.program ? filter.program === pr : !!filter.area && p?.id === filter.area;
@@ -3593,7 +3603,7 @@ export default function App() {
                           <span
                             key={pr}
                             title={p?.name}
-                            className={cx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold", inCtx ? "border-[#003E07] bg-[#003E07] text-[#FFF8E3]" : "border-[rgba(52,52,52,0.12)] bg-white text-[#343434]")}
+                            className={cx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold", inCtx ? "border-[color:var(--night)] bg-[color:var(--amber)] text-[color:var(--ink-on-amber)]" : "border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] text-[color:var(--ink)]")}
                           >
                             {p && <p.Icon className="h-4 w-4" />} {pr}
                           </span>
@@ -3603,25 +3613,25 @@ export default function App() {
                   </div>
 
                   {st.transferTo && (
-                    <div className="mt-4 flex items-center gap-2 rounded-md border border-[rgba(52,52,52,0.22)] bg-[#FFFDF7] px-4 py-2.5 text-sm text-[#343434]">
+                    <div className="mt-4 flex items-center gap-2 rounded-md border border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--page)] px-4 py-2.5 text-sm text-[color:var(--ink)]">
                       <ArrowLeftRight className="h-4 w-4" /> Transfer to {st.transferTo} is waiting for their acceptance. {c.first} stays with you until then.
                     </div>
                   )}
 
                   <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-                    <section className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-6 lg:col-span-2">
+                    <section className="rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] p-6 lg:col-span-2">
                       <div className="mb-5 flex items-center justify-between">
-                        <h2 className="lr-h3 text-[#343434]">Activity timeline</h2>
-                        <button onClick={() => setDrawer({ type: "contact" })} className="text-sm font-semibold text-[#003E07] hover:underline">+ Message or log a call</button>
+                        <h2 className="lr-h3 text-[color:var(--ink)]">Activity timeline</h2>
+                        <button onClick={() => setDrawer({ type: "contact" })} className="text-sm font-semibold text-[color:var(--night)] hover:underline">+ Message or log a call</button>
                       </div>
                       <Timeline entries={st.timeline} />
                     </section>
 
                     <div className="space-y-6">
                       {c.nextStep && (
-                        <section className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-5">
-                          <p className="lr-b3 text-[#4A4742]">Next step</p>
-                          <p className="mt-1.5 text-sm text-[#343434]">{c.nextStep}</p>
+                        <section className="rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] p-5">
+                          <p className="lr-b3 text-[color:var(--c-40404b)]">Next step</p>
+                          <p className="mt-1.5 text-sm text-[color:var(--ink)]">{c.nextStep}</p>
                         </section>
                       )}
                       <SupportCircleCard
@@ -3639,15 +3649,15 @@ export default function App() {
                           toast(v ? "Release verified. Support circle unlocked." : "Support circle updates blocked.", v ? "success" : "default");
                         }}
                       />
-                      <section className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-5 text-sm">
-                        <p className="lr-b3 text-[#4A4742]">Case details</p>
+                      <section className="rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] p-5 text-sm">
+                        <p className="lr-b3 text-[color:var(--c-40404b)]">Case details</p>
                         <dl className="mt-3 space-y-2">
-                          <div className="flex justify-between"><dt className="text-[#4A4742]">Area</dt><dd className="font-semibold">{PILLAR_BY_ID[c.pillar].name}</dd></div>
-                          <div className="flex justify-between"><dt className="text-[#4A4742]">Case manager</dt><dd className="font-semibold">{ME.name}</dd></div>
-                          <div className="flex justify-between"><dt className="text-[#4A4742]">Status</dt><dd className="font-semibold">{st.transferTo ? "Transfer pending" : "Active"}</dd></div>
-                          <div className="flex justify-between gap-3"><dt className="text-[#4A4742]">Priority</dt><dd className="text-right font-semibold">{isTopPriority(c) ? "Urgent" : c.tier === "stable" ? "Stable" : t.label}</dd></div>
-                          <div className="flex justify-between"><dt className="text-[#4A4742]">Enrolled</dt><dd className="font-semibold">{c.enrolled}</dd></div>
-                          <div className="flex justify-between"><dt className="text-[#4A4742]">Contact</dt><dd className="font-semibold">{c.contactPref || "Any"}</dd></div>
+                          <div className="flex justify-between"><dt className="text-[color:var(--c-40404b)]">Area</dt><dd className="font-semibold">{PILLAR_BY_ID[c.pillar].name}</dd></div>
+                          <div className="flex justify-between"><dt className="text-[color:var(--c-40404b)]">Case manager</dt><dd className="font-semibold">{ME.name}</dd></div>
+                          <div className="flex justify-between"><dt className="text-[color:var(--c-40404b)]">Status</dt><dd className="font-semibold">{st.transferTo ? "Transfer pending" : "Active"}</dd></div>
+                          <div className="flex justify-between gap-3"><dt className="text-[color:var(--c-40404b)]">Priority</dt><dd className="text-right font-semibold">{isTopPriority(c) ? "Urgent" : c.tier === "stable" ? "Stable" : t.label}</dd></div>
+                          <div className="flex justify-between"><dt className="text-[color:var(--c-40404b)]">Enrolled</dt><dd className="font-semibold">{c.enrolled}</dd></div>
+                          <div className="flex justify-between"><dt className="text-[color:var(--c-40404b)]">Contact</dt><dd className="font-semibold">{c.contactPref || "Any"}</dd></div>
                         </dl>
                       </section>
                     </div>
@@ -3662,13 +3672,13 @@ export default function App() {
             )}
             {view === "intakes" && !openedIntake && (
               <div className="lr-fade">
-                <h1 className="lr-h1 text-[#003E07]">Intakes</h1>
-                {!phone && <p className="lr-b2 mt-1 text-[#4A4742]">New referrals waiting on a case manager. People at risk first, then newest.</p>}
+                <h1 className="lr-h1 text-[color:var(--night)]">Intakes</h1>
+                {!phone && <p className="lr-b2 mt-1 text-[color:var(--c-40404b)]">New referrals waiting on a case manager. People at risk first, then newest.</p>}
                 {intakes.length === 0 ? (
                   <div className="mt-10 flex flex-col items-center text-center">
-                    <CheckCircle2 className="h-8 w-8 text-[#003E07]" />
+                    <CheckCircle2 className="h-8 w-8 text-[color:var(--night)]" />
                     <p className="mt-3 text-sm font-semibold">All caught up</p>
-                    <p className="text-sm text-[#4A4742]">Accepted referrals are on your caseload.</p>
+                    <p className="text-sm text-[color:var(--c-40404b)]">Accepted referrals are on your caseload.</p>
                     <Btn variant="secondary" className="mt-4" onClick={() => goView("caseload")}>Go to caseload</Btn>
                   </div>
                 ) : phone ? (
@@ -3686,9 +3696,9 @@ export default function App() {
             {/* ================= Reports ================= */}
             {view === "reports" && (
               <div className="lr-fade">
-                <p className="lr-b3 text-[#4A4742]">Workload</p>
-                <h1 className="lr-h1 text-[#003E07]">Reports</h1>
-                <p className="lr-b2 mt-1 text-[#4A4742]">Workload view for {ME.name}</p>
+                <p className="lr-b3 text-[color:var(--c-40404b)]">Workload</p>
+                <h1 className="lr-h1 text-[color:var(--night)]">Reports</h1>
+                <p className="lr-b2 mt-1 text-[color:var(--c-40404b)]">Workload view for {ME.name}</p>
                 {(() => {
                   const scope = allClients;
                   const withCircle = scope.filter((c) => c.support.length > 0);
@@ -3704,25 +3714,25 @@ export default function App() {
                     <>
                       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
                         {tiles.map((tl) => (
-                          <div key={tl.label} className="rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-4">
-                            <p className="text-xs text-[#4A4742]">{tl.label}</p>
-                            <p className="mt-1 text-2xl font-semibold tabular-nums text-[#343434]">{tl.value}</p>
+                          <div key={tl.label} className="rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] p-4">
+                            <p className="text-xs text-[color:var(--c-40404b)]">{tl.label}</p>
+                            <p className="mt-1 text-2xl font-semibold tabular-nums text-[color:var(--ink)]">{tl.value}</p>
                           </div>
                         ))}
                       </div>
-                      <section className="mt-6 rounded-lg border border-[rgba(52,52,52,0.12)] bg-white p-6">
-                        <h2 className="lr-h3 text-[#343434]">Open items by area</h2>
-                        <p className="text-sm text-[#4A4742]">Urgent and This week, across the 6 program areas</p>
+                      <section className="mt-6 rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] p-6">
+                        <h2 className="lr-h3 text-[color:var(--ink)]">Open items by area</h2>
+                        <p className="text-sm text-[color:var(--c-40404b)]">Urgent and This week, across the 6 program areas</p>
                         <ul className="mt-5 space-y-3">
                           {PILLARS.map((p) => {
                             const n = flagCounts[p.id] || 0;
                             return (
                               <li key={p.id} className="grid grid-cols-[96px_1fr_32px] items-center gap-3 text-sm sm:grid-cols-[180px_1fr_32px]">
-                                <span className="flex items-center gap-2 text-[#343434]"><p.Icon className="h-4 w-4 text-[#4A4742]" /> {p.short}</span>
-                                <span className="h-2.5 overflow-hidden rounded-full bg-[#F5F3EE]">
-                                  <span className="block h-full rounded-full bg-[#003E07]" style={{ width: `${(n / max) * 100}%` }} />
+                                <span className="flex items-center gap-2 text-[color:var(--ink)]"><p.Icon className="h-4 w-4 text-[color:var(--c-40404b)]" /> {p.short}</span>
+                                <span className="h-2.5 overflow-hidden rounded-full bg-[color:var(--c-efeef5)]">
+                                  <span className="block h-full rounded-full bg-[color:var(--amber)]" style={{ width: `${(n / max) * 100}%` }} />
                                 </span>
-                                <span className="text-right tabular-nums text-[#4A4742]">{n}</span>
+                                <span className="text-right tabular-nums text-[color:var(--c-40404b)]">{n}</span>
                               </li>
                             );
                           })}
@@ -3752,19 +3762,19 @@ export default function App() {
             {/* ================= Search ================= */}
             {view === "search" && (
               <div className="lr-fade">
-                <h1 className="lr-h1 text-[#003E07]">Search</h1>
+                <h1 className="lr-h1 text-[color:var(--night)]">Search</h1>
                 <div className="relative mt-4">
-                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5C574E]" />
+                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--c-4a4a55)]" />
                   <input
                     autoFocus
                     aria-label="Search everyone"
                     value={searchQ}
                     onChange={(e) => setSearchQ(e.target.value)}
                     placeholder="Name, case ID, issue or program…"
-                    className="w-full rounded-lg border border-[rgba(52,52,52,0.12)] bg-white py-3 pl-11 pr-4 text-base focus:border-[#003E07] focus:outline-none focus:ring-2 focus:ring-[#003E07]/15"
+                    className="w-full rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] py-3 pl-11 pr-4 text-base focus:border-[color:var(--night)] focus:outline-none focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--night)_15.0%,transparent)]"
                   />
                 </div>
-                <p className="mt-2 text-sm text-[#4A4742]">Searches everyone, even with a filter on.</p>
+                <p className="mt-2 text-sm text-[color:var(--c-40404b)]">Searches everyone, even with a filter on.</p>
                 {searchQ.trim() && <div className="mt-4">{searchResults(searchQ, () => setSearchQ(""))}</div>}
               </div>
             )}

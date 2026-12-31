@@ -8,7 +8,7 @@ export default {
         sm: ["15px", "21px"],
         base: ["16px", "23px"],
       },
-      // Montserrat runs light on screens, so strong text sits at 650. Body text is 550, set in GlobalStyles.
+      // Figtree: strong text sits at 650. Body text is 550, set in GlobalStyles, so nothing reads thin.
       fontWeight: { semibold: "650" },
     },
   },
