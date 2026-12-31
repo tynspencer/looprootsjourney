@@ -453,7 +453,7 @@ const GlobalStyles = () => (
 /* TYP-04, TYP-05, TYP-13 */
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none}
 h1,h2,h3,.lr-h1,.lr-h2,.lr-h3{text-wrap:balance}
-.lt-logo{display:inline-block;height:1.08em;width:auto;vertical-align:-.25em;overflow:visible}:root .lt-top .lt-mark{font-size:26px}@media (min-width:1280px){:root .lt-side .lt-mark{font-size:26px;line-height:32px}}:root .lt-mark::after{content:none!important;display:none!important}.lt-fill i{box-shadow:inset 0 0 0 1.5px var(--night)}:root .lt-psearch input{border-color:var(--c-7c7c88)}:root .lt-psearch input:focus{border-color:var(--night)}:root select{border-color:var(--c-7c7c88)}@media (prefers-color-scheme:dark){.lt-fill i{box-shadow:none}}.lt-ds{color-scheme:light;--amber:#F1C15F;--c-383843:#383843;--c-40404b:#40404B;--c-43434e:#43434E;--c-4a4a55:#4A4A55;--c-5a5a66:#5A5A66;--c-5e4400:#5E4400;--c-5f1c11:#5F1C11;--c-634700:#634700;--c-6e2014:#6E2014;--c-7a380c:#7A380C;--c-7c7c88:#7C7C88;--c-c3c2d1:#C3C2D1;--c-c8c7d5:#C8C7D5;--c-c9c8d6:#C9C8D6;--c-d8dcf0:#D8DCF0;--c-de9c8d:#DE9C8D;--c-e1e0ea:#E1E0EA;--c-e2e1ec:#E2E1EC;--c-e3e2ec:#E3E2EC;--c-e5e4ee:#E5E4EE;--c-e5e8f5:#E5E8F5;--c-e9c3b8:#E9C3B8;--c-e9ebf6:#E9EBF6;--c-eae9f1:#EAE9F1;--c-ecebf3:#ECEBF3;--c-eef0f8:#EEF0F8;--c-efb643:#EFB643;--c-efeef4:#EFEEF4;--c-efeef5:#EFEEF5;--c-f1d9a0:#F1D9A0;--c-f3ca76:#F3CA76;--c-f7f6fb:#F7F6FB;--c-f8ece7:#F8ECE7;--c-fadfd8:#FADFD8;--c-fbefcf:#FBEFCF;--c-fcf0d2:#FCF0D2;--c-fdf0ec:#FDF0EC;--c-fff7e8:#FFF7E8;--card:#FFFFFF;--ch-1c1e42-c:28,30,66;--ch-amber-c:241,193,95;--ch-ink-c:36,36,44;--ch-night-c:31,39,86;--ink:#24242C;--ink-on-amber:#1E1E28;--night:#1F2756;--page:#F4F3F8;--risk:#943220;--risk-text:#80240F;background:#F4F3F8;color:#24242C}@media (prefers-color-scheme:dark){.lt-ds{padding:24px 28px 32px;border-radius:16px}}
+.lt-logo{display:inline-block;height:1.08em;width:auto;vertical-align:-.25em;overflow:visible}:root .lt-top .lt-mark{font-size:26px}@media (min-width:1280px){:root .lt-side .lt-mark{font-size:26px;line-height:32px}}:root .lt-mark::after{content:none!important;display:none!important}.lt-fill i{box-shadow:inset 0 0 0 1.5px var(--night)}.lt-toast{background:#1F2756;color:#FFF4DC}:root .lt-toast .lt-toast-btn{color:#F1C15F}:root .lt-toast .lt-toast-btn:focus-visible{outline-color:#F1C15F}@media (prefers-color-scheme:dark){.lt-toast{background:#262B50;color:#EEEEF6;box-shadow:0 0 0 1px rgba(238,238,246,.14),0 12px 28px rgba(0,0,0,.45)}:root .lt-toast .lt-toast-btn{color:#E6B24F}:root .lt-toast .lt-toast-btn:focus-visible{outline-color:#E6B24F}}:root .lt-top .lt-hit:hover .lt-demo-pill{background:rgba(255,255,255,.55)}:root .lt-side .lt-side-nav a:not([aria-current]):hover,:root .lt-side .lt-side-demo:hover,:root .lt-side .lt-side-me:hover{color:#1E1E28}@media (prefers-color-scheme:dark){:root .lt-side .lt-side-nav a:not([aria-current]):hover,:root .lt-side .lt-side-demo:hover,:root .lt-side .lt-side-me:hover{color:#14172E}}:root .lt-psearch input{border-color:var(--c-7c7c88)}:root .lt-psearch input:focus{border-color:var(--night)}:root select{border-color:var(--c-7c7c88)}@media (prefers-color-scheme:dark){.lt-fill i{box-shadow:none}}.lt-ds{color-scheme:light;--amber:#F1C15F;--c-383843:#383843;--c-40404b:#40404B;--c-43434e:#43434E;--c-4a4a55:#4A4A55;--c-5a5a66:#5A5A66;--c-5e4400:#5E4400;--c-5f1c11:#5F1C11;--c-634700:#634700;--c-6e2014:#6E2014;--c-7a380c:#7A380C;--c-7c7c88:#7C7C88;--c-c3c2d1:#C3C2D1;--c-c8c7d5:#C8C7D5;--c-c9c8d6:#C9C8D6;--c-d8dcf0:#D8DCF0;--c-de9c8d:#DE9C8D;--c-e1e0ea:#E1E0EA;--c-e2e1ec:#E2E1EC;--c-e3e2ec:#E3E2EC;--c-e5e4ee:#E5E4EE;--c-e5e8f5:#E5E8F5;--c-e9c3b8:#E9C3B8;--c-e9ebf6:#E9EBF6;--c-eae9f1:#EAE9F1;--c-ecebf3:#ECEBF3;--c-eef0f8:#EEF0F8;--c-efb643:#EFB643;--c-efeef4:#EFEEF4;--c-efeef5:#EFEEF5;--c-f1d9a0:#F1D9A0;--c-f3ca76:#F3CA76;--c-f7f6fb:#F7F6FB;--c-f8ece7:#F8ECE7;--c-fadfd8:#FADFD8;--c-fbefcf:#FBEFCF;--c-fcf0d2:#FCF0D2;--c-fdf0ec:#FDF0EC;--c-fff7e8:#FFF7E8;--card:#FFFFFF;--ch-1c1e42-c:28,30,66;--ch-amber-c:241,193,95;--ch-ink-c:36,36,44;--ch-night-c:31,39,86;--ink:#24242C;--ink-on-amber:#1E1E28;--night:#1F2756;--page:#F4F3F8;--risk:#943220;--risk-text:#80240F;background:#F4F3F8;color:#24242C}@media (prefers-color-scheme:dark){.lt-ds{padding:24px 28px 32px;border-radius:16px}}
 /* Porchlight theme. The amber is the one brand value per mode; everything else follows the pairs below. */
 :root{color-scheme:light dark;--amber:#F1C15F;--c-383843:#383843;--c-40404b:#40404B;--c-43434e:#43434E;--c-4a4a55:#4A4A55;--c-5a5a66:#5A5A66;--c-5e4400:#5E4400;--c-5f1c11:#5F1C11;--c-634700:#634700;--c-6e2014:#6E2014;--c-7a380c:#7A380C;--c-7c7c88:#7C7C88;--c-c3c2d1:#C3C2D1;--c-c8c7d5:#C8C7D5;--c-c9c8d6:#C9C8D6;--c-d8dcf0:#D8DCF0;--c-de9c8d:#DE9C8D;--c-e1e0ea:#E1E0EA;--c-e2e1ec:#E2E1EC;--c-e3e2ec:#E3E2EC;--c-e5e4ee:#E5E4EE;--c-e5e8f5:#E5E8F5;--c-e9c3b8:#E9C3B8;--c-e9ebf6:#E9EBF6;--c-eae9f1:#EAE9F1;--c-ecebf3:#ECEBF3;--c-eef0f8:#EEF0F8;--c-efb643:#EFB643;--c-efeef4:#EFEEF4;--c-efeef5:#EFEEF5;--c-f1d9a0:#F1D9A0;--c-f3ca76:#F3CA76;--c-f7f6fb:#F7F6FB;--c-f8ece7:#F8ECE7;--c-fadfd8:#FADFD8;--c-fbefcf:#FBEFCF;--c-fcf0d2:#FCF0D2;--c-fdf0ec:#FDF0EC;--c-fff7e8:#FFF7E8;--card:#FFFFFF;--ch-1c1e42-c:28,30,66;--ch-amber-c:241,193,95;--ch-ink-c:36,36,44;--ch-night-c:31,39,86;--ink:#24242C;--ink-on-amber:#1E1E28;--night:#1F2756;--page:#F4F3F8;--risk:#943220;--risk-text:#80240F}
 @media (prefers-color-scheme:dark){:root{--amber:#E6B24F;--c-383843:#DEDEE9;--c-40404b:#D4D4E0;--c-43434e:#D0D0DD;--c-4a4a55:#C8C9D7;--c-5a5a66:#BCBDCC;--c-5e4400:#F4D488;--c-5f1c11:#FFB8AC;--c-634700:#F2CF7E;--c-6e2014:#FFB0A3;--c-7a380c:#FFBB89;--c-7c7c88:#8E92B3;--c-c3c2d1:#64688A;--c-c8c7d5:#5F6384;--c-c9c8d6:#5E6283;--c-d8dcf0:#353C66;--c-de9c8d:#B0685A;--c-e1e0ea:#353852;--c-e2e1ec:#343750;--c-e3e2ec:#33364F;--c-e5e4ee:#30334D;--c-e5e8f5:#242948;--c-e9c3b8:#B5564A;--c-e9ebf6:#272C4F;--c-eae9f1:#2D3049;--c-ecebf3:#292C45;--c-eef0f8:#232845;--c-efb643:#E2A634;--c-efeef4:#272A42;--c-efeef5:#262941;--c-f1d9a0:#7A6026;--c-f3ca76:#E9BC65;--c-f7f6fb:#1A1D33;--c-f8ece7:#3A2025;--c-fadfd8:#3A2025;--c-fbefcf:#372D17;--c-fcf0d2:#352C16;--c-fdf0ec:#35202A;--c-fff7e8:#1A1D33;--card:#1D2037;--ch-1c1e42-c:205,210,245;--ch-amber-c:230,178,79;--ch-ink-c:238,238,246;--ch-night-c:230,232,247;--ink:#EEEEF6;--ink-on-amber:#14172E;--night:#E6E8F7;--page:#14162A;--risk:#A8231B;--risk-text:#FF9B8C}}
@@ -1004,7 +1004,7 @@ function Switch({ checked, onChange, label, disabled }) {
       onClick={() => onChange(!checked)}
       className={cx(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--night)] disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "bg-[color:var(--amber)]" : "bg-[color:var(--c-7c7c88)]"
+        checked ? "bg-[color:var(--night)]" : "bg-[color:var(--c-7c7c88)]"
       )}
     >
       <span
@@ -1714,7 +1714,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
                   )}
                 >
                   <span className={cx("flex h-4 w-4 items-center justify-center rounded-full border", to === r.id ? "border-[color:var(--night)]" : "border-[color:rgba(var(--ch-ink-c),0.22)]")}>
-                    {to === r.id && <span className="h-2 w-2 rounded-full bg-[color:var(--amber)]" />}
+                    {to === r.id && <span className="h-2 w-2 rounded-full bg-[color:var(--night)]" />}
                   </span>
                   <span className="flex-1">
                     <span className="lr-b2 block text-[color:var(--ink)]">{r.name}</span>
@@ -1856,7 +1856,7 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[color:var(--ink)]">
                       {m.name}
-                      {m.best && <span className="rounded bg-[color:var(--amber)] px-1.5 py-px text-xs font-semibold text-[color:var(--ink-on-amber)]">Best fit</span>}
+                      {m.best && <span className="rounded bg-[color:var(--night)] px-1.5 py-px text-xs font-semibold text-[color:var(--card)]">Best fit</span>}
                       {m.mostRoom && <span className="rounded bg-[color:color-mix(in_srgb,var(--amber)_7.0%,transparent)] px-1.5 py-px text-xs font-semibold text-[color:var(--night)]">Most room</span>}
                     </span>
                     <span className="block text-xs text-[color:var(--c-40404b)]">{m.focus}</span>
@@ -2009,13 +2009,13 @@ function Timeline({ entries }) {
         return (
           <li key={e.id} className={cx("relative flex gap-4 pb-6", e.fresh && "lr-rise")}>
             {!last && <span className="absolute left-[15px] top-8 h-[calc(100%-24px)] w-px bg-[color:rgba(var(--ch-ink-c),0.14)]" aria-hidden="true" />}
-            <span className={cx("relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ring-4 ring-[color:var(--card)]", e.fresh ? "bg-[color:var(--amber)] text-[color:var(--ink-on-amber)]" : "bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)]")}>
+            <span className={cx("relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ring-4 ring-[color:var(--card)]", e.fresh ? "bg-[color:var(--night)] text-[color:var(--card)]" : "bg-[color:var(--c-efeef5)] text-[color:var(--c-40404b)]")}>
               <Icon className="h-4 w-4" />
             </span>
             <div className={cx("min-w-0 flex-1 rounded-md", e.fresh && "-mx-2 -my-1 bg-[color:var(--c-efeef5)] px-2 py-1")}>
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <p className="lr-h3 text-[color:var(--ink)]">{e.title}</p>
-                {e.fresh && <span className="rounded bg-[color:var(--amber)] px-1.5 py-px lr-b3 text-[color:var(--ink-on-amber)]">New</span>}
+                {e.fresh && <span className="rounded bg-[color:var(--night)] px-1.5 py-px lr-b3 text-[color:var(--card)]">New</span>}
                 {e.status === "pending" && (
                   <span className="inline-flex items-center gap-1 rounded border border-[color:rgba(var(--ch-ink-c),0.22)] bg-[color:var(--card)] px-1.5 py-px lr-b3 text-[color:var(--c-40404b)]">
                     <CloudOff className="h-4 w-4" /> Queued
@@ -2615,7 +2615,7 @@ function DesignSystemView() {
               ))}
             </div>
             <ul className="lr-b2 mt-3 list-disc space-y-1 pl-4 text-[#24242C]">
-              <li>44 by 24 track, 20px knob. Amber with a Night edge when on, #7C7C88 when off (3.6:1 on the page).</li>
+              <li>44 by 24 track, 20px knob. Night when on, #7C7C88 when off (3.6:1 on the page).</li>
               <li>The label states the current fact, so it changes with the switch: “Legal release verified” and “Legal release not verified”.</li>
               <li>Anything with legal weight asks for an inline confirmation before it turns on.</li>
               <li>If there’s nothing to act on, hide the toggle and explain why instead of disabling it.</li>
@@ -2715,7 +2715,7 @@ function ManagerPicks({ ranked, onRoute, className }) {
               <span className="block text-xs text-[color:var(--c-40404b)]">{m.focus}&nbsp;- <span className="whitespace-nowrap">{m.load} of {m.cap}</span></span>
               <span className={cx("mt-0.5 block text-sm", m.room > 0 && m.inTime ? "text-[color:var(--night)]" : "text-[color:var(--c-7a380c)]")}>{m.reason}</span>
             </span>
-            {m.best && <span className="shrink-0 rounded bg-[color:var(--amber)] px-1.5 py-px text-xs font-semibold text-[color:var(--ink-on-amber)]">Best fit</span>}
+            {m.best && <span className="shrink-0 rounded bg-[color:var(--night)] px-1.5 py-px text-xs font-semibold text-[color:var(--card)]">Best fit</span>}
             {m.mostRoom && <span className="shrink-0 rounded bg-[color:var(--c-e9ebf6)] px-1.5 py-px text-xs font-semibold text-[color:var(--night)]">Most room</span>}
           </button>
         </li>
@@ -2907,7 +2907,7 @@ function Toast({ t, onDone }) {
   }, [t, held, onDone]);
   return (
     <div
-      className="pointer-events-auto flex items-start gap-2.5 rounded-lg bg-[color:var(--amber)] px-4 py-3 text-sm text-[color:var(--ink-on-amber)] shadow-xl lr-rise"
+      className="pointer-events-auto flex items-start gap-2.5 lt-toast rounded-lg px-4 py-3 text-sm shadow-xl lr-rise"
       onPointerEnter={() => setOver(true)}
       onPointerLeave={() => setOver(false)}
       onFocus={() => setFocused(true)}
@@ -3730,7 +3730,7 @@ export default function App() {
                               <li key={p.id} className="grid grid-cols-[96px_1fr_32px] items-center gap-3 text-sm sm:grid-cols-[180px_1fr_32px]">
                                 <span className="flex items-center gap-2 text-[color:var(--ink)]"><p.Icon className="h-4 w-4 text-[color:var(--c-40404b)]" /> {p.short}</span>
                                 <span className="h-2.5 overflow-hidden rounded-full bg-[color:var(--c-efeef5)]">
-                                  <span className="block h-full rounded-full bg-[color:var(--amber)]" style={{ width: `${(n / max) * 100}%` }} />
+                                  <span className="block h-full rounded-full bg-[color:var(--night)]" style={{ width: `${(n / max) * 100}%` }} />
                                 </span>
                                 <span className="text-right tabular-nums text-[color:var(--c-40404b)]">{n}</span>
                               </li>
