@@ -173,6 +173,7 @@ const HOME_CSS = String.raw`
 .lt-next-step-h{font-size:14px;line-height:20px;font-weight:700}
 .lt-next-step[data-alone]{padding:14px 16px;border:1px solid rgba(var(--ch-ink-c),.12);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;line-height:22px}
 :root .lt-main-act{box-shadow:inset 0 0 0 1.5px var(--night)}
+@media (min-width:1024px){.lt-case-top{width:calc((100% * 2 - 24px) / 3)}.lt-case-top[data-wide]{width:100%}}
 @media (prefers-color-scheme:dark){:root .lt-main-act{box-shadow:none}}
 
 /* Intakes on phones: a short list, then one page per person */
@@ -1075,6 +1076,33 @@ function RiskBox({ title, time, note, next, children }) {
       </div>
     </section>
   );
+}
+
+/* The block at the top of a case page. Beside the timeline it is as wide as the Activity box, and when its
+   text would need more room it takes the full row, out to the support circle's edge. Two widths only, so its
+   right edge always lines up with a card below. */
+function CaseTop({ children }) {
+  const ref = useRef(null);
+  const [wide, setWide] = useState(false);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => {
+      const parent = el.parentElement.getBoundingClientRect().width;
+      const narrow = (parent * 2 - 24) / 3;
+      el.style.width = "max-content";
+      el.style.maxWidth = "100%";
+      const need = el.getBoundingClientRect().width;
+      el.style.width = "";
+      el.style.maxWidth = "";
+      setWide(need > narrow + 0.5);
+    };
+    check();
+    const ro = new ResizeObserver(check);
+    ro.observe(el.parentElement);
+    return () => ro.disconnect();
+  });
+  return <div ref={ref} className="lt-case-top mt-5" data-wide={wide || undefined}>{children}</div>;
 }
 
 /* What to do next. Inside the risk box when there is a risk, on its own in the same spot when there isn't. */
@@ -3574,21 +3602,20 @@ export default function App() {
                             )}
                           </p>
                         </div>
-                        {c.tier !== "stable" && !stakes && <span className="hidden lg:block">{issueLine}</span>}
                       </div>
                     </div>
                     <div>
-                      {c.tier !== "stable" && !stakes && <div className="mt-4 lg:hidden">{issueLine}</div>}
+                      {c.tier !== "stable" && !stakes && <div className="mt-4">{issueLine}</div>}
                       {/* Every risk about this person lives in this one box, right under the name. */}
                       {((stakes && c.tier !== "stable") || c.safetyNote) ? (
-                        <div className="mt-5">
+                        <CaseTop>
                           <RiskBox title={stakes || "Safety note"} time={stakes ? c.due : null} note={c.safetyNote} next={c.nextStep}>
                             {stakes && <p><b>{RISK_REASON[c.issue]}</b></p>}
                             {survivorMarked(c) && <SurvivorMarker />}
                           </RiskBox>
-                        </div>
+                        </CaseTop>
                       ) : c.nextStep && (
-                        <div className="mt-5"><NextStep text={c.nextStep} alone /></div>
+                        <CaseTop><NextStep text={c.nextStep} alone /></CaseTop>
                       )}
                       <div className="mt-5 flex flex-wrap gap-2.5">
                         <Btn variant="primary" className="lt-main-act min-h-[44px]" data-contact-button title={st.draft ? `Finish ${draftWord(st.draft)} (C)` : `Contact ${c.first} (C)`} aria-keyshortcuts="C" onClick={() => setDrawer({ type: "contact" })}>
