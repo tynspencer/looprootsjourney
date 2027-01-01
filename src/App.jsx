@@ -176,6 +176,10 @@ const HOME_CSS = String.raw`
 .lt-next-step[data-alone]{padding:14px 16px;border:1px solid rgba(var(--ch-ink-c),.12);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;line-height:22px}
 :root .lt-main-act{box-shadow:inset 0 0 0 1.5px var(--night)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--card:#272845;--c-efeef5:#30314F;--c-ecebf3:#333453;--c-e5e4ee:#3A3B5B;--c-efeef4:#313250;--c-e9ebf6:#31345D;--c-e2e1ec:#3E3F5E;--c-eae9f1:#373857;--c-eef0f8:#2D3053;--c-e5e8f5:#2E3156;--c-f7f6fb:#242541;--c-d8dcf0:#3F4474;--risk-text:#FFA294}:root:not([data-theme=light]) .lt-panel[data-as=pop],:root:not([data-theme=light]) .lt-modal{background:#30334F;box-shadow:0 0 0 1px rgba(238,238,246,.12),0 16px 40px rgba(0,0,0,.5)}:root:not([data-theme=light]) .lt-panel[data-as=pop] .lt-item:hover,:root:not([data-theme=light]) .lt-modal .lt-item:hover{background:#3B3E5E}:root:not([data-theme=light]) [aria-label="Planned settings"]{background:var(--page)}}:root[data-theme=dark]{--card:#272845;--c-efeef5:#30314F;--c-ecebf3:#333453;--c-e5e4ee:#3A3B5B;--c-efeef4:#313250;--c-e9ebf6:#31345D;--c-e2e1ec:#3E3F5E;--c-eae9f1:#373857;--c-eef0f8:#2D3053;--c-e5e8f5:#2E3156;--c-f7f6fb:#242541;--c-d8dcf0:#3F4474;--risk-text:#FFA294}:root[data-theme=dark] .lt-panel[data-as=pop],:root[data-theme=dark] .lt-modal{background:#30334F;box-shadow:0 0 0 1px rgba(238,238,246,.12),0 16px 40px rgba(0,0,0,.5)}:root[data-theme=dark] .lt-panel[data-as=pop] .lt-item:hover,:root[data-theme=dark] .lt-modal .lt-item:hover{background:#3B3E5E}:root[data-theme=dark] [aria-label="Planned settings"]{background:var(--page)}
+.lt-scrim[data-as=sheet],.lt-dim{background:rgba(12,13,26,.5)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lt-dim{background:rgba(4,5,12,.66)}}:root[data-theme=dark] .lt-dim{background:rgba(4,5,12,.66)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lt-scrim[data-as=sheet]{background:rgba(4,5,12,.66)}}:root[data-theme=dark] .lt-scrim[data-as=sheet]{background:rgba(4,5,12,.66)}
 .lt-theme{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:11px;border-radius:22px;color:#1E1E28;font-size:15px;line-height:21px;font-weight:600;touch-action:manipulation}
 .lt-theme svg{width:22px;height:22px;color:#2E2A20;flex-shrink:0}
 .lt-theme:hover{background:rgba(30,30,40,.08)}
@@ -1557,7 +1561,7 @@ function Drawer({ title, subtitle, icon: Icon, onClose, children, footer }) {
   }, []);
   return (
     <div className="fixed inset-0 z-40 flex justify-end">
-      <div className="absolute inset-0 bg-[color:color-mix(in_srgb,var(--ink)_35.0%,transparent)] lr-fade" onClick={onClose} />
+      <div className="lt-dim absolute inset-0 lr-fade" onClick={onClose} />
       <aside ref={ref} tabIndex={-1} onKeyDown={(e) => trapTab(e, ref.current)} role="dialog" aria-modal="true" aria-label={title} className="outline-none relative flex h-full w-full max-w-[460px] flex-col border-l border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] shadow-2xl lr-slide">
         <header className="flex items-start gap-3 border-b border-[color:rgba(var(--ch-ink-c),0.12)] px-6 py-5">
           <span className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-md bg-[color:color-mix(in_srgb,var(--amber)_8.0%,transparent)] text-[color:var(--night)]"><Icon className="h-4 w-4" /></span>
