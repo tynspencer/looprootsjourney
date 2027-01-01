@@ -2264,7 +2264,7 @@ function SettingsView({ sortMode, onSort, shortcutsOn, onShortcuts, reduceMotion
   return (
     <div className="lr-fade max-w-2xl">
       <h1 className="lr-h1 text-[color:var(--night)]">Settings</h1>
-      <p className="lr-b2 mt-1 text-[color:var(--c-40404b)]">Saved on this device. Account, notification and team settings would sit here in the full product.</p>
+      <p className="lr-b2 mt-1 text-[color:var(--c-40404b)]">Saved on this device.</p>
       <section className="mt-5 rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] px-5" aria-label="Caseload settings">
         <SettingsRow title="Default sort" desc="How your caseload is ordered when you open it.">
           <select
@@ -2276,10 +2276,10 @@ function SettingsView({ sortMode, onSort, shortcutsOn, onShortcuts, reduceMotion
             {SORTS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
           </select>
         </SettingsRow>
-        <SettingsRow title="Keyboard shortcuts" desc="J and K to move, C to contact, / to search, ? for the full list. ⌘K and Esc always work.">
+        <SettingsRow title="Keyboard shortcuts" desc="J and K to move, C to contact, / to search, ? for the full list.">
           <Switch checked={shortcutsOn} onChange={onShortcuts} label="Keyboard shortcuts" />
         </SettingsRow>
-        <SettingsRow title="Reduce motion" desc="Turns off drawer slides and fades. Your device setting is respected either way.">
+        <SettingsRow title="Reduce motion" desc="Turns off slides and fades.">
           <Switch checked={reduceMotion} onChange={onReduceMotion} label="Reduce motion" />
         </SettingsRow>
       </section>
