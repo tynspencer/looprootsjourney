@@ -658,7 +658,7 @@ function rankCaseManagers(pillarName, hoursLeft, stakes = null) {
     ...m,
     best: m.name === best.name && m.room > 0,
     mostRoom: m.name === mostRoom.name && m.name !== best.name,
-    reason: [m.fit ? (survivor && /Survivor/.test(m.focus) ? "Survivor focus" : `${m.focus.split(" ")[0]} focus`) : null, m.room > 0 ? `room for ${m.room}` : "at capacity", fmtFree(m.freeIn), hoursLeft != null && !m.inTime ? (hoursLeft < 0 ? "not free in the next 2h" : "not free in time") : null].filter(Boolean).join(", "),
+    reason: [m.fit ? (survivor && /Survivor/.test(m.focus) ? "Survivor focus" : `${m.focus.split(" ")[0]} focus`) : null, m.room > 0 ? `room for ${m.room}` : "at capacity", fmtFree(m.freeIn)].filter(Boolean).join(", "),
   }));
 }
 
@@ -2126,7 +2126,7 @@ function TransferDrawer({ client, offline, preset, myNotes = 0, onClose, onTrans
                       {m.mostRoom && <span className="rounded bg-[color:color-mix(in_srgb,var(--amber)_7.0%,transparent)] px-1.5 py-px text-xs font-semibold text-[color:var(--night)]">Most room</span>}
                     </span>
                     <span className="block text-xs text-[color:var(--c-40404b)]">{m.focus}</span>
-                    <span className={cx("mt-0.5 block text-sm", m.room > 0 && m.inTime ? "text-[color:var(--night)]" : "text-[color:var(--c-7a380c)]")}>{m.reason}</span>
+                    <span className={cx("mt-0.5 block text-sm", m.room > 0 ? "text-[color:var(--night)]" : "text-[color:var(--c-7a380c)]")}>{m.reason}</span>
                   </span>
                   <span className="shrink-0 text-right text-xs tabular-nums text-[color:var(--c-40404b)]">{m.load} of {m.cap}</span>
                 </button>
@@ -3015,7 +3015,7 @@ function ManagerPicks({ ranked, onRoute, className }) {
             <span className="min-w-0">
               <span className="block text-sm font-semibold text-[color:var(--ink)]">{m.name}</span>
               <span className="block text-xs text-[color:var(--c-40404b)]">{m.focus}&nbsp;- <span className="whitespace-nowrap">{m.load} of {m.cap}</span></span>
-              <span className={cx("mt-0.5 block text-sm", m.room > 0 && m.inTime ? "text-[color:var(--night)]" : "text-[color:var(--c-7a380c)]")}>{m.reason}</span>
+              <span className={cx("mt-0.5 block text-sm", m.room > 0 ? "text-[color:var(--night)]" : "text-[color:var(--c-7a380c)]")}>{m.reason}</span>
             </span>
             {m.best && <span className="shrink-0 rounded bg-[color:var(--night)] px-1.5 py-px text-xs font-semibold text-[color:var(--card)]">Free soonest</span>}
             {m.mostRoom && <span className="shrink-0 rounded bg-[color:var(--c-e9ebf6)] px-1.5 py-px text-xs font-semibold text-[color:var(--night)]">Most room</span>}
