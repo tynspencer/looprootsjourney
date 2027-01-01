@@ -629,10 +629,10 @@ const DUE_BY_TAB = { urgent: ["overdue", "today", "nearing"], week: ["nearing", 
 const FIRST_SHOWN = { urgent: 10, week: Infinity, stable: 12 };
 
 const CASE_MANAGERS = [
-  { name: "R. Okoye", focus: "Housing & Shelter", load: 31, cap: 34, freeIn: 3 },
-  { name: "S. Lindqvist", focus: "Legal & Survivor Advocacy", load: 27, cap: 32, freeIn: 1 },
-  { name: "D. Harper", focus: "Wellness, Family & Youth", load: 38, cap: 38, freeIn: 26 },
-  { name: "M. Castillo", focus: "Transit & Mobility", load: 22, cap: 35, freeIn: 0.5 },
+  { name: "R. Okoye", focus: "Housing & Shelter", load: 52, cap: 55, freeIn: 3 },
+  { name: "S. Lindqvist", focus: "Legal & Survivor Advocacy", load: 49, cap: 54, freeIn: 1 },
+  { name: "D. Harper", focus: "Wellness, Family & Youth", load: 58, cap: 58, freeIn: 26 },
+  { name: "M. Castillo", focus: "Transit & Mobility", load: 44, cap: 57, freeIn: 0.5 },
 ];
 const fmtFree = (h) => (h < 1 ? "free now" : h < 24 ? `free in ${Math.round(h)}h` : "free tomorrow");
 
@@ -640,7 +640,7 @@ const fmtFree = (h) => (h < 1 ? "free now" : h < 24 ? `free in ${Math.round(h)}h
    they need to be free before the deadline. Focus match breaks ties. Every pick says why. */
 /* One sentence that explains the ranking, shared by Route and Transfer so they never disagree. */
 function rankingNote(hoursLeft, who) {
-  return "Best fit first.";
+  return "Free soonest first.";
 }
 
 function rankCaseManagers(pillarName, hoursLeft, stakes = null) {
@@ -650,8 +650,8 @@ function rankCaseManagers(pillarName, hoursLeft, stakes = null) {
     const room = m.cap - m.load;
     const inTime = m.freeIn <= window;
     const fit = m.focus === pillarName || (survivor && /Survivor/.test(m.focus));
-    return { ...m, room, inTime, fit, score: (room > 0 ? 100 : 0) + (inTime ? 50 : 0) + (fit ? 20 : 0) + room };
-  }).sort((a, b) => b.score - a.score);
+    return { ...m, room, inTime, fit };
+  }).sort((a, b) => (b.room > 0) - (a.room > 0) || a.freeIn - b.freeIn || b.fit - a.fit || b.room - a.room);
   const best = scored[0];
   const mostRoom = [...scored].sort((a, b) => b.room - a.room)[0];
   return scored.map((m) => ({
@@ -2122,7 +2122,7 @@ function TransferDrawer({ client, offline, preset, myNotes = 0, onClose, onTrans
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-1.5 text-sm font-semibold text-[color:var(--ink)]">
                       {m.name}
-                      {m.best && <span className="rounded bg-[color:var(--night)] px-1.5 py-px text-xs font-semibold text-[color:var(--card)]">Best fit</span>}
+                      {m.best && <span className="rounded bg-[color:var(--night)] px-1.5 py-px text-xs font-semibold text-[color:var(--card)]">Free soonest</span>}
                       {m.mostRoom && <span className="rounded bg-[color:color-mix(in_srgb,var(--amber)_7.0%,transparent)] px-1.5 py-px text-xs font-semibold text-[color:var(--night)]">Most room</span>}
                     </span>
                     <span className="block text-xs text-[color:var(--c-40404b)]">{m.focus}</span>
@@ -3017,7 +3017,7 @@ function ManagerPicks({ ranked, onRoute, className }) {
               <span className="block text-xs text-[color:var(--c-40404b)]">{m.focus}&nbsp;- <span className="whitespace-nowrap">{m.load} of {m.cap}</span></span>
               <span className={cx("mt-0.5 block text-sm", m.room > 0 && m.inTime ? "text-[color:var(--night)]" : "text-[color:var(--c-7a380c)]")}>{m.reason}</span>
             </span>
-            {m.best && <span className="shrink-0 rounded bg-[color:var(--night)] px-1.5 py-px text-xs font-semibold text-[color:var(--card)]">Best fit</span>}
+            {m.best && <span className="shrink-0 rounded bg-[color:var(--night)] px-1.5 py-px text-xs font-semibold text-[color:var(--card)]">Free soonest</span>}
             {m.mostRoom && <span className="shrink-0 rounded bg-[color:var(--c-e9ebf6)] px-1.5 py-px text-xs font-semibold text-[color:var(--night)]">Most room</span>}
           </button>
         </li>
@@ -3093,7 +3093,7 @@ function IntakePage({ it, onBack, onAccept, onRoute }) {
 function RouteDrawer({ it, onClose, onRoute }) {
   return (
     <Drawer title="Route" subtitle={`${fullName(it)}\u00a0- #${it.code}`} icon={UserPlus} onClose={onClose} footer={<Btn variant="ghost" onClick={onClose}>Cancel</Btn>}>
-      <p className="mb-4 text-sm text-[color:var(--c-40404b)]">Pick a case manager. Best fit is first.</p>
+      <p className="mb-4 text-sm text-[color:var(--c-40404b)]">Pick a case manager. The one free soonest is first.</p>
       <ManagerPicks ranked={intakeRanked(it)} onRoute={onRoute} className="gap-3" />
     </Drawer>
   );
