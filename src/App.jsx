@@ -610,6 +610,18 @@ const clearedOf = (c) => {
   const [next, ...rest] = c.more || [];
   return next ? { ...next, more: rest } : { tier: "stable", issue: "On track", due: "Today", sort: 0, nextStep: undefined, more: [] };
 };
+/* What a cleared item is called: the thing itself, never its problem. */
+const THING = {
+  "Housing lapse": "Housing", "Eviction notice": "Housing", "Shelter bed expiring": "Shelter bed", "Lease renewal": "Lease renewal",
+  "Court date tomorrow": "Court date", "Court date next week": "Court date", "Counsel unreachable": "Counsel contact", "Protective order hearing": "Protective order", "Protective order renewal": "Protective order",
+  "Safety plan intake": "Safety plan", "Housing placement intake": "Housing placement",
+  "Flight unconfirmed": "Flight", "Ride no-show": "Ride", "Ride to job interview": "Ride",
+  "Pantry pickup missed": "Pantry pickup", "Food Pantry pickup": "Pantry pickup", "Urgent hygiene request": "Hygiene request", "Hygiene kit pickup": "Hygiene kit",
+  "Missed check-in": "Check-in", "Family visit conflict": "Family visit", "Youth enrollment lapsed": "Youth enrollment", "Youth Services enrollment": "Youth enrollment",
+  "Stipend payment failed": "Stipend", "Stipend frozen": "Stipend", "Stipend reload": "Stipend", "Attendance drop": "Attendance",
+  "Benefits renewal": "Benefits renewal", "Plan review due": "Plan review",
+};
+const thingOf = (c) => THING[c.issue] || c.issue;
 const tabName = (c) => (inUrgent(c) ? "Urgent" : inWeek(c) ? "This week" : "Stable");
 
 const TABS = [{ id: "urgent", label: "Urgent", has: inUrgent }, { id: "week", label: "This week", has: inWeek }, { id: "stable", label: "Stable", has: inStable }];
@@ -4137,16 +4149,16 @@ export default function App() {
           onClose={() => { setDrawer(null); toast(offline ? "Saved on this device. It syncs when you reconnect." : "Logged to the timeline.", offline ? "default" : "success"); }}
           onClear={() => {
             const c = selected;
-            const label = stakesOf(c) || c.issue;
+            const label = `${thingOf(c)} taken care of`;
             const over = clearedOf(c);
             const after = { ...c, ...over };
             const before = cleared[c.code];
             const eid = nextId();
             setCleared((m) => ({ ...m, [c.code]: over }));
-            addEntry(c, { id: eid, type: "system", title: `Taken care of: ${label}`, body: after.tier === "stable" ? "Nothing else is open." : `Still open: ${stakesOf(after) || after.issue}, ${after.due}.` });
+            addEntry(c, { id: eid, type: "system", title: label, body: after.tier === "stable" ? "Nothing else is open." : `Still open: ${stakesOf(after) || after.issue}, ${after.due}.` });
             setDrawer(null);
             const where = tabName(after);
-            toast(where === tabName(c) ? `${label} cleared. ${c.first} stays in ${where}.` : `${c.first} moved to ${where}.`, "success", {
+            toast(where === tabName(c) ? `${label}. ${c.first} stays in ${where}.` : `${c.first} moved to ${where}.`, "success", {
               label: "Undo",
               code: `clear-${c.code}`,
               run: () => {
