@@ -45,6 +45,9 @@ import {
   Zap,
   Moon,
   Sun,
+  NotebookPen,
+  Plus,
+  Trash2,
 } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
@@ -176,6 +179,22 @@ const HOME_CSS = String.raw`
 .lt-next-step[data-alone]{padding:14px 16px;border:1px solid rgba(var(--ch-ink-c),.12);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;line-height:22px}
 :root .lt-main-act{box-shadow:inset 0 0 0 1.5px var(--night)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (max-width:359.98px){.lt-top{padding-left:12px;padding-right:4px}.lt-top .lt-mark{font-size:20px}.lt-top-right{gap:0}.lt-demo-pill{padding:0 10px 0 9px}}
+.lt-mynotes{flex-shrink:0;margin-left:-8px}
+@media (min-width:1024px){.lt-mynotes{margin-left:0;margin-right:-8px}}
+.lt-mynotes-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border-radius:8px;font-size:15px;line-height:21px;font-weight:650;color:var(--night);touch-action:manipulation}
+.lt-mynotes-btn svg{width:18px;height:18px;flex-shrink:0}
+.lt-mynotes-btn:hover .lt-mynotes-t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.lt-notes-group{margin-top:24px;font-size:13px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--c-40404b)}
+.lt-notes-list>li{border-top:1px solid rgba(var(--ch-ink-c),.12);padding:12px 0 4px}
+.lt-notes-list>li:first-child{border-top:0;padding-top:8px}
+.lt-note-text{font-size:15px;line-height:21px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}
+.lt-note[data-done] .lt-note-text{color:var(--c-40404b)}
+.lt-note-date{margin-top:2px;font-size:14px;line-height:20px;color:var(--c-40404b);font-variant-numeric:tabular-nums}
+.lt-note-acts{display:flex;flex-wrap:wrap;gap:0 12px;margin-left:-6px}
+.lt-note-act{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px;border-radius:6px;font-size:15px;line-height:21px;font-weight:650;color:var(--night);touch-action:manipulation}
+.lt-note-act:hover{text-decoration:underline;text-underline-offset:3px}
+.lt-note-act svg{width:16px;height:16px;flex-shrink:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--card:#272845;--c-efeef5:#30314F;--c-ecebf3:#333453;--c-e5e4ee:#3A3B5B;--c-efeef4:#313250;--c-e9ebf6:#31345D;--c-e2e1ec:#3E3F5E;--c-eae9f1:#373857;--c-eef0f8:#2D3053;--c-e5e8f5:#2E3156;--c-f7f6fb:#242541;--c-d8dcf0:#3F4474;--risk-text:#FFA294}:root:not([data-theme=light]) .lt-panel[data-as=pop],:root:not([data-theme=light]) .lt-modal{background:#30334F;box-shadow:0 0 0 1px rgba(238,238,246,.12),0 16px 40px rgba(0,0,0,.5)}:root:not([data-theme=light]) .lt-panel[data-as=pop] .lt-item:hover,:root:not([data-theme=light]) .lt-modal .lt-item:hover{background:#3B3E5E}:root:not([data-theme=light]) [aria-label="Planned settings"]{background:var(--page)}}:root[data-theme=dark]{--card:#272845;--c-efeef5:#30314F;--c-ecebf3:#333453;--c-e5e4ee:#3A3B5B;--c-efeef4:#313250;--c-e9ebf6:#31345D;--c-e2e1ec:#3E3F5E;--c-eae9f1:#373857;--c-eef0f8:#2D3053;--c-e5e8f5:#2E3156;--c-f7f6fb:#242541;--c-d8dcf0:#3F4474;--risk-text:#FFA294}:root[data-theme=dark] .lt-panel[data-as=pop],:root[data-theme=dark] .lt-modal{background:#30334F;box-shadow:0 0 0 1px rgba(238,238,246,.12),0 16px 40px rgba(0,0,0,.5)}:root[data-theme=dark] .lt-panel[data-as=pop] .lt-item:hover,:root[data-theme=dark] .lt-modal .lt-item:hover{background:#3B3E5E}:root[data-theme=dark] [aria-label="Planned settings"]{background:var(--page)}
 .lt-scrim[data-as=sheet],.lt-dim{background:rgba(12,13,26,.5)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lt-dim{background:rgba(4,5,12,.66)}}:root[data-theme=dark] .lt-dim{background:rgba(4,5,12,.66)}
@@ -617,6 +636,14 @@ const VIEW_TITLES = { caseload: "Caseload", intakes: "Intakes", reports: "Report
 
 const H = 60; // minutes in an hour
 const D = 24 * H;
+/* How a person likes to be reached, as a plain fact. Text only is a rule from the person, so it stays a rule. */
+const prefLabel = (p) => {
+  const v = (p || "").trim().toLowerCase();
+  if (!v) return "";
+  if (v === "text only") return "Text only";
+  if (v === "call") return "Prefers a call";
+  return `Prefers ${v}`;
+};
 
 const SEED_ACTIVE = [
   {
@@ -1088,6 +1115,98 @@ function RiskBox({ title, time, note, next, children }) {
         {next && <NextStep text={next} />}
       </div>
     </section>
+  );
+}
+
+/* ---------- My notes ---------- */
+const NOTES_KEY = "porchlight.notes";
+const NOTES_LABEL = "My notes"; // one place to rename it
+const DAY_MS = 86400000;
+const seedNotes = () => ({
+  CC88Q: [
+    { id: "n-cc88q-2", text: "Housing Support picks up faster after lunch. Try them around 1 PM.", at: Date.now() - 1 * DAY_MS, done: false },
+    { id: "n-cc88q-1", text: "Ask Terrence if the new lease address is final before the voucher call.", at: Date.now() - 3 * DAY_MS, done: false },
+    { id: "n-cc88q-0", text: "Send the voucher checklist again.", at: Date.now() - 6 * DAY_MS, done: true },
+  ],
+  AF39K: [
+    { id: "n-af39k-0", text: "Print the hearing notice for the 8:15 pickup.", at: Date.now() - 1 * DAY_MS, done: false },
+  ],
+});
+const readNotes = () => {
+  try { const v = window.localStorage.getItem(NOTES_KEY); if (v) return JSON.parse(v); } catch { /* storage unavailable */ }
+  return seedNotes();
+};
+const noteDate = (at) => {
+  const d = new Date(at), now = new Date();
+  const days = Math.round((new Date(now.toDateString()) - new Date(d.toDateString())) / DAY_MS);
+  return days === 0 ? "Today" : days === 1 ? "Yesterday" : d.toLocaleDateString([], { month: "short", day: "numeric" });
+};
+const notesCount = (n) => `${n}\u00a0${n === 1 ? "note" : "notes"}`;
+
+function NoteItem({ n, onSave, onToggle, onDelete }) {
+  const [editing, setEditing] = useState(false);
+  const [text, setText] = useState(n.text);
+  const save = () => { if (text.trim()) { onSave(text.trim()); setEditing(false); } };
+  const cancel = () => { setText(n.text); setEditing(false); };
+  return (
+    <li className="lt-note" data-done={n.done || undefined}>
+      {editing ? (
+        <div>
+          <label htmlFor={`edit-${n.id}`} className="sr-only">Edit note</label>
+          <textarea id={`edit-${n.id}`} rows={3} value={text} autoFocus onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) save(); if (e.key === "Escape") { e.stopPropagation(); cancel(); } }} className={cx(inputCls, "resize-none")} />
+          <div className="mt-2 flex gap-2">
+            <Btn onClick={save} disabled={!text.trim()}>Save</Btn>
+            <Btn variant="ghost" onClick={cancel}>Cancel</Btn>
+          </div>
+        </div>
+      ) : (
+        <>
+          <p className="lt-note-text">{n.text}</p>
+          <p className="lt-note-date">{n.done ? "Done\u00a0- " : ""}{noteDate(n.at)}{n.edited ? ", edited" : ""}</p>
+          <div className="lt-note-acts">
+            <button type="button" className="lt-note-act lt-ring" onClick={onToggle} aria-pressed={!!n.done}><Check aria-hidden="true" />{n.done ? "Not done" : "Done"}</button>
+            {!n.done && <button type="button" className="lt-note-act lt-ring" onClick={() => setEditing(true)}><PencilLine aria-hidden="true" />Edit</button>}
+            <button type="button" className="lt-note-act lt-ring" onClick={onDelete}><Trash2 aria-hidden="true" />Delete</button>
+          </div>
+        </>
+      )}
+    </li>
+  );
+}
+
+function MyNotesLink({ notes, onOpen }) {
+  const open = notes.filter((n) => !n.done).length;
+  return (
+    <div className="lt-mynotes">
+      <button type="button" className="lt-mynotes-btn lt-ring" data-my-notes aria-haspopup="dialog" onClick={onOpen}
+        aria-label={`${NOTES_LABEL}${open ? `, ${notesCount(open)}` : ""}. Only you can see them.`}>
+        <NotebookPen aria-hidden="true" /><span className="lt-mynotes-t">{NOTES_LABEL}{open > 0 && <span aria-hidden="true"> ({open})</span>}</span>
+      </button>
+    </div>
+  );
+}
+
+function NotesDrawer({ notes, draft = "", onDraft, onAdd, onSave, onToggle, onDelete, onClose }) {
+  const text = draft, setText = onDraft; // what you were writing is kept if the drawer closes
+  const newest = (a, b2) => b2.at - a.at;
+  const openNotes = notes.filter((n) => !n.done).sort(newest);
+  const done = notes.filter((n) => n.done).sort(newest);
+  const add = () => { if (!text.trim()) return; onAdd(text.trim()); setText(""); };
+  const item = (n) => <NoteItem key={n.id} n={n} onSave={(t) => onSave(n.id, t)} onToggle={() => onToggle(n.id)} onDelete={() => onDelete(n.id)} />;
+  return (
+    <Drawer title={NOTES_LABEL} subtitle="Only you can see this." icon={NotebookPen} onClose={onClose} footer={<Btn variant="ghost" onClick={onClose}>Close</Btn>}>
+      <div>
+        <Label htmlFor="new-note">New note</Label>
+        <textarea id="new-note" rows={3} value={text} autoFocus onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) add(); }} placeholder="Something to remember next time…" className={cx(inputCls, "resize-none")} />
+        <div className="mt-2 flex items-start justify-between gap-3">
+          <p className="text-sm text-[color:var(--c-40404b)]">Stays off the timeline and the care team’s notes.</p>
+          <Btn onClick={add} disabled={!text.trim()} className="shrink-0"><Plus className="h-4 w-4" />Add note</Btn>
+        </div>
+        {openNotes.length > 0 && <><h3 className="lt-notes-group">Open</h3><ul className="lt-notes-list">{openNotes.map(item)}</ul></>}
+        {done.length > 0 && <><h3 className="lt-notes-group">Done</h3><ul className="lt-notes-list">{done.map(item)}</ul></>}
+        {!notes.length && <p className="mt-6 text-sm text-[color:var(--c-40404b)]">No notes yet.</p>}
+      </div>
+    </Drawer>
   );
 }
 
@@ -1754,11 +1873,11 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
     >
       {offline && <OfflineNote />}
       <div className="space-y-5">
-        {(client.safetyNote || client.contactPref) && (
+        {(client.safetyNote || (client.contactPref && to === "client")) && (
           <div className={cx("flex items-start gap-2 rounded-md border px-3 py-2.5 text-sm", client.safetyNote ? "border-[color:var(--c-e9c3b8)] bg-[color:var(--c-f8ece7)] text-[color:var(--c-6e2014)]" : "border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--c-efeef5)] text-[color:var(--ink)]")}>
             {client.safetyNote ? <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" /> : <MessageSquare className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--c-40404b)]" />}
             <span>
-              <span className="block font-semibold">{prefersCall && !client.safetyNote ? `Call ${client.first} first, then log how it went here.` : `${client.first} prefers ${(client.contactPref || "any contact").toLowerCase()}.`}</span>
+              {to === "client" && client.contactPref && <span className="block font-semibold">{prefersCall && !client.safetyNote ? `Call ${client.first} first, then log how it went here.` : /text only/i.test(client.contactPref) ? `${client.first} asked for text only.` : `${client.first} ${prefLabel(client.contactPref).toLowerCase()}.`}</span>}
               {client.safetyNote}
             </span>
           </div>
@@ -1825,7 +1944,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
             <div>
               <Label>Send by</Label>
               <Segmented options={CHANNELS.map((c) => c.id)} value={channel} onChange={setChannel} disabled={blockedChannels} />
-              <p className="mt-1.5 text-sm text-[color:var(--c-40404b)]">{textOnly ? `${client.first} asked for text only, so email and portal are off.` : `${CHANNELS.find((c) => c.id === channel).hint}.`}</p>
+              <p className="mt-1.5 text-sm text-[color:var(--c-40404b)]">{textOnly ? "Email and portal are off." : `${CHANNELS.find((c) => c.id === channel).hint}.`}</p>
             </div>
 
             <div>
@@ -1876,7 +1995,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
   );
 }
 
-function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
+function TransferDrawer({ client, offline, preset, myNotes = 0, onClose, onTransfer }) {
   const pillarName = PILLAR_BY_ID[client.pillar].name;
   const hoursLeft = client.tier === "stable" ? null : client.sort;
   const ranked = rankCaseManagers(pillarName, hoursLeft, isSurvivor(client) ? "Safety at risk" : stakesOf(client));
@@ -1953,6 +2072,7 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
           </span>
         </label>
         <p className="text-sm text-[color:var(--c-40404b)]">{client.first} stays on your caseload until the receiving case manager accepts.</p>
+        {myNotes > 0 && <p className="flex items-start gap-2 text-sm text-[color:var(--c-40404b)]"><Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />Your {notesCount(myNotes)} stay with you. The new case manager won’t see them.</p>}
       </div>
     </Drawer>
   );
@@ -2916,7 +3036,7 @@ function IntakeCard({ it, onAccept, onRoute }) {
               <span className="lt-tag" data-kind="risk" data-icon><ShieldAlert aria-hidden="true" /> {it.stakes}</span>
             )}
           </p>
-          <p className="text-sm text-[color:var(--c-40404b)]">{it.source}&nbsp;- <span className="whitespace-nowrap">{it.received}</span>{it.contactPref ? `\u00a0- Prefers ${it.contactPref.toLowerCase()}` : ""}</p>
+          <p className="text-sm text-[color:var(--c-40404b)]">{it.source}&nbsp;- <span className="whitespace-nowrap">{it.received}</span>{it.contactPref ? `\u00a0- ${prefLabel(it.contactPref)}` : ""}</p>
         </div>
         <span className="hidden items-center gap-1.5 rounded-full bg-[color:var(--c-efeef5)] px-2.5 py-1 text-xs font-semibold text-[color:var(--ink)] lg:inline-flex"><p.Icon className="h-4 w-4" /> {it.program}</span>
         <div className="flex w-full gap-2 md:w-auto">
@@ -3048,6 +3168,13 @@ export default function App() {
     setShownN(FIRST_SHOWN);
     try { window.localStorage.setItem("porchlight.sort", v); } catch { /* storage unavailable */ }
   };
+  const [notes, setNotes] = useState(readNotes);
+  const [noteDrafts, setNoteDrafts] = useState({});
+  const editNotes = useCallback((code, fn) => setNotes((all) => {
+    const next = { ...all, [code]: fn(all[code] || []) };
+    try { window.localStorage.setItem(NOTES_KEY, JSON.stringify(next)); } catch { /* storage unavailable: notes last until reload */ }
+    return next;
+  }), []);
   const [consentPulse, setConsentPulse] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const readPref = (k, d) => { try { const v = window.localStorage.getItem(k); return v === null ? d : v === "1"; } catch { return d; } };
@@ -3640,9 +3767,9 @@ export default function App() {
                   </div>
 
                   <div className="mt-4 border-y border-[color:rgba(var(--ch-ink-c),0.12)] py-6">
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-start gap-4 lg:items-center">
                       <Avatar c={c} size="xl" />
-                      <div className="flex min-w-0 flex-1 flex-col items-start justify-between gap-3 lg:flex-row lg:items-center lg:gap-4">
+                      <div className="flex min-w-0 flex-1 flex-col items-start justify-between gap-0.5 lg:flex-row lg:items-center lg:gap-4">
                         <div className="min-w-0">
                           <h1 className="lr-h1 text-[color:var(--night)]">{fullName(c)}</h1>
                           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[color:var(--ink)]">
@@ -3652,11 +3779,12 @@ export default function App() {
                             {c.contactPref && (
                               <>
                                 <span className="h-4 w-px bg-[color:var(--c-c3c2d1)]" />
-                                <span className="inline-flex items-center gap-1"><MessageSquare className="h-4 w-4 text-[color:var(--c-40404b)]" /> {c.contactPref}</span>
+                                <span data-contact-pref>{prefLabel(c.contactPref)}</span>
                               </>
                             )}
                           </p>
                         </div>
+                        <MyNotesLink notes={notes[c.code] || []} onOpen={() => setDrawer({ type: "notes" })} />
                       </div>
                     </div>
                     <div>
@@ -3929,6 +4057,27 @@ export default function App() {
           }}
         />
       )}
+      {selected && drawer?.type === "notes" && (() => {
+        const code = selected.code;
+        const mine = notes[code] || [];
+        return (
+          <NotesDrawer
+            notes={mine}
+            draft={noteDrafts[code] || ""}
+            onDraft={(v) => setNoteDrafts((d) => ({ ...d, [code]: v }))}
+            onClose={() => setDrawer(null)}
+            onAdd={(text) => { editNotes(code, (l) => [{ id: nextId(), text, at: Date.now(), done: false }, ...l]); toast("Note added. Only you can see it.", "success"); }}
+            onSave={(id, text) => editNotes(code, (l) => l.map((n) => (n.id === id ? { ...n, text, edited: true } : n)))}
+            onToggle={(id) => editNotes(code, (l) => l.map((n) => (n.id === id ? { ...n, done: !n.done } : n)))}
+            onDelete={(id) => {
+              const at = mine.findIndex((n) => n.id === id);
+              const gone = mine[at];
+              editNotes(code, (l) => l.filter((n) => n.id !== id));
+              toast("Note deleted.", "default", { label: "Undo", run: () => editNotes(code, (l) => { const c2 = [...l]; c2.splice(Math.min(at, c2.length), 0, gone); return c2; }) });
+            }}
+          />
+        );
+      })()}
       {openedIntake && drawer?.type === "route" && (
         <RouteDrawer it={openedIntake} onClose={() => setDrawer(null)} onRoute={(cm) => routeIntake(openedIntake, cm)} />
       )}
@@ -3937,6 +4086,7 @@ export default function App() {
           client={selected}
           offline={offline}
           preset={drawer.preset}
+          myNotes={(notes[selected.code] || []).length}
           onClose={() => setDrawer(null)}
           onTransfer={({ to, reason, note, warm }) => {
             update(selected, (s) => ({ ...s, transferTo: to }));
