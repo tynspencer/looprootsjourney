@@ -571,10 +571,9 @@ const fmtFree = (h) => (h < 1 ? "free now" : h < 24 ? `free in ${Math.round(h)}h
    they need to be free before the deadline. Focus match breaks ties. Every pick says why. */
 /* One sentence that explains the ranking, shared by Route and Transfer so they never disagree. */
 function rankingNote(hoursLeft, who) {
-  const rule = "A matching focus picks between them, then whoever has more room.";
-  if (hoursLeft == null) return `Ranked by room on their caseload. ${rule}`;
-  if (hoursLeft < 0) return `${who} is already overdue, so anyone with room who’s free in the next 2 hours qualifies. ${rule}`;
-  return `Anyone with room who’s free in the next ${Math.round(hoursLeft)}h qualifies. ${rule}`;
+  if (hoursLeft == null) return "Best fit first: most room, then same focus.";
+  if (hoursLeft < 0) return `${who} is overdue. Best fit first: free in the next 2h with room, then same focus.`;
+  return `Best fit first: free in the next ${Math.round(hoursLeft)}h with room, then same focus.`;
 }
 
 function rankCaseManagers(pillarName, hoursLeft, stakes = null) {
@@ -879,9 +878,9 @@ function sortQueue(a, b) {
 const riskFirst = (sort) => (a, b) => (stakesOf(a) ? 0 : 1) - (stakesOf(b) ? 0 : 1) || sort(a, b);
 
 const SORTS = [
-  { id: "urgent", label: "Most urgent", desc: "Safety, housing and legal first. Then deadlines you can still meet today, then overdue, then the next 3 days. Survivors go first at each step." },
-  { id: "due", label: "Due next", desc: "People at risk first. Then the soonest deadline, then overdue." },
-  { id: "contact", label: "Last contact", desc: "People at risk first. Then whoever hasn’t heard from you in the longest time." },
+  { id: "urgent", label: "Most urgent", desc: "People at risk first, then by deadline." },
+  { id: "due", label: "Due next", desc: "People at risk first, then the soonest deadline." },
+  { id: "contact", label: "Last contact", desc: "People at risk first, then longest since contact." },
 ];
 const sortByDueNext = (a, b) => {
   const oa = a.sort < 0 ? 1 : 0;
@@ -1752,7 +1751,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
           </div>
         )}
         <Segmented options={["Message", "Log a call or visit"]} value={mode === "Log" ? "Log a call or visit" : mode} onChange={(v) => setMode(v === "Message" ? "Message" : "Log")} />
-        <p className="-mt-3 text-sm text-[color:var(--c-40404b)]">{logging ? "Calls and visits happen outside the app. Record what happened here so the next person knows." : "Write and send from here. It’s logged to the timeline automatically."}</p>
+        <p className="-mt-3 text-sm text-[color:var(--c-40404b)]">{logging ? "Record a call or visit." : "Sends a message and logs it to the timeline."}</p>
         <div>
           <Label>{logging ? "Who you spoke with" : "To"}</Label>
           <ul className="space-y-1.5">
@@ -1891,7 +1890,7 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
       {offline && (
         <div className="mb-4 flex items-start gap-2 rounded-md border border-[color:var(--c-f1d9a0)] bg-[color:var(--c-fcf0d2)] px-3 py-2.5 text-sm text-[color:var(--c-634700)]">
           <WifiOff className="mt-0.5 h-4 w-4 shrink-0" />
-          Transfers reassign the record, so they need a live connection. Log a contact instead and transfer once you’re back online.
+          Transfers need a live connection.
         </div>
       )}
       <div className="space-y-5">
@@ -1937,7 +1936,7 @@ function TransferDrawer({ client, offline, preset, onClose, onTransfer }) {
           <input type="checkbox" checked={warm} onChange={(e) => setWarm(e.target.checked)} disabled={offline} className="mt-0.5 h-4 w-4 accent-[color:var(--amber)]" />
           <span>
             <span className="block text-sm font-semibold text-[color:var(--ink)]">Warm handoff</span>
-            <span className="block text-sm text-[color:var(--c-40404b)]">Schedule a three-way intro so {client.first} meets their new case manager with you there.</span>
+            <span className="block text-sm text-[color:var(--c-40404b)]">Sets up a three-way intro with {client.first} and the new case manager.</span>
           </span>
         </label>
         <p className="text-sm text-[color:var(--c-40404b)]">{client.first} stays on your caseload until the receiving case manager accepts.</p>
@@ -3824,7 +3823,7 @@ export default function App() {
                     className="w-full rounded-lg border border-[color:rgba(var(--ch-ink-c),0.12)] bg-[color:var(--card)] py-3 pl-11 pr-4 text-base focus:border-[color:var(--night)] focus:outline-none focus:ring-2 focus:ring-[color:color-mix(in_srgb,var(--night)_15.0%,transparent)]"
                   />
                 </div>
-                <p className="mt-2 text-sm text-[color:var(--c-40404b)]">Searches everyone, even with a filter on.</p>
+                <p className="mt-2 text-sm text-[color:var(--c-40404b)]">Searches everyone.</p>
                 {searchQ.trim() && <div className="mt-4">{searchResults(searchQ, () => setSearchQ(""))}</div>}
               </div>
             )}
