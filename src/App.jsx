@@ -1198,8 +1198,7 @@ function NotesDrawer({ notes, draft = "", onDraft, onAdd, onSave, onToggle, onDe
       <div>
         <Label htmlFor="new-note">New note</Label>
         <textarea id="new-note" rows={3} value={text} autoFocus onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) add(); }} placeholder="Something to remember next time…" className={cx(inputCls, "resize-none")} />
-        <div className="mt-2 flex items-start justify-between gap-3">
-          <p className="text-sm text-[color:var(--c-40404b)]">Stays off the timeline and the care team’s notes.</p>
+        <div className="mt-2 flex justify-end">
           <Btn onClick={add} disabled={!text.trim()} className="shrink-0"><Plus className="h-4 w-4" />Add note</Btn>
         </div>
         {openNotes.length > 0 && <><h3 className="lt-notes-group">Open</h3><ul className="lt-notes-list">{openNotes.map(item)}</ul></>}
