@@ -179,6 +179,9 @@ const HOME_CSS = String.raw`
 .lt-next-step[data-alone]{padding:14px 16px;border:1px solid rgba(var(--ch-ink-c),.12);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;line-height:22px}
 :root .lt-main-act{box-shadow:inset 0 0 0 1.5px var(--night)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.lt-app[data-drawer] .lt-toasts{left:12px;right:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 136px);max-width:360px}.lt-app[data-drawer] .lt-toasts>:not(:last-child){display:none}
+@media (max-width:899.98px){.lt-app[data-drawer] .lt-toasts .lt-toast{padding:8px 12px;line-height:20px}}
+@media (min-width:900px){.lt-app[data-drawer] .lt-toasts{left:auto;right:480px;bottom:20px;width:360px}}
 @media (max-width:359.98px){.lt-top{padding-left:12px;padding-right:4px}.lt-top .lt-mark{font-size:20px}.lt-top-right{gap:0}.lt-demo-pill{padding:0 10px 0 9px}}
 .lt-mynotes{flex-shrink:0;margin-left:-8px}
 @media (min-width:1024px){.lt-mynotes{margin-left:0;margin-right:-8px}}
@@ -3556,7 +3559,7 @@ export default function App() {
   };
 
   return (
-    <div className={cx("font-ui lt-app flex w-full overflow-hidden bg-[color:var(--page)] text-[color:var(--ink)] antialiased", reduceMotion && "lr-still")}>
+    <div className={cx("font-ui lt-app flex w-full overflow-hidden bg-[color:var(--page)] text-[color:var(--ink)] antialiased", reduceMotion && "lr-still")} data-drawer={drawer ? drawer.type : undefined}>
       <GlobalStyles />
       <a href="#lt-main" className="lt-skip" onClick={(e) => { e.preventDefault(); scrollRef.current?.focus(); }}>Skip to content</a>
 
@@ -4101,7 +4104,7 @@ export default function App() {
       )}
 
       {/* Toasts */}
-      <div className="pointer-events-none fixed bottom-24 left-4 right-4 z-[60] flex flex-col gap-2 md:bottom-5 md:left-auto md:right-5 md:w-[360px]" aria-live="polite">
+      <div className="lt-toasts pointer-events-none fixed bottom-24 left-4 right-4 z-[60] flex flex-col gap-2 md:bottom-5 md:left-auto md:right-5 md:w-[360px]" aria-live="polite">
         {toasts.map((t) => <Toast key={t.id} t={t} onDone={dropToast} />)}
       </div>
     </div>
