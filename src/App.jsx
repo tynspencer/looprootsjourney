@@ -179,6 +179,17 @@ const HOME_CSS = String.raw`
 .lt-next-step[data-alone]{padding:14px 16px;border:1px solid rgba(var(--ch-ink-c),.12);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;line-height:22px}
 :root .lt-main-act{box-shadow:inset 0 0 0 1.5px var(--night)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.lt-clear{display:flex;flex-direction:column;gap:16px}
+.lt-clear-lead{font-size:15px;line-height:21px;color:var(--c-40404b)}
+.lt-clear-item{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.lt-clear-issue{font-size:16px;line-height:22px;font-weight:650;color:var(--ink)}
+.lt-clear-why{font-size:15px;line-height:21px;color:var(--ink)}
+.lt-clear-what{font-size:16px;line-height:22px;font-weight:650;color:var(--ink);text-wrap:pretty}
+.lt-clear-next{border-top:1px solid rgba(var(--ch-ink-c),.12);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.lt-clear-label{font-size:13px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--c-40404b)}
+.lt-risk-also{margin-top:4px}
+.lt-prog-first{margin-top:14px;position:relative}
+.lt-prog-first::before{content:"Programs";display:block;margin-bottom:6px;font-size:13px;line-height:18px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--c-40404b)}
 .lt-app[data-drawer] .lt-toasts{left:12px;right:auto;bottom:calc(10px + env(safe-area-inset-bottom));width:calc(100% - 136px);max-width:360px}.lt-app[data-drawer] .lt-toasts>:not(:last-child){display:none}
 @media (max-width:899.98px){.lt-app[data-drawer] .lt-toasts .lt-toast{padding:8px 12px;line-height:20px}}
 @media (min-width:900px){.lt-app[data-drawer] .lt-toasts{left:auto;right:480px;bottom:20px;width:360px}}
@@ -558,6 +569,7 @@ const HIGH_STAKES = {
   "Protective order renewal": "Safety at risk",
   "Lease renewal": "Housing at risk",
   "Counsel unreachable": "Court date at risk",
+  "Court date next week": "Court date at risk",
   "Safety plan intake": "Safety at risk",
   "Housing placement intake": "Housing at risk",
 };
@@ -580,6 +592,7 @@ const RISK_REASON = {
   "Lease renewal": "Lease up for renewal",
   "Court date tomorrow": "Hearing is tomorrow",
   "Counsel unreachable": "Counsel can’t reach them",
+  "Court date next week": "Hearing is next week",
   "Protective order hearing": "Protective order hearing coming up",
   "Protective order renewal": "Protective order up for renewal",
   "Safety plan intake": "Safety plan due",
@@ -591,6 +604,13 @@ const URGENT_TIERS = ["critical", "high", "elevated"]; // section membership, no
 const inUrgent = (c) => URGENT_TIERS.includes(c.tier) || isTopPriority(c);
 const inWeek = (c) => c.tier === "week" && !isTopPriority(c);
 const inStable = (c) => c.tier === "stable";
+
+/* What clearing someone's current item does: their next open item takes its place, or they're Stable. */
+const clearedOf = (c) => {
+  const [next, ...rest] = c.more || [];
+  return next ? { ...next, more: rest } : { tier: "stable", issue: "On track", due: "Today", sort: 0, nextStep: undefined, more: [] };
+};
+const tabName = (c) => (inUrgent(c) ? "Urgent" : inWeek(c) ? "This week" : "Stable");
 
 const TABS = [{ id: "urgent", label: "Urgent", has: inUrgent }, { id: "week", label: "This week", has: inWeek }, { id: "stable", label: "Stable", has: inStable }];
 const DUE_BY_TAB = { urgent: ["overdue", "today", "nearing"], week: ["nearing", "later"], stable: [] };
@@ -654,6 +674,7 @@ const SEED_ACTIVE = [
     pillar: "housing", program: "Emergency Housing", programs: ["Emergency Housing", "Housing Support", "Food Pantry"],
     enrolled: "Jan 2026", legal: true, legalReason: "Lease and voucher dispute", contactPref: "Call", releaseVerified: true,
     nextStep: "Call Housing Support about a voucher extension, then reach Terrence by phone or text.",
+    more: [{ tier: "week", issue: "Food Pantry pickup", due: "4d left", sort: 96, nextStep: "Remind Terrence the pantry pickup is Tuesday." }],
     support: [{ name: "Gloria Brooks", rel: "Sister", scope: ["Housing"], phone: "(404) 555-0147" }],
     timeline: [
       { ago: 50 * H, type: "contact", title: "Phone call: No answer", body: "Left a voicemail about the voucher renewal paperwork.", author: ME.name },
@@ -746,6 +767,7 @@ const SEED_ACTIVE = [
     code: "HR52P", first: "Andre", last: "Hughes", tier: "week", issue: "Lease renewal", due: "5d left", sort: 120,
     pillar: "housing", program: "Housing Support", programs: ["Housing Support", "Food Pantry"], enrolled: "Jun 2026", legal: false, releaseVerified: true,
     nextStep: "Gather pay stubs for the landlord before Monday.",
+    more: [{ tier: "week", issue: "Court date next week", due: "9d left", sort: 216, nextStep: "Ask Legal Aid to call Andre about the hearing." }],
     support: [],
   },
   {
@@ -1118,6 +1140,46 @@ function RiskBox({ title, time, note, next, children }) {
         {next && <NextStep text={next} />}
       </div>
     </section>
+  );
+}
+
+/* ---------- Taken care of ---------- */
+function ClearDrawer({ client, onClose, onClear }) {
+  const stakes = stakesOf(client);
+  const after = { ...client, ...clearedOf(client) };
+  const where = tabName(after);
+  const still = after.tier !== "stable" ? after : null;
+  return (
+    <Drawer
+      title="Is this taken care of?"
+      subtitle={`${fullName(client)}\u00a0- #${client.code}`}
+      icon={CheckCircle2}
+      onClose={onClose}
+      footer={
+        <>
+          <Btn variant="ghost" onClick={onClose}>Not yet</Btn>
+          <Btn onClick={onClear} data-clear-yes><Check className="h-4 w-4" />Yes, clear it</Btn>
+        </>
+      }
+    >
+      <div className="lt-clear" data-clear>
+        <p className="lt-clear-lead">Your log is saved.</p>
+        <div className="lt-clear-item">
+          {stakes ? <span className="lt-tag" data-kind="risk" data-icon><ShieldAlert aria-hidden="true" />{stakes}</span> : <span className="lt-clear-issue">{client.issue}</span>}
+          {stakes && RISK_REASON[client.issue] && <span className="lt-clear-why">{RISK_REASON[client.issue]}</span>}
+        </div>
+        <p className="lt-clear-what">{where === tabName(client) ? `Yes clears it. ${client.first} stays in ${where}.` : `Yes clears it and moves ${client.first} to ${where}.`}</p>
+        {still && (
+          <div className="lt-clear-next">
+            <p className="lt-clear-label">Still open</p>
+            <div className="lt-clear-item">
+              {stakesOf(still) ? <span className="lt-tag" data-kind="risk" data-icon><ShieldAlert aria-hidden="true" />{stakesOf(still)}</span> : <span className="lt-clear-issue">{still.issue}</span>}
+              <span className="lt-clear-why">{still.due}</span>
+            </div>
+          </div>
+        )}
+      </div>
+    </Drawer>
   );
 }
 
@@ -1809,10 +1871,14 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
     ...client.support.map((s) => ({ id: s.name, name: s.name, rel: s.rel, allowed: state.releaseVerified })),
   ];
   const initial = recipients.find((r) => r.id === preset && r.allowed)?.id || "client";
-  const [to, setTo] = useState(saved?.to ?? initial); // a draft keeps its person, even if the release was taken back
+  const [to, setToRaw] = useState(saved?.to ?? initial); // a draft keeps its person, even if the release was taken back
   const pref = (client.contactPref || "").toLowerCase();
   const prefersCall = /call/.test(pref) && !/text/.test(pref);
-  const [mode, setMode] = useState(saved?.mode ?? (prefersCall && preset == null ? "Log" : "Message"));
+  const [mode, setModeRaw] = useState(saved?.mode ?? (prefersCall && preset == null ? "Log" : "Message"));
+  /* A program is someone you call about the person, so it's a choice in a log and not in a message. */
+  if (mode === "Log") recipients.push(...(client.programs || []).map((p) => ({ id: `program:${p}`, name: p, rel: "Program", allowed: true, program: true })));
+  const setTo = setToRaw;
+  const setMode = (m) => { setModeRaw(m); if (m !== "Log" && String(to).startsWith("program:")) setToRaw("client"); };
   const [channel, setChannel] = useState(saved?.channel ?? (/email/.test(pref) ? "Email" : /portal/.test(pref) ? "Portal" : "SMS"));
   const [logType, setLogType] = useState(saved?.logType ?? LOG_START.logType);
   const [outcome, setOutcome] = useState(saved?.outcome ?? LOG_START.outcome);
@@ -1849,7 +1915,7 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
   const blockedChannels = textOnly ? ["Email", "Portal"] : [];
   const logging = mode === "Log";
   const valid = logging ? !blocked && logNote.trim().length > 1 : body.trim().length > 1 && !blocked && !blockedChannels.includes(channel);
-  const firstName = toObj?.id === "client" ? client.first : toObj?.name.split(" ")[0];
+  const firstName = toObj?.id === "client" ? client.first : toObj?.program ? toObj.name : toObj?.name.split(" ")[0];
   const templates = contactTemplates(client, firstName, toObj?.id !== "client");
   const followISO = followUp && followDate ? followDate : null;
   const send = () => {
@@ -1889,8 +1955,8 @@ function ContactDrawer({ client, state, offline, preset, onClose, onSend, onJump
         <div>
           <Label>{logging ? "Who you spoke with" : "To"}</Label>
           <ul className="space-y-1.5">
-            {recipients.map((r) => (
-              <li key={r.id}>
+            {recipients.map((r, i) => (
+              <li key={r.id} className={r.program && !recipients[i - 1]?.program ? "lt-prog-first" : undefined}>
                 <button
                   type="button"
                   disabled={!r.allowed}
@@ -3158,6 +3224,7 @@ export default function App() {
   const [filterOpen, setFilterOpen] = useState(null); // null, "open" or "search" (cursor in the program search)
   const [drawer, setDrawer] = useState(null); // { type, preset }
   const [store, setStore] = useState({});
+  const [cleared, setCleared] = useState({}); // code -> what replaced the item that was taken care of
   const [intakes, setIntakes] = useState(SEED_INTAKES);
   const [accepted, setAccepted] = useState([]);
   const [toasts, setToasts] = useState([]);
@@ -3194,16 +3261,17 @@ export default function App() {
   const phone = useMedia("(max-width: 767px)");
 
   /* ---------- data ---------- */
+  const withCleared = useCallback((list) => list.map((c) => (cleared[c.code] ? { ...c, ...cleared[c.code] } : c)), [cleared]);
   const allClients = useMemo(() => {
     if (mode === "empty") return [...accepted];
     const base = [...SEED_ACTIVE, ...STABLE_GENERATED];
-    return mode === "rush" ? [...base, ...RUSH_GENERATED, ...accepted] : [...base, ...accepted];
-  }, [mode, accepted]);
+    return withCleared(mode === "rush" ? [...base, ...RUSH_GENERATED, ...accepted] : [...base, ...accepted]);
+  }, [mode, accepted, withCleared]);
   const byCode = useMemo(() => Object.fromEntries(allClients.map((c) => [c.code, c])), [allClients]);
   const modeCounts = useMemo(() => {
-    const base = [...SEED_ACTIVE, ...STABLE_GENERATED, ...accepted];
-    return { normal: base.filter(inUrgent).length, rush: [...base, ...RUSH_GENERATED].filter(inUrgent).length };
-  }, [accepted]);
+    const base = withCleared([...SEED_ACTIVE, ...STABLE_GENERATED, ...accepted]);
+    return { normal: base.filter(inUrgent).length, rush: [...base, ...withCleared(RUSH_GENERATED)].filter(inUrgent).length };
+  }, [accepted, withCleared]);
   const selected = selectedCode ? byCode[selectedCode] : null;
   const openedIntake = route.intake ? intakes.find((x) => x.code === route.intake) || null : null;
 
@@ -3797,6 +3865,9 @@ export default function App() {
                           <RiskBox title={stakes || "Safety note"} time={stakes ? c.due : null} note={c.safetyNote} next={c.nextStep}>
                             {stakes && <p><b>{RISK_REASON[c.issue]}</b></p>}
                             {survivorMarked(c) && <SurvivorMarker />}
+                            {(c.more || []).filter((m) => stakesOf(m)).map((m) => (
+                              <p key={m.issue} className="lt-risk-also" data-risk-also><b>Also {stakesOf(m).toLowerCase()}</b> - {RISK_REASON[m.issue]}, {m.due}</p>
+                            ))}
                           </RiskBox>
                         </CaseTop>
                       ) : c.nextStep && (
@@ -4047,6 +4118,7 @@ export default function App() {
             if (log) {
               const fu2 = followUp ? `\nFollow-up set for ${new Date(followUp + "T12:00:00").toLocaleDateString([], { month: "short", day: "numeric" })}.` : "";
               addEntry(selected, { type: "contact", title: `${logType} with ${to.name}: ${outcome}`, body: body + fu2 });
+              if (outcome === "Reached" && selected.tier !== "stable") { setDrawer({ type: "clear" }); return; }
               setDrawer(null);
               toast(offline ? "Saved on this device. It syncs when you reconnect." : `${logType} logged to the timeline.`, offline ? "default" : "success");
               return;
@@ -4056,6 +4128,32 @@ export default function App() {
             addEntry(selected, { type: "message", title: `${channel} to ${to.name}`, body: body + internal + fu });
             setDrawer(null);
             toast(offline ? `Queued for ${to.name}. Logged on this device until you reconnect.` : `Sent to ${to.name} and logged to the timeline.`, offline ? "default" : "success");
+          }}
+        />
+      )}
+      {selected && drawer?.type === "clear" && (
+        <ClearDrawer
+          client={selected}
+          onClose={() => { setDrawer(null); toast(offline ? "Saved on this device. It syncs when you reconnect." : "Logged to the timeline.", offline ? "default" : "success"); }}
+          onClear={() => {
+            const c = selected;
+            const label = stakesOf(c) || c.issue;
+            const over = clearedOf(c);
+            const after = { ...c, ...over };
+            const before = cleared[c.code];
+            const eid = nextId();
+            setCleared((m) => ({ ...m, [c.code]: over }));
+            addEntry(c, { id: eid, type: "system", title: `Taken care of: ${label}`, body: after.tier === "stable" ? "Nothing else is open." : `Still open: ${stakesOf(after) || after.issue}, ${after.due}.` });
+            setDrawer(null);
+            const where = tabName(after);
+            toast(where === tabName(c) ? `${label} cleared. ${c.first} stays in ${where}.` : `${c.first} moved to ${where}.`, "success", {
+              label: "Undo",
+              code: `clear-${c.code}`,
+              run: () => {
+                setCleared((m) => { const n = { ...m }; if (before) n[c.code] = before; else delete n[c.code]; return n; });
+                update(c, (s) => ({ ...s, timeline: s.timeline.filter((e) => e.id !== eid) }));
+              },
+            });
           }}
         />
       )}
